@@ -1,0 +1,39 @@
+{
+  "slug": "fos11-wahrscheinlichkeiten-von-ereignissen-ep1",
+  "topicSlug": "fos11-wahrscheinlichkeiten-von-ereignissen",
+  "topicRef": "FOS11 3.2.2",
+  "title": "Wahrscheinlichkeiten von Ereignissen: Rechenregeln",
+  "episodeNumber": 1,
+  "estimatedMinutes": 5,
+  "script": [
+    { "beatId": "intro", "narration": "Mit ein paar einfachen Rechenregeln kannst du die Wahrscheinlichkeit von Ereignissen bestimmen, ohne jedes Mal neu zu zählen." },
+    { "beatId": "complement", "narration": "Die Gegenwahrscheinlichkeit: P von Ā, also dem Gegenereignis, ist 1 minus P von A. Tritt A nicht ein, passiert alles andere." },
+    { "beatId": "complementExample", "narration": "Ist P von A gleich 0,3, dann ist P von Ā gleich 1 minus 0,3 gleich 0,7." },
+    { "beatId": "addition", "narration": "Der Additionssatz: P von A vereinigt B ist P von A plus P von B minus P von A geschnitten B. Die Schnittmenge wird abgezogen, damit sie nicht doppelt gezählt wird." },
+    { "beatId": "additionExample", "narration": "Ist P von A gleich 0,4, P von B gleich 0,3 und P von A geschnitten B gleich 0,1, dann ist P von A vereinigt B gleich 0,4 plus 0,3 minus 0,1 gleich 0,6." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Gegenwahrscheinlichkeit 1 minus P von A, und Additionssatz P von A plus P von B minus P von A geschnitten B – diese Regeln lassen sich auch nach jeder Größe umstellen." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Idee", "expression": "Rechenregeln statt Abzählen" }
+    ] } },
+    { "beatId": "beat-complement", "narrationRef": "complement", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Gegenwahrscheinlichkeit", "expression": "P(Ā) = 1 - P(A)" }
+    ] } },
+    { "beatId": "beat-complementExample", "narrationRef": "complementExample", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "P(A) = 0,3", "expression": "P(Ā) = 1 - 0,3" },
+      { "label": "Ergebnis", "expression": "P(Ā) = 0,7" }
+    ] } },
+    { "beatId": "beat-addition", "narrationRef": "addition", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Additionssatz", "expression": "P(A∪B) = P(A) + P(B) - P(A∩B)" }
+    ] } },
+    { "beatId": "beat-additionExample", "narrationRef": "additionExample", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "P(A)=0,4, P(B)=0,3, P(A∩B)=0,1", "expression": "0,4 + 0,3 - 0,1" },
+      { "label": "Ergebnis", "expression": "P(A∪B) = 0,6" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "P(Ā) = 1 - P(A);  P(A∪B) = P(A) + P(B) - P(A∩B)" }
+    ] } }
+  ],
+  "videoUrl": null
+}

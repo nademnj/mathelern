@@ -1,0 +1,42 @@
+{
+  "slug": "fos11-kurvendiskussion-ep1",
+  "topicSlug": "fos11-kurvendiskussion",
+  "topicRef": "FOS11 2.2.4",
+  "title": "Kurvendiskussion ganzrationaler Funktionen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 6,
+  "script": [
+    { "beatId": "intro", "narration": "Eine vollständige Kurvendiskussion fasst alles zusammen, was du bisher über ganzrationale Funktionen gelernt hast: Nullstellen, Monotonie, Extrempunkte, Krümmung und Wendepunkte." },
+    { "beatId": "why", "narration": "Mit dieser Checkliste kannst du den Graphen jeder ganzrationalen Funktion vollständig beschreiben und skizzieren – ganz ohne sie vorher zu zeichnen." },
+    { "beatId": "checklist", "narration": "Der Ablauf: Erstens Definitionsbereich und Verhalten im Unendlichen. Zweitens Nullstellen bestimmen. Drittens über f' die Extrempunkte und das Monotonieverhalten finden. Viertens über f'' die Wendepunkte und das Krümmungsverhalten bestimmen." },
+    { "beatId": "example", "narration": "Beispiel: f(x) gleich (x plus 1)(x minus 1)(x minus 3) hat drei Nullstellen: minus 1, 1 und 3. Zwischen je zwei Nullstellen liegt nach dem Satz von Rolle mindestens ein Extrempunkt – bei drei Nullstellen also genau zwei Extrempunkte. Und da f'' einer Funktion dritten Grades linear ist, gibt es genau einen Wendepunkt." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Nullstellen, Extrempunkte über f', Wendepunkte über f'' – zusammen ergeben sie das vollständige Bild einer Kurvendiskussion." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "LessonIntroViz", "props": {
+      "phase": "why",
+      "heading": "Die Synthese: Kurvendiskussion",
+      "body": "Alle bisherigen Werkzeuge – Nullstellen, Ableitungsregeln, Monotonie, Extrempunkte, Krümmung, Wendepunkte – fließen hier in einem Gesamtbild zusammen.",
+      "items": ["Nullstellen", "Monotonie & Extrempunkte (f')", "Krümmung & Wendepunkte (f'')", "Verhalten im Unendlichen"]
+    } },
+    { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Ziel", "expression": "Graph vollständig beschreiben, ohne ihn vorher zu zeichnen" }
+    ] } },
+    { "beatId": "beat-checklist", "narrationRef": "checklist", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "1. Definitionsbereich & Verhalten im Unendlichen", "expression": "x → ±∞" },
+      { "label": "2. Nullstellen", "expression": "f(x) = 0" },
+      { "label": "3. Extrempunkte & Monotonie", "expression": "f'(x) = 0" },
+      { "label": "4. Wendepunkte & Krümmung", "expression": "f''(x) = 0" }
+    ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Funktion", "expression": "f(x) = (x + 1)(x - 1)(x - 3)" },
+      { "label": "Nullstellen", "expression": "x = -1, x = 1, x = 3" },
+      { "label": "Satz von Rolle", "expression": "3 Nullstellen ⇒ genau 2 Extrempunkte" },
+      { "label": "f'' linear (Grad 3)", "expression": "⇒ genau 1 Wendepunkt" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "Kurvendiskussion = Nullstellen + f'-Analyse + f''-Analyse" }
+    ] } }
+  ],
+  "videoUrl": null
+}

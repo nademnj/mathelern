@@ -113,47 +113,99 @@ on conflict (slug) do update set
   generator_key = excluded.generator_key,
   is_published = excluded.is_published;
 
--- Grade 11 FOS — LehrplanPLUS, confirmed but marked "gültig ab Schuljahr
--- 2017/18" (older than the M10 page) — spot-check against a current
--- textbook/ISB PDF before content lock, non-blocking. Common core (LB1-2)
--- plus the non-Technik Stochastik path (LB3-5) are published — the path
--- ~6 of 7 Ausbildungsrichtungen actually take. The 5 Technik-only Vektoren
--- topics stay unpublished: the schema has no way to represent "which
--- branch is this student in" yet (no students.fos_branch column, no
--- fos_technik school_track) — that needs a deliberate decision before this
--- content is authored, not a silent default.
+-- Grade 11 FOS — realigned 2026-11-13 to match the actual table of
+-- contents of the FOS11 textbook (3 chapters: 1 Ganzrationale Funktionen,
+-- 2 Differenzialrechnung bei ganzrationalen Funktionen, 3 Stochastik),
+-- subsection by subsection, instead of the coarser LehrplanPLUS
+-- Lernbereich grouping used before. lehrplan_ref now holds the book's own
+-- section number ("FOS11 1.2.3" etc.) so it's directly useful for
+-- homework cross-reference, matching the rs5/grade-5 convention. 33 topics
+-- total (up from 16) for the non-Technik path (the path ~6 of 7
+-- Ausbildungsrichtungen actually take); the 5 Technik-only Vektoren topics
+-- stay unpublished for the same reason as before (no students.fos_branch
+-- column / fos_technik school_track yet) and are simply renumbered to
+-- sequence_order 34-38.
+--
+-- Three topics kept their slug unchanged from before this realignment
+-- because their lesson+generator content already matched the new
+-- subsection exactly: fos11-funktionsterme-aus-eigenschaften-ermitteln
+-- (1.3.5), fos11-verhalten-im-unendlichen-symmetrie (1.4.2), and
+-- fos11-kombinatorik-zaehlprinzip (3.3.1 — this one's generator_key was
+-- previously 'countingPrincipleGenerator' pointing at a file that was
+-- never actually written, a pre-existing bug now fixed by adding that
+-- generator). The three old combined topics this replaced —
+-- fos11-lineare-quadratische-funktionen,
+-- fos11-funktionsgraphen-skizzieren-ungleichungen, and
+-- fos11-monotonie-kruemmung-extrempunkte-wendepunkte — are dropped
+-- entirely (not reinserted, so they disappear from the topic list on
+-- re-seed) since their content is now split across the finer-grained
+-- topics below.
 insert into topics (grade_id, slug, title, lehrplan_ref, sequence_order, generator_key, is_published)
 select g.id, v.slug, v.title, v.lehrplan_ref, v.sequence_order, v.generator_key, v.is_published
 from (values
-  -- Common core (LB1-2, ~56 Std., every branch)
-  ('fos11-lineare-quadratische-funktionen', 'Lineare & quadratische Funktionen: Eigenschaften und Graphen', 'FOS11 LB1', 1, 'polynomialFunctionsGenerator', true),
-  ('fos11-nullstellen-ganzrationaler-funktionen', 'Nullstellen ganzrationaler Funktionen', 'FOS11 LB1', 2, 'quadraticEquationGenerator', true),
-  ('fos11-verhalten-im-unendlichen-symmetrie', 'Verhalten im Unendlichen & Symmetrie', 'FOS11 LB1', 3, 'endBehaviorSymmetryGenerator', true),
-  ('fos11-funktionsgraphen-skizzieren-ungleichungen', 'Funktionsgraphen skizzieren & Ungleichungen', 'FOS11 LB1', 4, 'inequalityGenerator', true),
-  ('fos11-funktionsterme-aus-eigenschaften-ermitteln', 'Funktionsterm aus Eigenschaften ermitteln', 'FOS11 LB1', 5, 'functionFromZerosGenerator', true),
-  ('fos11-differenzenquotient-sekantensteigung', 'Differenzenquotient & Sekantensteigung', 'FOS11 LB2', 6, 'differenceQuotientGenerator', true),
-  ('fos11-differenzialquotient-tangentensteigung', 'Differenzialquotient & Tangentensteigung', 'FOS11 LB2', 7, 'derivativeSlopeGenerator', true),
-  ('fos11-grenzwert-differenzierbarkeit', 'Grenzwert & Differenzierbarkeit', 'FOS11 LB2', 8, 'limitGenerator', true),
-  ('fos11-monotonie-kruemmung-extrempunkte-wendepunkte', 'Monotonie, Krümmung, Extrem- & Wendepunkte', 'FOS11 LB2', 9, 'extremumViaDerivativeGenerator', true),
-  -- Non-Technik branches (ABU, G, S, W, GH, IW): Stochastik (LB3-5)
-  ('fos11-zufallsexperiment-ergebnisraum', 'Zufallsexperiment & Ergebnisraum', 'FOS11 LB3', 10, 'sampleSpaceGenerator', true),
-  ('fos11-ereignisse-mengenoperationen', 'Ereignisse & Mengenoperationen', 'FOS11 LB3', 11, 'setOperationsGenerator', true),
-  ('fos11-vierfeldertafel-haeufigkeiten', 'Vierfeldertafel & relative Häufigkeiten', 'FOS11 LB4', 12, 'contingencyTableGenerator', true),
-  ('fos11-laplace-wahrscheinlichkeit', 'Laplace-Wahrscheinlichkeit', 'FOS11 LB4', 13, 'laplaceProbabilityGenerator', true),
-  ('fos11-mehrstufige-zufallsexperimente-baumdiagramme', 'Mehrstufige Zufallsexperimente & Baumdiagramme', 'FOS11 LB4', 14, 'treeProbabilityGenerator', true),
-  ('fos11-bedingte-wahrscheinlichkeit-unabhaengigkeit', 'Bedingte Wahrscheinlichkeit & Unabhängigkeit', 'FOS11 LB4', 15, 'conditionalProbabilityGenerator', true),
-  ('fos11-kombinatorik-zaehlprinzip', 'Kombinatorik: Zählprinzip', 'FOS11 LB5', 16, 'countingPrincipleGenerator', true),
-  -- Technik branch only: Vektoren/LGS (LB3-4) — unpublished, see comment above.
-  ('fos11-t-vektoren-addition-subtraktion-skalarmultiplikation', 'Vektoren: Addition, Subtraktion, Skalarmultiplikation', 'FOS11(T) LB3', 17, null, false),
-  ('fos11-t-lineare-abhaengigkeit-basis', 'Lineare (Un-)Abhängigkeit & Basis', 'FOS11(T) LB3', 18, null, false),
-  ('fos11-t-lineare-gleichungssysteme-gauss', 'Lineare Gleichungssysteme & Gauß-Verfahren', 'FOS11(T) LB3', 19, null, false),
-  ('fos11-t-skalarprodukt-winkel', 'Skalarprodukt & Winkel zwischen Vektoren', 'FOS11(T) LB4', 20, null, false),
-  ('fos11-t-vektorprodukt-flaecheninhalt', 'Vektorprodukt & Flächeninhalt', 'FOS11(T) LB4', 21, null, false)
+  -- Chapter 1: Ganzrationale Funktionen
+  ('fos11-funktionsbegriff', 'Funktionsbegriff: Definition und Darstellung', 'FOS11 1.1', 1, 'functionConceptGenerator', true),
+  ('fos11-lineare-funktionen-graphen', 'Lineare Funktionen: Gleichungen und Graphen', 'FOS11 1.2.1', 2, 'linearGraphGenerator', true),
+  ('fos11-lineare-funktionen-schnittpunkte', 'Lineare Funktionen: Schnittpunkte', 'FOS11 1.2.2', 3, 'lineIntersectionGenerator', true),
+  ('fos11-lineare-funktionen-parameter', 'Lineare Funktionen mit Parameter', 'FOS11 1.2.3', 4, 'linearParameterGenerator', true),
+  ('fos11-quadratische-funktionen-graphen', 'Quadratische Funktionen: Gleichungen und Graphen', 'FOS11 1.3.1', 5, 'quadraticGraphGenerator', true),
+  ('fos11-scheitelpunktform-allgemeine-form', 'Scheitelpunktform und allgemeine Form', 'FOS11 1.3.2', 6, 'vertexFormConversionGenerator', true),
+  ('fos11-quadratische-funktionen-schnittpunkte', 'Quadratische Funktionen: Schnittpunkte', 'FOS11 1.3.3', 7, 'quadraticEquationGenerator', true),
+  ('fos11-quadratische-ungleichungen', 'Quadratische Ungleichungen', 'FOS11 1.3.4', 8, 'quadraticInequalityGenerator', true),
+  ('fos11-funktionsterme-aus-eigenschaften-ermitteln', 'Funktionsterm aus Eigenschaften ermitteln', 'FOS11 1.3.5', 9, 'functionFromZerosGenerator', true),
+  ('fos11-quadratische-funktionen-parameter', 'Quadratische Funktionen mit Parameter', 'FOS11 1.3.6', 10, 'quadraticParameterGenerator', true),
+  ('fos11-hoehere-funktionen-graphen', 'Ganzrationale Funktionen höheren Grades: Gleichungen und Graphen', 'FOS11 1.4.1', 11, 'higherDegreeGraphGenerator', true),
+  ('fos11-verhalten-im-unendlichen-symmetrie', 'Verhalten im Unendlichen & Symmetrie', 'FOS11 1.4.2', 12, 'endBehaviorSymmetryGenerator', true),
+  ('fos11-nullstellen-ganzrationaler-funktionen', 'Nullstellen ganzrationaler Funktionen höheren Grades', 'FOS11 1.4.3', 13, 'higherDegreeRootsGenerator', true),
+  ('fos11-hoehere-funktionen-ungleichungen', 'Ungleichungen bei Funktionen höheren Grades', 'FOS11 1.4.4', 14, 'higherDegreeInequalityGenerator', true),
+  -- Chapter 2: Differenzialrechnung bei ganzrationalen Funktionen
+  ('fos11-differenzenquotient-sekantensteigung', 'Differenzenquotient & Sekantensteigung', 'FOS11 2.1.1', 15, 'differenceQuotientGenerator', true),
+  ('fos11-differenzialquotient-tangentensteigung', 'Differenzialquotient & Tangentensteigung', 'FOS11 2.1.1', 16, 'derivativeSlopeGenerator', true),
+  ('fos11-grenzwert-differenzierbarkeit', 'Grenzwert & Differenzierbarkeit', 'FOS11 2.1.1', 17, 'limitGenerator', true),
+  ('fos11-ableitungsregeln', 'Ableitungsregeln für ganzrationale Funktionen', 'FOS11 2.1.2', 18, 'derivativeRulesGenerator', true),
+  ('fos11-ableitung-erste-anwendungen', 'Erste Anwendungen der Ableitung', 'FOS11 2.1.3', 19, 'derivativeApplicationGenerator', true),
+  ('fos11-monotonie-extrempunkte', 'Monotonieverhalten und Extrempunkte', 'FOS11 2.2.1', 20, 'monotonicityExtremaGenerator', true),
+  ('fos11-kruemmung-wendepunkte', 'Krümmungsverhalten und Wendepunkte', 'FOS11 2.2.2', 21, 'curvatureInflectionGenerator', true),
+  ('fos11-alternative-kriterien-extrem-wendepunkte', 'Alternative Kriterien zur Bestimmung von Extrem- und Wendepunkten', 'FOS11 2.2.3', 22, 'secondDerivativeTestGenerator', true),
+  ('fos11-kurvendiskussion', 'Kurvendiskussion ganzrationaler Funktionen', 'FOS11 2.2.4', 23, 'curveSketchingGenerator', true),
+  -- Chapter 3: Stochastik (non-Technik branches: ABU, G, S, W, GH, IW)
+  ('fos11-zufallsexperiment-ergebnisraum', 'Zufallsexperiment & Ergebnisraum', 'FOS11 3.1.1', 24, 'sampleSpaceGenerator', true),
+  ('fos11-ereignisse-mengenoperationen', 'Ereignisse & Mengenoperationen', 'FOS11 3.1.2', 25, 'setOperationsGenerator', true),
+  ('fos11-absolute-relative-haeufigkeit', 'Absolute und relative Häufigkeit', 'FOS11 3.2.1', 26, 'relativeFrequencyGenerator', true),
+  ('fos11-wahrscheinlichkeiten-von-ereignissen', 'Wahrscheinlichkeiten von Ereignissen: Rechenregeln', 'FOS11 3.2.2', 27, 'probabilityRulesGenerator', true),
+  ('fos11-laplace-wahrscheinlichkeit', 'Laplace-Wahrscheinlichkeit', 'FOS11 3.2.3', 28, 'laplaceProbabilityGenerator', true),
+  ('fos11-mehrstufige-zufallsexperimente-baumdiagramme', 'Mehrstufige Zufallsexperimente & Baumdiagramme', 'FOS11 3.2.4', 29, 'treeProbabilityGenerator', true),
+  ('fos11-vierfeldertafel-haeufigkeiten', 'Vierfeldertafel & relative Häufigkeiten', 'FOS11 3.2.5', 30, 'contingencyTableGenerator', true),
+  ('fos11-bedingte-wahrscheinlichkeit-unabhaengigkeit', 'Bedingte Wahrscheinlichkeit & Unabhängigkeit', 'FOS11 3.2.5', 31, 'conditionalProbabilityGenerator', true),
+  ('fos11-kombinatorik-zaehlprinzip', 'Kombinatorik: Zählprinzip', 'FOS11 3.3.1', 32, 'countingPrincipleGenerator', true),
+  ('fos11-geordnete-ungeordnete-stichproben', 'Geordnete und ungeordnete Stichproben', 'FOS11 3.3.2', 33, 'samplingGenerator', true),
+  -- Technik branch only: Vektoren/LGS — unpublished, see comment above.
+  ('fos11-t-vektoren-addition-subtraktion-skalarmultiplikation', 'Vektoren: Addition, Subtraktion, Skalarmultiplikation', 'FOS11(T) LB3', 34, null, false),
+  ('fos11-t-lineare-abhaengigkeit-basis', 'Lineare (Un-)Abhängigkeit & Basis', 'FOS11(T) LB3', 35, null, false),
+  ('fos11-t-lineare-gleichungssysteme-gauss', 'Lineare Gleichungssysteme & Gauß-Verfahren', 'FOS11(T) LB3', 36, null, false),
+  ('fos11-t-skalarprodukt-winkel', 'Skalarprodukt & Winkel zwischen Vektoren', 'FOS11(T) LB4', 37, null, false),
+  ('fos11-t-vektorprodukt-flaecheninhalt', 'Vektorprodukt & Flächeninhalt', 'FOS11(T) LB4', 38, null, false)
 ) as v(slug, title, lehrplan_ref, sequence_order, generator_key, is_published)
 join grades g on g.grade_number = 11 and g.school_track = 'fos'
 on conflict (slug) do update set
+  title = excluded.title,
+  lehrplan_ref = excluded.lehrplan_ref,
+  sequence_order = excluded.sequence_order,
   generator_key = excluded.generator_key,
   is_published = excluded.is_published;
+
+-- The 3 old combined FOS11 topics this realignment split apart no longer
+-- appear in the values() list above, so on a fresh re-seed they'd
+-- otherwise linger as orphaned rows (seed.sql only inserts/updates, it
+-- never deletes). Explicitly unpublish+rename them out of the way so they
+-- stop showing to students without touching any FK'd exercise/attempt
+-- history; a later migration can drop them outright once confirmed unused.
+update topics set is_published = false
+where slug in (
+  'fos11-lineare-quadratische-funktionen',
+  'fos11-funktionsgraphen-skizzieren-ungleichungen',
+  'fos11-monotonie-kruemmung-extrempunkte-wendepunkte'
+);
 
 -- Exercise catalog: one "generated" exercise definition per (topic, tier 1-5)
 -- for the published pilot topics. Each row is just a pointer at a generator
@@ -215,23 +267,40 @@ from (values
   (10, 'mittelschule_m', 'Quadratische Gleichungen gemeistert', 'trophy', 16, '{"type": "topic_mastered", "topicSlug": "ms10-quadratische-gleichungen"}'::jsonb),
   (10, 'mittelschule_m', 'Bruchgleichungen gemeistert', 'trophy', 17, '{"type": "topic_mastered", "topicSlug": "ms10-bruchgleichungen"}'::jsonb),
   (10, 'mittelschule_m', 'Scheitelpunktform gemeistert', 'trophy', 18, '{"type": "topic_mastered", "topicSlug": "ms10-quadratische-funktionen-normalform-scheitelpunktform"}'::jsonb),
-  (11, 'fos', 'Erste Lektion: Funktionen', 'book-open', 1, '{"type": "lesson_completed", "lessonSlug": "fos11-lineare-quadratische-funktionen-ep1"}'::jsonb),
-  (11, 'fos', 'Funktionen gemeistert', 'trophy', 2, '{"type": "topic_mastered", "topicSlug": "fos11-lineare-quadratische-funktionen"}'::jsonb),
-  (11, 'fos', 'Nullstellen gemeistert', 'trophy', 3, '{"type": "topic_mastered", "topicSlug": "fos11-nullstellen-ganzrationaler-funktionen"}'::jsonb),
-  (11, 'fos', 'Symmetrie gemeistert', 'trophy', 4, '{"type": "topic_mastered", "topicSlug": "fos11-verhalten-im-unendlichen-symmetrie"}'::jsonb),
-  (11, 'fos', 'Ungleichungen gemeistert', 'trophy', 5, '{"type": "topic_mastered", "topicSlug": "fos11-funktionsgraphen-skizzieren-ungleichungen"}'::jsonb),
-  (11, 'fos', 'Funktionsterme gemeistert', 'trophy', 6, '{"type": "topic_mastered", "topicSlug": "fos11-funktionsterme-aus-eigenschaften-ermitteln"}'::jsonb),
-  (11, 'fos', 'Differenzenquotient gemeistert', 'trophy', 7, '{"type": "topic_mastered", "topicSlug": "fos11-differenzenquotient-sekantensteigung"}'::jsonb),
-  (11, 'fos', 'Differenzialquotient gemeistert', 'trophy', 8, '{"type": "topic_mastered", "topicSlug": "fos11-differenzialquotient-tangentensteigung"}'::jsonb),
-  (11, 'fos', 'Grenzwerte gemeistert', 'trophy', 9, '{"type": "topic_mastered", "topicSlug": "fos11-grenzwert-differenzierbarkeit"}'::jsonb),
-  (11, 'fos', 'Extrempunkte gemeistert', 'trophy', 10, '{"type": "topic_mastered", "topicSlug": "fos11-monotonie-kruemmung-extrempunkte-wendepunkte"}'::jsonb),
-  (11, 'fos', 'Ergebnisraum gemeistert', 'trophy', 11, '{"type": "topic_mastered", "topicSlug": "fos11-zufallsexperiment-ergebnisraum"}'::jsonb),
-  (11, 'fos', 'Mengenoperationen gemeistert', 'trophy', 12, '{"type": "topic_mastered", "topicSlug": "fos11-ereignisse-mengenoperationen"}'::jsonb),
-  (11, 'fos', 'Vierfeldertafel gemeistert', 'trophy', 13, '{"type": "topic_mastered", "topicSlug": "fos11-vierfeldertafel-haeufigkeiten"}'::jsonb),
-  (11, 'fos', 'Laplace-Wahrscheinlichkeit gemeistert', 'trophy', 14, '{"type": "topic_mastered", "topicSlug": "fos11-laplace-wahrscheinlichkeit"}'::jsonb),
-  (11, 'fos', 'Baumdiagramme gemeistert', 'trophy', 15, '{"type": "topic_mastered", "topicSlug": "fos11-mehrstufige-zufallsexperimente-baumdiagramme"}'::jsonb),
-  (11, 'fos', 'Bedingte Wahrscheinlichkeit gemeistert', 'trophy', 16, '{"type": "topic_mastered", "topicSlug": "fos11-bedingte-wahrscheinlichkeit-unabhaengigkeit"}'::jsonb),
-  (11, 'fos', 'Zählprinzip gemeistert', 'trophy', 17, '{"type": "topic_mastered", "topicSlug": "fos11-kombinatorik-zaehlprinzip"}'::jsonb)
+  (11, 'fos', 'Erste Lektion: Funktionsbegriff', 'book-open', 1, '{"type": "lesson_completed", "lessonSlug": "fos11-funktionsbegriff-ep1"}'::jsonb),
+  (11, 'fos', 'Funktionsbegriff gemeistert', 'trophy', 2, '{"type": "topic_mastered", "topicSlug": "fos11-funktionsbegriff"}'::jsonb),
+  (11, 'fos', 'Lineare Funktionen: Graphen gemeistert', 'trophy', 3, '{"type": "topic_mastered", "topicSlug": "fos11-lineare-funktionen-graphen"}'::jsonb),
+  (11, 'fos', 'Lineare Schnittpunkte gemeistert', 'trophy', 4, '{"type": "topic_mastered", "topicSlug": "fos11-lineare-funktionen-schnittpunkte"}'::jsonb),
+  (11, 'fos', 'Lineare Funktionen mit Parameter gemeistert', 'trophy', 5, '{"type": "topic_mastered", "topicSlug": "fos11-lineare-funktionen-parameter"}'::jsonb),
+  (11, 'fos', 'Quadratische Funktionen: Graphen gemeistert', 'trophy', 6, '{"type": "topic_mastered", "topicSlug": "fos11-quadratische-funktionen-graphen"}'::jsonb),
+  (11, 'fos', 'Scheitelpunktform gemeistert', 'trophy', 7, '{"type": "topic_mastered", "topicSlug": "fos11-scheitelpunktform-allgemeine-form"}'::jsonb),
+  (11, 'fos', 'Quadratische Schnittpunkte gemeistert', 'trophy', 8, '{"type": "topic_mastered", "topicSlug": "fos11-quadratische-funktionen-schnittpunkte"}'::jsonb),
+  (11, 'fos', 'Quadratische Ungleichungen gemeistert', 'trophy', 9, '{"type": "topic_mastered", "topicSlug": "fos11-quadratische-ungleichungen"}'::jsonb),
+  (11, 'fos', 'Funktionsterme gemeistert', 'trophy', 10, '{"type": "topic_mastered", "topicSlug": "fos11-funktionsterme-aus-eigenschaften-ermitteln"}'::jsonb),
+  (11, 'fos', 'Quadratische Funktionen mit Parameter gemeistert', 'trophy', 11, '{"type": "topic_mastered", "topicSlug": "fos11-quadratische-funktionen-parameter"}'::jsonb),
+  (11, 'fos', 'Höhere Funktionen: Graphen gemeistert', 'trophy', 12, '{"type": "topic_mastered", "topicSlug": "fos11-hoehere-funktionen-graphen"}'::jsonb),
+  (11, 'fos', 'Symmetrie gemeistert', 'trophy', 13, '{"type": "topic_mastered", "topicSlug": "fos11-verhalten-im-unendlichen-symmetrie"}'::jsonb),
+  (11, 'fos', 'Nullstellen höheren Grades gemeistert', 'trophy', 14, '{"type": "topic_mastered", "topicSlug": "fos11-nullstellen-ganzrationaler-funktionen"}'::jsonb),
+  (11, 'fos', 'Ungleichungen höheren Grades gemeistert', 'trophy', 15, '{"type": "topic_mastered", "topicSlug": "fos11-hoehere-funktionen-ungleichungen"}'::jsonb),
+  (11, 'fos', 'Differenzenquotient gemeistert', 'trophy', 16, '{"type": "topic_mastered", "topicSlug": "fos11-differenzenquotient-sekantensteigung"}'::jsonb),
+  (11, 'fos', 'Differenzialquotient gemeistert', 'trophy', 17, '{"type": "topic_mastered", "topicSlug": "fos11-differenzialquotient-tangentensteigung"}'::jsonb),
+  (11, 'fos', 'Grenzwerte gemeistert', 'trophy', 18, '{"type": "topic_mastered", "topicSlug": "fos11-grenzwert-differenzierbarkeit"}'::jsonb),
+  (11, 'fos', 'Ableitungsregeln gemeistert', 'trophy', 19, '{"type": "topic_mastered", "topicSlug": "fos11-ableitungsregeln"}'::jsonb),
+  (11, 'fos', 'Erste Anwendungen der Ableitung gemeistert', 'trophy', 20, '{"type": "topic_mastered", "topicSlug": "fos11-ableitung-erste-anwendungen"}'::jsonb),
+  (11, 'fos', 'Monotonie & Extrempunkte gemeistert', 'trophy', 21, '{"type": "topic_mastered", "topicSlug": "fos11-monotonie-extrempunkte"}'::jsonb),
+  (11, 'fos', 'Krümmung & Wendepunkte gemeistert', 'trophy', 22, '{"type": "topic_mastered", "topicSlug": "fos11-kruemmung-wendepunkte"}'::jsonb),
+  (11, 'fos', 'Alternative Kriterien gemeistert', 'trophy', 23, '{"type": "topic_mastered", "topicSlug": "fos11-alternative-kriterien-extrem-wendepunkte"}'::jsonb),
+  (11, 'fos', 'Kurvendiskussion gemeistert', 'trophy', 24, '{"type": "topic_mastered", "topicSlug": "fos11-kurvendiskussion"}'::jsonb),
+  (11, 'fos', 'Ergebnisraum gemeistert', 'trophy', 25, '{"type": "topic_mastered", "topicSlug": "fos11-zufallsexperiment-ergebnisraum"}'::jsonb),
+  (11, 'fos', 'Mengenoperationen gemeistert', 'trophy', 26, '{"type": "topic_mastered", "topicSlug": "fos11-ereignisse-mengenoperationen"}'::jsonb),
+  (11, 'fos', 'Absolute & relative Häufigkeit gemeistert', 'trophy', 27, '{"type": "topic_mastered", "topicSlug": "fos11-absolute-relative-haeufigkeit"}'::jsonb),
+  (11, 'fos', 'Wahrscheinlichkeitsregeln gemeistert', 'trophy', 28, '{"type": "topic_mastered", "topicSlug": "fos11-wahrscheinlichkeiten-von-ereignissen"}'::jsonb),
+  (11, 'fos', 'Laplace-Wahrscheinlichkeit gemeistert', 'trophy', 29, '{"type": "topic_mastered", "topicSlug": "fos11-laplace-wahrscheinlichkeit"}'::jsonb),
+  (11, 'fos', 'Baumdiagramme gemeistert', 'trophy', 30, '{"type": "topic_mastered", "topicSlug": "fos11-mehrstufige-zufallsexperimente-baumdiagramme"}'::jsonb),
+  (11, 'fos', 'Vierfeldertafel gemeistert', 'trophy', 31, '{"type": "topic_mastered", "topicSlug": "fos11-vierfeldertafel-haeufigkeiten"}'::jsonb),
+  (11, 'fos', 'Bedingte Wahrscheinlichkeit gemeistert', 'trophy', 32, '{"type": "topic_mastered", "topicSlug": "fos11-bedingte-wahrscheinlichkeit-unabhaengigkeit"}'::jsonb),
+  (11, 'fos', 'Zählprinzip gemeistert', 'trophy', 33, '{"type": "topic_mastered", "topicSlug": "fos11-kombinatorik-zaehlprinzip"}'::jsonb),
+  (11, 'fos', 'Stichproben gemeistert', 'trophy', 34, '{"type": "topic_mastered", "topicSlug": "fos11-geordnete-ungeordnete-stichproben"}'::jsonb)
 ) as v(grade_number, school_track, title, icon_key, sequence_order, unlock_rule)
 join grades g on g.grade_number = v.grade_number and g.school_track = v.school_track::school_track
 where not exists (

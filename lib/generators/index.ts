@@ -4,7 +4,6 @@ import { generate as geometryAreaGenerator } from "./geometryAreaGenerator";
 import { generate as placeValueGenerator } from "./placeValueGenerator";
 import { generate as linearEquationGenerator } from "./linearEquationGenerator";
 import { generate as powersRootsGenerator } from "./powersRootsGenerator";
-import { generate as polynomialFunctionsGenerator } from "./polynomialFunctionsGenerator";
 import { generate as logarithmGenerator } from "./logarithmGenerator";
 import { generate as exponentialGrowthGenerator } from "./exponentialGrowthGenerator";
 import { generate as similarityGenerator } from "./similarityGenerator";
@@ -20,12 +19,10 @@ import { generate as quadraticEquationGenerator } from "./quadraticEquationGener
 import { generate as fractionEquationGenerator } from "./fractionEquationGenerator";
 import { generate as vertexFormConversionGenerator } from "./vertexFormConversionGenerator";
 import { generate as endBehaviorSymmetryGenerator } from "./endBehaviorSymmetryGenerator";
-import { generate as inequalityGenerator } from "./inequalityGenerator";
 import { generate as functionFromZerosGenerator } from "./functionFromZerosGenerator";
 import { generate as differenceQuotientGenerator } from "./differenceQuotientGenerator";
 import { generate as derivativeSlopeGenerator } from "./derivativeSlopeGenerator";
 import { generate as limitGenerator } from "./limitGenerator";
-import { generate as extremumViaDerivativeGenerator } from "./extremumViaDerivativeGenerator";
 import { generate as sampleSpaceGenerator } from "./sampleSpaceGenerator";
 import { generate as setOperationsGenerator } from "./setOperationsGenerator";
 import { generate as contingencyTableGenerator } from "./contingencyTableGenerator";
@@ -46,6 +43,26 @@ import { generate as polygonAreaGenerator } from "./polygonAreaGenerator";
 import { generate as cuboidSurfaceVolumeGenerator } from "./cuboidSurfaceVolumeGenerator";
 import { generate as termEvaluationGenerator } from "./termEvaluationGenerator";
 import { generate as directProportionGenerator } from "./directProportionGenerator";
+import { generate as functionConceptGenerator } from "./functionConceptGenerator";
+import { generate as linearGraphGenerator } from "./linearGraphGenerator";
+import { generate as lineIntersectionGenerator } from "./lineIntersectionGenerator";
+import { generate as linearParameterGenerator } from "./linearParameterGenerator";
+import { generate as quadraticGraphGenerator } from "./quadraticGraphGenerator";
+import { generate as quadraticInequalityGenerator } from "./quadraticInequalityGenerator";
+import { generate as quadraticParameterGenerator } from "./quadraticParameterGenerator";
+import { generate as higherDegreeGraphGenerator } from "./higherDegreeGraphGenerator";
+import { generate as higherDegreeRootsGenerator } from "./higherDegreeRootsGenerator";
+import { generate as higherDegreeInequalityGenerator } from "./higherDegreeInequalityGenerator";
+import { generate as derivativeRulesGenerator } from "./derivativeRulesGenerator";
+import { generate as derivativeApplicationGenerator } from "./derivativeApplicationGenerator";
+import { generate as monotonicityExtremaGenerator } from "./monotonicityExtremaGenerator";
+import { generate as curvatureInflectionGenerator } from "./curvatureInflectionGenerator";
+import { generate as secondDerivativeTestGenerator } from "./secondDerivativeTestGenerator";
+import { generate as curveSketchingGenerator } from "./curveSketchingGenerator";
+import { generate as relativeFrequencyGenerator } from "./relativeFrequencyGenerator";
+import { generate as probabilityRulesGenerator } from "./probabilityRulesGenerator";
+import { generate as countingPrincipleGenerator } from "./countingPrincipleGenerator";
+import { generate as samplingGenerator } from "./samplingGenerator";
 import type { GeneratorFn } from "./types";
 
 export const generatorRegistry: Record<string, GeneratorFn> = {
@@ -55,7 +72,6 @@ export const generatorRegistry: Record<string, GeneratorFn> = {
   placeValueGenerator,
   linearEquationGenerator,
   powersRootsGenerator,
-  polynomialFunctionsGenerator,
   logarithmGenerator,
   exponentialGrowthGenerator,
   similarityGenerator,
@@ -71,12 +87,10 @@ export const generatorRegistry: Record<string, GeneratorFn> = {
   fractionEquationGenerator,
   vertexFormConversionGenerator,
   endBehaviorSymmetryGenerator,
-  inequalityGenerator,
   functionFromZerosGenerator,
   differenceQuotientGenerator,
   derivativeSlopeGenerator,
   limitGenerator,
-  extremumViaDerivativeGenerator,
   sampleSpaceGenerator,
   setOperationsGenerator,
   contingencyTableGenerator,
@@ -97,6 +111,26 @@ export const generatorRegistry: Record<string, GeneratorFn> = {
   cuboidSurfaceVolumeGenerator,
   termEvaluationGenerator,
   directProportionGenerator,
+  functionConceptGenerator,
+  linearGraphGenerator,
+  lineIntersectionGenerator,
+  linearParameterGenerator,
+  quadraticGraphGenerator,
+  quadraticInequalityGenerator,
+  quadraticParameterGenerator,
+  higherDegreeGraphGenerator,
+  higherDegreeRootsGenerator,
+  higherDegreeInequalityGenerator,
+  derivativeRulesGenerator,
+  derivativeApplicationGenerator,
+  monotonicityExtremaGenerator,
+  curvatureInflectionGenerator,
+  secondDerivativeTestGenerator,
+  curveSketchingGenerator,
+  relativeFrequencyGenerator,
+  probabilityRulesGenerator,
+  countingPrincipleGenerator,
+  samplingGenerator,
 };
 
 export type { GeneratedExercise, GeneratedAnswer, SolutionStep, GeneratorArgs } from "./types";

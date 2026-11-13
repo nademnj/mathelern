@@ -1,0 +1,38 @@
+{
+  "slug": "fos11-absolute-relative-haeufigkeit-ep1",
+  "topicSlug": "fos11-absolute-relative-haeufigkeit",
+  "topicRef": "FOS11 3.2.1",
+  "title": "Absolute und relative Häufigkeit",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro", "narration": "Wenn du ein Zufallsexperiment mehrmals durchführst, kannst du mitzählen, wie oft ein Ereignis eintritt – das ist die absolute Häufigkeit." },
+    { "beatId": "absolute", "narration": "Die absolute Häufigkeit k ist einfach die Anzahl der Treffer bei n Versuchen – eine ganze Zahl, zum Beispiel k gleich 12 Treffer." },
+    { "beatId": "relative", "narration": "Die relative Häufigkeit h setzt die Treffer ins Verhältnis zur Gesamtzahl: h ist gleich k durch n. So kannst du Ergebnisse verschiedener Versuchsreihen vergleichen." },
+    { "beatId": "example", "narration": "Bei n gleich 20 Versuchen traten k gleich 5 Treffer auf. Die relative Häufigkeit ist dann h gleich 5 durch 20 gleich 0,25." },
+    { "beatId": "law", "narration": "Empirisches Gesetz der großen Zahlen: Je mehr Versuche du durchführst, desto mehr nähert sich die relative Häufigkeit der tatsächlichen Wahrscheinlichkeit des Ereignisses an." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Absolute Häufigkeit zählt, relative Häufigkeit h gleich k durch n vergleicht – und bei vielen Versuchen nähert sich h der Wahrscheinlichkeit an." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Idee", "expression": "mehrmals testen → Treffer zählen" }
+    ] } },
+    { "beatId": "beat-absolute", "narrationRef": "absolute", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Absolute Häufigkeit", "expression": "k = Anzahl der Treffer bei n Versuchen" }
+    ] } },
+    { "beatId": "beat-relative", "narrationRef": "relative", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Formel", "expression": "h = k / n" }
+    ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "n = 20, k = 5", "expression": "h = 5 / 20" },
+      { "label": "Ergebnis", "expression": "h = 0,25" }
+    ] } },
+    { "beatId": "beat-law", "narrationRef": "law", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Gesetz der großen Zahlen", "expression": "n groß → h ≈ P(Ereignis)" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "h = k / n" }
+    ] } }
+  ],
+  "videoUrl": null
+}

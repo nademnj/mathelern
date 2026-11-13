@@ -1,0 +1,103 @@
+{
+  "slug": "fos11-quadratische-funktionen-graphen-ep1",
+  "topicSlug": "fos11-quadratische-funktionen-graphen",
+  "topicRef": "FOS11 1.3.1",
+  "title": "Quadratische Funktionen: Gleichungen und Graphen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_realworld", "narration": "Die Flugbahn eines geworfenen Balls oder die Bremsstrecke eines Autos sind quadratisch – sie folgen einer Parabel." },
+    { "beatId": "properties", "narration": "Eine quadratische Funktion y gleich x hoch 2 plus p mal x plus q hat einen Scheitelpunkt – den höchsten oder tiefsten Punkt der Parabel. Seine x-Koordinate findest du mit x_s gleich minus p durch 2." },
+    { "beatId": "yintercept", "narration": "Der y-Achsenabschnitt q ist der Funktionswert an der Stelle x gleich 0 – er lässt sich direkt aus der Gleichung ablesen." },
+    { "beatId": "example_evaluate", "narration": "Für y gleich x hoch 2 minus 2x minus 3 berechnen wir y für x gleich 1: 1 minus 2 minus 3 ergibt minus 4." },
+    { "beatId": "example_vertex", "narration": "Der Scheitelpunkt dieser Funktion liegt bei x_s gleich minus (minus 2) durch 2, also x_s gleich 1. Eingesetzt ergibt sich y_s gleich minus 4." },
+    { "beatId": "visual", "narration": "Beim Ball ist der Scheitelpunkt der höchste Punkt der Flugbahn – danach fällt der Ball wieder." },
+    { "beatId": "recap", "narration": "Zusammengefasst: q ist der y-Achsenabschnitt, der Scheitelpunkt liegt bei x_s gleich minus p durch 2." }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "AnimatedCurveViz",
+      "props": {
+        "curveType": "quadratic",
+        "a": -1,
+        "b": 0,
+        "c": 4,
+        "xMin": -2,
+        "xMax": 2,
+        "mover": "⚽",
+        "markVertex": "Scheitelpunkt (Höhepunkt)",
+        "label": "Flugbahn eines geworfenen Balls – der Scheitelpunkt ist der höchste Punkt"
+      }
+    },
+    {
+      "beatId": "beat-properties",
+      "narrationRef": "properties",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Funktionsgleichung", "expression": "y = x² + px + q" },
+          { "label": "Scheitelpunktformel", "expression": "x_s = -p / 2" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-yintercept",
+      "narrationRef": "yintercept",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "q = y-Achsenabschnitt = f(0)" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-evaluate",
+      "narrationRef": "example_evaluate",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Funktionsgleichung", "expression": "y = x² - 2x - 3" },
+          { "label": "Einsetzen", "expression": "y = 1² - 2 · 1 - 3" },
+          { "label": "Ergebnis", "expression": "y = -4" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-vertex",
+      "narrationRef": "example_vertex",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "x-Koordinate", "expression": "x_s = -(-2) / 2 = 1" },
+          { "label": "y-Koordinate", "expression": "y_s = 1² - 2 · 1 - 3 = -4" },
+          { "label": "Scheitelpunkt", "expression": "S(1 | -4)" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-visual",
+      "narrationRef": "visual",
+      "component": "CoordinatePlaneViz",
+      "props": {
+        "range": 6,
+        "points": [
+          { "x": 1, "y": -4, "label": "Scheitel" },
+          { "x": 0, "y": -3, "label": "q" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "q = y-Achsenabschnitt, x_s = -p/2" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

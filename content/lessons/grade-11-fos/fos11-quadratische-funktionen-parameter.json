@@ -1,0 +1,86 @@
+{
+  "slug": "fos11-quadratische-funktionen-parameter-ep1",
+  "topicSlug": "fos11-quadratische-funktionen-parameter",
+  "topicRef": "FOS11 1.3.6",
+  "title": "Quadratische Funktionen mit Parameter",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_why", "narration": "Enthält eine quadratische Funktion einen Parameter k, kannst du mit einer zusätzlichen Information – etwa einer bekannten Nullstelle – genau den passenden Wert von k bestimmen." },
+    { "beatId": "method", "narration": "Du setzt die bekannte Nullstelle in die Funktionsgleichung ein, setzt das Ergebnis gleich 0 und löst nach k auf." },
+    { "beatId": "example_setup", "narration": "Die Funktion y gleich x hoch 2 plus 2x plus k hat eine Nullstelle bei x gleich 1. Wir setzen x gleich 1 ein." },
+    { "beatId": "example_solve", "narration": "1 hoch 2 plus 2 mal 1 plus k gleich 0 ergibt 3 plus k gleich 0, also k gleich minus 3." },
+    { "beatId": "double_root", "narration": "Eine Parabel berührt die x-Achse in genau einem Punkt, wenn die Diskriminante p hoch 2 minus 4k gleich 0 ist – dann gilt k gleich p hoch 2 durch 4." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Nullstelle einsetzen und nach k auflösen. Für eine doppelte Nullstelle gilt zusätzlich k gleich p hoch 2 durch 4." }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Ein Parameter beschreibt eine ganze Familie von Parabeln. Eine zusätzliche Bedingung – zum Beispiel eine bekannte Nullstelle – legt fest, welche Parabel genau gemeint ist."
+      }
+    },
+    {
+      "beatId": "beat-method",
+      "narrationRef": "method",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Vorgehen", "expression": "Nullstelle x0 einsetzen" },
+          { "label": "Bedingung", "expression": "f(x0) = 0" },
+          { "label": "Ziel", "expression": "Nach k auflösen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-setup",
+      "narrationRef": "example_setup",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Funktion", "expression": "y = x² + 2x + k" },
+          { "label": "Nullstelle", "expression": "x = 1" },
+          { "label": "Einsetzen", "expression": "1² + 2 · 1 + k = 0" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-solve",
+      "narrationRef": "example_solve",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Vereinfachen", "expression": "3 + k = 0" },
+          { "label": "Ergebnis", "expression": "k = -3" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-double-root",
+      "narrationRef": "double_root",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Diskriminantenbedingung", "expression": "p² - 4k = 0" },
+          { "label": "Nach k auflösen", "expression": "k = p² / 4" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Nullstelle einsetzen → nach k auflösen" },
+          { "label": "Doppelte Nullstelle", "expression": "k = p² / 4" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

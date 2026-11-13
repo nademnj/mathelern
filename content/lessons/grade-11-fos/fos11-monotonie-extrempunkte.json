@@ -1,0 +1,38 @@
+{
+  "slug": "fos11-monotonie-extrempunkte-ep1",
+  "topicSlug": "fos11-monotonie-extrempunkte",
+  "topicRef": "FOS11 2.2.1",
+  "title": "Monotonieverhalten und Extrempunkte",
+  "episodeNumber": 1,
+  "estimatedMinutes": 5,
+  "script": [
+    { "beatId": "intro", "narration": "Das Vorzeichen der Ableitung f'(x) verrät dir, ob die Funktion f steigt oder fällt – das nennt man das Monotonieverhalten." },
+    { "beatId": "why", "narration": "Ist f'(x) größer als 0, steigt die Funktion. Ist f'(x) kleiner als 0, fällt sie. Genau an den Stellen, wo sich das Vorzeichen ändert, liegt ein Extrempunkt." },
+    { "beatId": "method", "narration": "Notwendige Bedingung für einen Extrempunkt: f'(x) gleich 0. Wechselt das Vorzeichen von f' dort von Plus nach Minus, liegt ein Hochpunkt vor. Wechselt es von Minus nach Plus, liegt ein Tiefpunkt vor." },
+    { "beatId": "example", "narration": "Beispiel: f'(x) gleich 3x hoch 2 minus 12 hat die Nullstellen x gleich minus 2 und x gleich 2. Bei x gleich minus 2 wechselt f' von Plus nach Minus – ein Hochpunkt. Bei x gleich 2 wechselt f' von Minus nach Plus – ein Tiefpunkt." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Ableitung gleich 0 setzen liefert die Extremstellen, der Vorzeichenwechsel von f' entscheidet, ob es ein Hoch- oder ein Tiefpunkt ist." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "f'(x) > 0", "expression": "Funktion steigt" },
+      { "label": "f'(x) < 0", "expression": "Funktion fällt" }
+    ] } },
+    { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Vorzeichenwechsel von f'", "expression": "+ → - : Hochpunkt      - → + : Tiefpunkt" }
+    ] } },
+    { "beatId": "beat-method", "narrationRef": "method", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Notwendige Bedingung", "expression": "f'(x) = 0" },
+      { "label": "Hinreichend", "expression": "Vorzeichenwechsel von f' an dieser Stelle prüfen" }
+    ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Ableitung", "expression": "f'(x) = 3x² - 12" },
+      { "label": "Nullsetzen", "expression": "3x² - 12 = 0 → x = -2 oder x = 2" },
+      { "label": "x = -2: + → -", "expression": "Hochpunkt" },
+      { "label": "x = 2: - → +", "expression": "Tiefpunkt" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "f'(x) = 0 und Vorzeichenwechsel → Hoch- oder Tiefpunkt" }
+    ] } }
+  ],
+  "videoUrl": null
+}

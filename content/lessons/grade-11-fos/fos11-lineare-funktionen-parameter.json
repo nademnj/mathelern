@@ -1,0 +1,83 @@
+{
+  "slug": "fos11-lineare-funktionen-parameter-ep1",
+  "topicSlug": "fos11-lineare-funktionen-parameter",
+  "topicRef": "FOS11 1.2.3",
+  "title": "Lineare Funktionen mit Parameter",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_why", "narration": "Manchmal enthält eine Funktionsgleichung einen Parameter a statt einer festen Zahl. Wenn du weißt, dass der Graph durch einen bestimmten Punkt geht, kannst du a berechnen." },
+    { "beatId": "method", "narration": "Du setzt die Koordinaten des gegebenen Punktes in die Funktionsgleichung ein und löst die entstehende Gleichung nach a auf." },
+    { "beatId": "example_setup", "narration": "Die Funktion f(x) gleich a mal x plus 2 geht durch den Punkt P(1|5). Wir setzen x gleich 1 und y gleich 5 ein." },
+    { "beatId": "example_solve", "narration": "a mal 1 plus 2 gleich 5 ergibt a plus 2 gleich 5, also a gleich 3." },
+    { "beatId": "example_result", "narration": "Die gesuchte Funktion lautet also f(x) gleich 3x plus 2." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Punkt einsetzen, Gleichung nach a auflösen – fertig ist der Parameter." }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Ein Parameter macht eine ganze Familie von Geraden möglich. Ein bekannter Punkt legt fest, welche Gerade aus dieser Familie tatsächlich gemeint ist."
+      }
+    },
+    {
+      "beatId": "beat-method",
+      "narrationRef": "method",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Vorgehen", "expression": "Punkt P(x0|y0) einsetzen" },
+          { "label": "Ziel", "expression": "Entstehende Gleichung nach a auflösen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-setup",
+      "narrationRef": "example_setup",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Funktion", "expression": "f(x) = a · x + 2" },
+          { "label": "Punkt", "expression": "P(1|5)" },
+          { "label": "Einsetzen", "expression": "a · 1 + 2 = 5" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-solve",
+      "narrationRef": "example_solve",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Vereinfachen", "expression": "a + 2 = 5" },
+          { "label": "Ergebnis", "expression": "a = 3" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-result",
+      "narrationRef": "example_result",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Funktionsgleichung", "expression": "f(x) = 3x + 2" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Punkt einsetzen → nach a auflösen" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

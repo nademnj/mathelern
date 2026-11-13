@@ -1,0 +1,39 @@
+{
+  "slug": "fos11-geordnete-ungeordnete-stichproben-ep1",
+  "topicSlug": "fos11-geordnete-ungeordnete-stichproben",
+  "topicRef": "FOS11 3.3.2",
+  "title": "Geordnete und ungeordnete Stichproben",
+  "episodeNumber": 1,
+  "estimatedMinutes": 5,
+  "script": [
+    { "beatId": "intro", "narration": "Wenn du aus einer Menge von Elementen eine Stichprobe ohne Zurücklegen ziehst, macht es einen Unterschied, ob die Reihenfolge zählt oder nicht." },
+    { "beatId": "ordered", "narration": "Geordnete Stichprobe: Die Reihenfolge ist wichtig, zum Beispiel bei Platzierungen. Die Anzahl der Möglichkeiten ist n! durch n minus r Fakultät." },
+    { "beatId": "orderedExample", "narration": "3 aus 5 Elementen geordnet auswählen: 5 Fakultät durch 2 Fakultät gleich 5 mal 4 mal 3 gleich 60 Möglichkeiten." },
+    { "beatId": "unordered", "narration": "Ungeordnete Stichprobe: Die Reihenfolge spielt keine Rolle, zum Beispiel bei einer Gruppenauswahl. Die Anzahl der Möglichkeiten ist n! durch r Fakultät mal n minus r Fakultät." },
+    { "beatId": "unorderedExample", "narration": "3 aus 5 Elementen ungeordnet auswählen: 5 Fakultät durch 3 Fakultät mal 2 Fakultät gleich 10 Möglichkeiten – weniger als geordnet, weil jede Auswahl mehrfach gezählt würde." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Zählt die Reihenfolge, nutze n! durch n minus r Fakultät. Zählt sie nicht, teile zusätzlich durch r Fakultät." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Idee", "expression": "ohne Zurücklegen: Reihenfolge wichtig?" }
+    ] } },
+    { "beatId": "beat-ordered", "narrationRef": "ordered", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Geordnet", "expression": "nPr = n! / (n - r)!" }
+    ] } },
+    { "beatId": "beat-orderedExample", "narrationRef": "orderedExample", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "3 aus 5, geordnet", "expression": "5! / 2! = 5 · 4 · 3" },
+      { "label": "Ergebnis", "expression": "60" }
+    ] } },
+    { "beatId": "beat-unordered", "narrationRef": "unordered", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Ungeordnet", "expression": "nCr = n! / (r! · (n - r)!)" }
+    ] } },
+    { "beatId": "beat-unorderedExample", "narrationRef": "unorderedExample", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "3 aus 5, ungeordnet", "expression": "5! / (3! · 2!)" },
+      { "label": "Ergebnis", "expression": "10" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "geordnet: n!/(n-r)!   ungeordnet: n!/(r!·(n-r)!)" }
+    ] } }
+  ],
+  "videoUrl": null
+}

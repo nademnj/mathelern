@@ -1,0 +1,35 @@
+{
+  "slug": "fos11-alternative-kriterien-extrem-wendepunkte-ep1",
+  "topicSlug": "fos11-alternative-kriterien-extrem-wendepunkte",
+  "topicRef": "FOS11 2.2.3",
+  "title": "Alternative Kriterien zur Bestimmung von Extrem- und Wendepunkten",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro", "narration": "Statt jedes Mal den Vorzeichenwechsel von f' oder f'' zu untersuchen, gibt es schnellere Kriterien über die höheren Ableitungen an einer einzigen Stelle." },
+    { "beatId": "extremumCriterion", "narration": "Hinreichendes Kriterium für Extrempunkte: Gilt f'(x0) gleich 0 und f''(x0) kleiner 0, liegt ein Hochpunkt vor. Gilt f'(x0) gleich 0 und f''(x0) größer 0, liegt ein Tiefpunkt vor." },
+    { "beatId": "inflectionCriterion", "narration": "Hinreichendes Kriterium für Wendepunkte: Gilt f''(x0) gleich 0 und f'''(x0) ungleich 0, liegt bei x0 ein Wendepunkt vor." },
+    { "beatId": "example", "narration": "Beispiel: f'(x0) gleich 0 und f''(x0) gleich minus 4. Da f''(x0) kleiner 0 ist, liegt bei x0 ein Hochpunkt vor – ganz ohne Vorzeichentabelle." },
+    { "beatId": "recap", "narration": "Zusammengefasst: f''(x0) entscheidet direkt über Hoch- oder Tiefpunkt, f'''(x0) ungleich 0 bei f''(x0) gleich 0 bestätigt einen Wendepunkt." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Idee", "expression": "Höhere Ableitungen an EINER Stelle statt Vorzeichentabelle" }
+    ] } },
+    { "beatId": "beat-extremumCriterion", "narrationRef": "extremumCriterion", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Kriterium Hochpunkt", "expression": "f'(x₀) = 0 und f''(x₀) < 0 ⇒ Hochpunkt" },
+      { "label": "Kriterium Tiefpunkt", "expression": "f'(x₀) = 0 und f''(x₀) > 0 ⇒ Tiefpunkt" }
+    ] } },
+    { "beatId": "beat-inflectionCriterion", "narrationRef": "inflectionCriterion", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Kriterium Wendepunkt", "expression": "f''(x₀) = 0 und f'''(x₀) ≠ 0 ⇒ Wendepunkt" }
+    ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Gegeben", "expression": "f'(x₀) = 0, f''(x₀) = -4" },
+      { "label": "Anwendung", "expression": "f''(x₀) = -4 < 0 ⇒ Hochpunkt" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "f'' entscheidet Hoch-/Tiefpunkt, f''' ≠ 0 bestätigt Wendepunkt" }
+    ] } }
+  ],
+  "videoUrl": null
+}

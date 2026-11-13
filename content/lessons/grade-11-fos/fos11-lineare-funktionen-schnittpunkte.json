@@ -1,0 +1,85 @@
+{
+  "slug": "fos11-lineare-funktionen-schnittpunkte-ep1",
+  "topicSlug": "fos11-lineare-funktionen-schnittpunkte",
+  "topicRef": "FOS11 1.2.2",
+  "title": "Lineare Funktionen: Schnittpunkte",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_why", "narration": "Zwei Geraden schneiden sich in genau einem Punkt, wenn sie unterschiedliche Steigungen haben. Diesen Schnittpunkt zu berechnen, brauchst du zum Beispiel, um zu bestimmen, wann zwei Angebote gleich teuer sind." },
+    { "beatId": "method", "narration": "Um den Schnittpunkt zu finden, setzt du die beiden Funktionsgleichungen gleich und löst nach x auf. Danach setzt du das Ergebnis in eine der beiden Gleichungen ein, um y zu berechnen." },
+    { "beatId": "example_setup", "narration": "Gegeben sind die Geraden y gleich 2x plus 1 und y gleich minus 1x plus 7. Wir setzen beide Terme gleich." },
+    { "beatId": "example_solve", "narration": "2x plus 1 gleich minus x plus 7 ergibt 3x gleich 6, also x gleich 2. Eingesetzt in die erste Gleichung ergibt y gleich 2 mal 2 plus 1, also y gleich 5." },
+    { "beatId": "example_point", "narration": "Der Schnittpunkt der beiden Geraden liegt also bei S(2|5)." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Gleichsetzen, nach x auflösen, dann y berechnen – fertig ist der Schnittpunkt." }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Der Schnittpunkt zweier Geraden zeigt, wann zwei linear wachsende Größen – etwa zwei Tarife oder Angebote – gleich groß sind."
+      }
+    },
+    {
+      "beatId": "beat-method",
+      "narrationRef": "method",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Schritt 1", "expression": "Geraden gleichsetzen: m₁x + t₁ = m₂x + t₂" },
+          { "label": "Schritt 2", "expression": "Nach x auflösen" },
+          { "label": "Schritt 3", "expression": "x in eine Gleichung einsetzen, um y zu erhalten" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-setup",
+      "narrationRef": "example_setup",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Geraden", "expression": "y = 2x + 1 und y = -1x + 7" },
+          { "label": "Gleichsetzen", "expression": "2x + 1 = -x + 7" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-solve",
+      "narrationRef": "example_solve",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Zusammenfassen", "expression": "3x = 6" },
+          { "label": "x-Koordinate", "expression": "x = 2" },
+          { "label": "y-Koordinate", "expression": "y = 2 · 2 + 1 = 5" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-point",
+      "narrationRef": "example_point",
+      "component": "CoordinatePlaneViz",
+      "props": {
+        "range": 8,
+        "points": [
+          { "x": 2, "y": 5, "label": "S(2|5)" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Gleichsetzen → x berechnen → y berechnen" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

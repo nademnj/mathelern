@@ -1,16 +1,19 @@
 {
   "slug": "fos11-nullstellen-ganzrationaler-funktionen-ep1",
   "topicSlug": "fos11-nullstellen-ganzrationaler-funktionen",
-  "topicRef": "FOS11 LB1",
-  "title": "Nullstellen ganzrationaler Funktionen",
+  "topicRef": "FOS11 1.4.3",
+  "title": "Nullstellen ganzrationaler Funktionen höheren Grades",
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Nullstellen sind die Stellen, an denen der Graph einer Funktion die x-Achse schneidet – dort ist y gleich 0." },
-    { "beatId": "why", "narration": "Nullstellen verraten dir, wann ein Prozess startet oder endet – zum Beispiel, wann ein Gewinn bei null liegt." },
-    { "beatId": "method", "narration": "Bei quadratischen Funktionen nutzt du die Mitternachtsformel: x gleich minus p plus/minus Wurzel aus (p hoch 2 minus 4q), geteilt durch 2." },
-    { "beatId": "example", "narration": "Für x hoch 2 plus 3x minus 4 gleich 0 ergibt die Mitternachtsformel die Lösungen x1 gleich -4 und x2 gleich 1." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Nullstellen findest du, indem du die Funktionsgleichung gleich 0 setzt und auflöst." }
+    { "beatId": "intro", "narration": "Nullstellen sind die Stellen, an denen der Graph einer Funktion die x-Achse schneidet – dort ist y gleich 0. Bei einer Funktion dritten Grades gibt es bis zu drei davon." },
+    { "beatId": "why", "narration": "Kennst du bereits eine Nullstelle, kannst du die Funktion vereinfachen und die restlichen Nullstellen leichter finden – zum Beispiel, um alle Gewinnschwellen eines Unternehmens zu bestimmen." },
+    { "beatId": "method_division", "narration": "Ist x1 eine bekannte Nullstelle, kannst du den Linearfaktor (x minus x1) durch Polynomdivision abspalten. Es bleibt eine quadratische Gleichung übrig." },
+    { "beatId": "method_quadratic", "narration": "Diese quadratische Gleichung löst du wie gewohnt mit der Mitternachtsformel – das liefert die beiden restlichen Nullstellen." },
+    { "beatId": "example_division", "narration": "Für x hoch 3 minus 2x hoch 2 minus 5x plus 6 mit bekannter Nullstelle x1 gleich 1 ergibt die Polynomdivision x hoch 2 minus 1x minus 6." },
+    { "beatId": "example_quadratic", "narration": "Die Mitternachtsformel liefert für x hoch 2 minus 1x minus 6 gleich 0 die Lösungen x2 gleich minus 2 und x3 gleich 3." },
+    { "beatId": "example_result", "narration": "Die Funktion hat also drei Nullstellen: minus 2, 1 und 3. Die größte davon ist x gleich 3." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Bekannte Nullstelle abspalten, quadratische Gleichung mit der Mitternachtsformel lösen, alle Nullstellen zusammenfassen." }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "AnimatedCurveViz", "props": {
@@ -21,20 +24,33 @@
       "xMin": -5,
       "xMax": 2,
       "mover": "💰",
-      "label": "Gewinnkurve: die Nullstellen sind die Gewinnschwelle (Break-even)"
+      "label": "Gewinnkurve: die Nullstellen sind die Gewinnschwellen (Break-even)"
     } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Gewinnschwelle, Break-even-Punkt" }
+      { "label": "Anwendung", "expression": "Alle Gewinnschwellen eines Unternehmens bestimmen" }
     ] } },
-    { "beatId": "beat-method", "narrationRef": "method", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Mitternachtsformel", "expression": "x = (-p ± √(p² - 4q)) / 2" }
+    { "beatId": "beat-method-division", "narrationRef": "method_division", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Bekannte Nullstelle", "expression": "x₁ gegeben" },
+      { "label": "Polynomdivision", "expression": "(x³ + ax² + bx + c) : (x - x₁) = x² + ux + v" }
     ] } },
-    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gleichung", "expression": "x² + 3x - 4 = 0" },
-      { "label": "Lösungen", "expression": "x₁ = -4, x₂ = 1" }
+    { "beatId": "beat-method-quadratic", "narrationRef": "method_quadratic", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Mitternachtsformel", "expression": "x = (-u ± √(u² - 4v)) / 2" }
+    ] } },
+    { "beatId": "beat-example-division", "narrationRef": "example_division", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Funktion", "expression": "y = x³ - 2x² - 5x + 6" },
+      { "label": "Bekannte Nullstelle", "expression": "x₁ = 1" },
+      { "label": "Polynomdivision", "expression": "(x³ - 2x² - 5x + 6) : (x - 1) = x² - 1x - 6" }
+    ] } },
+    { "beatId": "beat-example-quadratic", "narrationRef": "example_quadratic", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Gleichung", "expression": "x² - 1x - 6 = 0" },
+      { "label": "Lösungen", "expression": "x₂ = -2, x₃ = 3" }
+    ] } },
+    { "beatId": "beat-example-result", "narrationRef": "example_result", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Alle Nullstellen", "expression": "x₁ = 1, x₂ = -2, x₃ = 3" },
+      { "label": "Größte Nullstelle", "expression": "x = 3" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Nullstelle: Funktionsgleichung = 0 setzen" }
+      { "label": "Merksatz", "expression": "Bekannte Nullstelle abspalten → quadratische Gleichung lösen" }
     ] } }
   ],
   "videoUrl": null

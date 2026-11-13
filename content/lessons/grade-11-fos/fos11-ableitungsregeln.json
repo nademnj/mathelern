@@ -1,0 +1,41 @@
+{
+  "slug": "fos11-ableitungsregeln-ep1",
+  "topicSlug": "fos11-ableitungsregeln",
+  "topicRef": "FOS11 2.1.2",
+  "title": "Ableitungsregeln für ganzrationale Funktionen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 5,
+  "script": [
+    { "beatId": "intro", "narration": "Um ganzrationale Funktionen wie Polynome dritten oder höheren Grades abzuleiten, brauchst du ein paar feste Regeln – dann geht die Ableitung ganz ohne Grenzwertbildung." },
+    { "beatId": "powerRule", "narration": "Die Potenzregel: Die Ableitung von x hoch n ist n mal x hoch (n minus 1). Du schreibst den Exponenten als Faktor vor die Variable und zählst ihn um eins herunter." },
+    { "beatId": "factorSumRule", "narration": "Die Faktorregel: Ein konstanter Vorfaktor bleibt beim Ableiten einfach stehen. Die Summenregel: Du leitest eine Summe ab, indem du jeden Summanden einzeln ableitest. Und: Die Ableitung einer Konstante ist immer 0, denn eine Konstante hat keine Steigung." },
+    { "beatId": "example", "narration": "Beispiel: Für f(x) gleich 2x hoch 3 plus 3x hoch 2 minus 4x plus 5 leitest du jeden Summanden einzeln ab: f'(x) gleich 6x hoch 2 plus 6x minus 4. Die Konstante 5 fällt weg." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Potenzregel, Faktorregel, Summenregel und Konstante ableiten gleich 0 – mit diesen vier Regeln leitest du jede ganzrationale Funktion gliedweise ab." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "LessonIntroViz", "props": {
+      "phase": "why",
+      "heading": "Warum feste Ableitungsregeln?",
+      "body": "Statt jedes Mal den Grenzwert des Differenzenquotienten zu bilden, leitest du ganzrationale Funktionen mit festen Regeln direkt und schnell ab.",
+      "items": ["Potenzregel", "Faktorregel", "Summenregel", "Ableitung einer Konstante = 0"]
+    } },
+    { "beatId": "beat-powerRule", "narrationRef": "powerRule", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Potenzregel", "expression": "d/dx(xⁿ) = n·xⁿ⁻¹" },
+      { "label": "Beispiel", "expression": "d/dx(x³) = 3x²" }
+    ] } },
+    { "beatId": "beat-factorSumRule", "narrationRef": "factorSumRule", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Faktorregel", "expression": "d/dx(a·xⁿ) = a·n·xⁿ⁻¹" },
+      { "label": "Summenregel", "expression": "(u(x) + v(x))' = u'(x) + v'(x)" },
+      { "label": "Konstante", "expression": "(konstant)' = 0" }
+    ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Funktion", "expression": "f(x) = 2x³ + 3x² - 4x + 5" },
+      { "label": "Gliedweise ableiten", "expression": "f'(x) = 6x² + 6x - 4 + 0" },
+      { "label": "Ergebnis", "expression": "f'(x) = 6x² + 6x - 4" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "Potenzregel + Faktorregel + Summenregel, Konstante → 0" }
+    ] } }
+  ],
+  "videoUrl": null
+}

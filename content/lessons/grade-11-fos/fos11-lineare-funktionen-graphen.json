@@ -1,0 +1,101 @@
+{
+  "slug": "fos11-lineare-funktionen-graphen-ep1",
+  "topicSlug": "fos11-lineare-funktionen-graphen",
+  "topicRef": "FOS11 1.2.1",
+  "title": "Lineare Funktionen: Gleichungen und Graphen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_realworld", "narration": "Lineare Funktionen begegnen dir ständig: Ein Taxitarif mit Grundgebühr plus Preis pro Kilometer ist linear – jeder zusätzliche Kilometer kostet gleich viel." },
+    { "beatId": "properties", "narration": "Eine lineare Funktion y gleich m mal x plus t hat zwei Kennzahlen: die Steigung m, also wie steil die Gerade ist, und den y-Achsenabschnitt t, also wo sie die y-Achse schneidet." },
+    { "beatId": "evaluate", "narration": "Um einen y-Wert zu berechnen, setzt du den x-Wert einfach in die Funktionsgleichung ein." },
+    { "beatId": "example", "narration": "Für y gleich 2x plus 1 berechnen wir y für x gleich 3: 2 mal 3 plus 1 ergibt 7." },
+    { "beatId": "xaxis", "narration": "Die Gerade schneidet die x-Achse dort, wo y gleich 0 ist. Das nennt man die Nullstelle der linearen Funktion." },
+    { "beatId": "visual", "narration": "Im Koordinatensystem erkennst du die Steigung daran, wie steil die Gerade verläuft, und den y-Achsenabschnitt am Schnittpunkt mit der y-Achse." },
+    { "beatId": "recap", "narration": "Zusammengefasst: y gleich m mal x plus t – m ist die Steigung, t der y-Achsenabschnitt. Werte berechnest du durch Einsetzen." }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🚕 Taxitarif: Grundgebühr + Preis pro Kilometer",
+          "📱 Handyvertrag: Grundgebühr + Preis pro Minute",
+          "💧 Wasserrechnung: Grundpreis + Preis pro Kubikmeter"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-properties",
+      "narrationRef": "properties",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Funktionsgleichung", "expression": "y = m · x + t" },
+          { "label": "Steigung", "expression": "m: wie steil die Gerade ist" },
+          { "label": "y-Achsenabschnitt", "expression": "t: Schnittpunkt mit der y-Achse" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-evaluate",
+      "narrationRef": "evaluate",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "y berechnen: x-Wert einsetzen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Funktionsgleichung", "expression": "y = 2x + 1" },
+          { "label": "Einsetzen", "expression": "y = 2 · 3 + 1" },
+          { "label": "Ergebnis", "expression": "y = 7" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-xaxis",
+      "narrationRef": "xaxis",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Bedingung", "expression": "y = 0" },
+          { "label": "Beispiel", "expression": "0 = 2x - 4 → x = 2" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-visual",
+      "narrationRef": "visual",
+      "component": "CoordinatePlaneViz",
+      "props": {
+        "range": 6,
+        "points": [
+          { "x": 0, "y": 1, "label": "t" },
+          { "x": 3, "y": 7, "label": "P" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "y = m·x + t: m = Steigung, t = y-Achsenabschnitt" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

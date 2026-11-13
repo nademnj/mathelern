@@ -4,7 +4,6 @@ import { generate as decimalsGenerator } from "@/lib/generators/decimalsGenerato
 import { generate as geometryAreaGenerator } from "@/lib/generators/geometryAreaGenerator";
 import { generate as placeValueGenerator } from "@/lib/generators/placeValueGenerator";
 import { generate as powersRootsGenerator } from "@/lib/generators/powersRootsGenerator";
-import { generate as polynomialFunctionsGenerator } from "@/lib/generators/polynomialFunctionsGenerator";
 import { generate as logarithmGenerator } from "@/lib/generators/logarithmGenerator";
 import { generate as exponentialGrowthGenerator } from "@/lib/generators/exponentialGrowthGenerator";
 import { generate as similarityGenerator } from "@/lib/generators/similarityGenerator";
@@ -20,12 +19,10 @@ import { generate as quadraticEquationGenerator } from "@/lib/generators/quadrat
 import { generate as fractionEquationGenerator } from "@/lib/generators/fractionEquationGenerator";
 import { generate as vertexFormConversionGenerator } from "@/lib/generators/vertexFormConversionGenerator";
 import { generate as endBehaviorSymmetryGenerator } from "@/lib/generators/endBehaviorSymmetryGenerator";
-import { generate as inequalityGenerator } from "@/lib/generators/inequalityGenerator";
 import { generate as functionFromZerosGenerator } from "@/lib/generators/functionFromZerosGenerator";
 import { generate as differenceQuotientGenerator } from "@/lib/generators/differenceQuotientGenerator";
 import { generate as derivativeSlopeGenerator } from "@/lib/generators/derivativeSlopeGenerator";
 import { generate as limitGenerator } from "@/lib/generators/limitGenerator";
-import { generate as extremumViaDerivativeGenerator } from "@/lib/generators/extremumViaDerivativeGenerator";
 import { generate as sampleSpaceGenerator } from "@/lib/generators/sampleSpaceGenerator";
 import { generate as setOperationsGenerator } from "@/lib/generators/setOperationsGenerator";
 import { generate as contingencyTableGenerator } from "@/lib/generators/contingencyTableGenerator";
@@ -134,23 +131,6 @@ describe("powersRootsGenerator", () => {
         const ex = powersRootsGenerator({ difficultyTier: tier, seed });
         expect(Number.isInteger(ex.answer.value)).toBe(true);
         expect(ex.answer.value).toBeGreaterThanOrEqual(2);
-      }
-    }
-  });
-});
-
-describe("polynomialFunctionsGenerator", () => {
-  it("is deterministic for a given seed and tier", () => {
-    const a = polynomialFunctionsGenerator({ difficultyTier: 5, seed: 13 });
-    const b = polynomialFunctionsGenerator({ difficultyTier: 5, seed: 13 });
-    expect(a).toEqual(b);
-  });
-
-  it("every tier produces an integer numeric answer (no decimals/irrationals)", () => {
-    for (let seed = 0; seed < 200; seed++) {
-      for (let tier = 1; tier <= 5; tier++) {
-        const ex = polynomialFunctionsGenerator({ difficultyTier: tier, seed });
-        expect(Number.isInteger(ex.answer.value)).toBe(true);
       }
     }
   });
@@ -334,17 +314,6 @@ describe("endBehaviorSymmetryGenerator", () => {
   });
 });
 
-describe("inequalityGenerator", () => {
-  it("produces an integer boundary point", () => {
-    for (let seed = 0; seed < 100; seed++) {
-      for (let tier = 1; tier <= 5; tier++) {
-        const ex = inequalityGenerator({ difficultyTier: tier, seed });
-        expect(Number.isInteger(ex.answer.value)).toBe(true);
-      }
-    }
-  });
-});
-
 describe("functionFromZerosGenerator", () => {
   it("produces an integer q", () => {
     for (let seed = 0; seed < 100; seed++) {
@@ -378,17 +347,6 @@ describe("limitGenerator", () => {
     for (let seed = 0; seed < 100; seed++) {
       const ex = limitGenerator({ difficultyTier: 1, seed });
       expect(Number.isInteger(ex.answer.value)).toBe(true);
-    }
-  });
-});
-
-describe("extremumViaDerivativeGenerator", () => {
-  it("produces an integer answer at every tier", () => {
-    for (let seed = 0; seed < 100; seed++) {
-      for (let tier = 1; tier <= 5; tier++) {
-        const ex = extremumViaDerivativeGenerator({ difficultyTier: tier, seed });
-        expect(Number.isInteger(ex.answer.value)).toBe(true);
-      }
     }
   });
 });

@@ -1,0 +1,84 @@
+{
+  "slug": "fos11-hoehere-funktionen-ungleichungen-ep1",
+  "topicSlug": "fos11-hoehere-funktionen-ungleichungen",
+  "topicRef": "FOS11 1.4.4",
+  "title": "Ungleichungen bei Funktionen höheren Grades",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_why", "narration": "Bei Funktionen höheren Grades hilft dir das Verhalten im Unendlichen, Ungleichungen schnell zu lösen – ohne die Funktion an vielen Stellen auszurechnen." },
+    { "beatId": "endbehavior", "narration": "Eine ganzrationale Funktion ungeraden Grades mit positivem Leitkoeffizienten geht für x gegen minus unendlich gegen minus unendlich, und für x gegen plus unendlich gegen plus unendlich." },
+    { "beatId": "method", "narration": "Daraus folgt: Rechts von der größten Nullstelle bleibt die Funktion für immer positiv. Links von der kleinsten Nullstelle bleibt sie für immer negativ." },
+    { "beatId": "example_setup", "narration": "Gegeben ist die faktorisierte Funktion (x plus 2) mal (x minus 1) mal (x minus 3) mit den Nullstellen minus 2, 1 und 3." },
+    { "beatId": "example_solve", "narration": "Die größte Nullstelle ist 3. Da die Funktion für x gegen plus unendlich gegen plus unendlich geht, ist sie für alle x größer als 3 positiv." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Nullstellen bestimmen, dann mit dem Verhalten im Unendlichen entscheiden, ob die Funktion außerhalb der äußersten Nullstellen positiv oder negativ bleibt." }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Statt viele einzelne Punkte zu berechnen, nutzt du das Verhalten im Unendlichen, um sofort zu sagen, wo die Funktion dauerhaft positiv oder negativ ist."
+      }
+    },
+    {
+      "beatId": "beat-endbehavior",
+      "narrationRef": "endbehavior",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Ungerader Grad, Leitkoeffizient +1", "expression": "x → -∞: y → -∞" },
+          { "label": "Ungerader Grad, Leitkoeffizient +1", "expression": "x → +∞: y → +∞" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-method",
+      "narrationRef": "method",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Rechts außen", "expression": "x > größte Nullstelle → y bleibt positiv" },
+          { "label": "Links außen", "expression": "x < kleinste Nullstelle → y bleibt negativ" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-setup",
+      "narrationRef": "example_setup",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Funktion", "expression": "y = (x + 2)(x - 1)(x - 3)" },
+          { "label": "Nullstellen", "expression": "x₁ = -2, x₂ = 1, x₃ = 3" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-solve",
+      "narrationRef": "example_solve",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Größte Nullstelle", "expression": "x₃ = 3" },
+          { "label": "Verhalten im Unendlichen", "expression": "x → +∞ ⟹ y → +∞" },
+          { "label": "Ergebnis", "expression": "y > 0 für alle x > 3" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Außerhalb der äußersten Nullstellen entscheidet das Verhalten im Unendlichen" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

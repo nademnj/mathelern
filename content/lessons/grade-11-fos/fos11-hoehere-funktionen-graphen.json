@@ -1,0 +1,87 @@
+{
+  "slug": "fos11-hoehere-funktionen-graphen-ep1",
+  "topicSlug": "fos11-hoehere-funktionen-graphen",
+  "topicRef": "FOS11 1.4.1",
+  "title": "Ganzrationale Funktionen höheren Grades: Gleichungen und Graphen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_why", "narration": "Nicht jede Funktion ist linear oder quadratisch. Funktionen wie y gleich x hoch 3 plus a mal x hoch 2 plus b mal x plus c heißen ganzrationale Funktionen höheren Grades – sie beschreiben zum Beispiel komplexere Wachstums- oder Gewinnverläufe." },
+    { "beatId": "form", "narration": "Eine ganzrationale Funktion dritten Grades hat die Form y gleich x hoch 3 plus a mal x hoch 2 plus b mal x plus c. Dabei ist c, wie bei der Parabel, der y-Achsenabschnitt." },
+    { "beatId": "evaluate", "narration": "Um einen Funktionswert zu berechnen, setzt du den x-Wert wie gewohnt in die Gleichung ein – nur dass du jetzt auch x hoch 3 berechnen musst." },
+    { "beatId": "example", "narration": "Für y gleich x hoch 3 minus 3x plus 2 berechnen wir y für x gleich 2: 2 hoch 3 minus 3 mal 2 plus 2 ergibt 8 minus 6 plus 2, also 4." },
+    { "beatId": "visual", "narration": "Der Graph einer Funktion dritten Grades kann einen Links- und einen Rechtsbogen haben – ganz anders als eine einfache Parabel." },
+    { "beatId": "recap", "narration": "Zusammengefasst: c ist der y-Achsenabschnitt. Funktionswerte berechnest du durch Einsetzen, auch mit der dritten Potenz von x." }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Viele reale Verläufe – etwa komplexere Kosten- oder Gewinnkurven – lassen sich nicht mehr mit einer Geraden oder einer Parabel beschreiben, sondern brauchen eine Funktion höheren Grades."
+      }
+    },
+    {
+      "beatId": "beat-form",
+      "narrationRef": "form",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Allgemeine Form", "expression": "y = x³ + ax² + bx + c" },
+          { "label": "y-Achsenabschnitt", "expression": "c = f(0)" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-evaluate",
+      "narrationRef": "evaluate",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "x-Wert einsetzen, auch x³ berechnen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Funktionsgleichung", "expression": "y = x³ - 3x + 2" },
+          { "label": "Einsetzen", "expression": "y = 2³ - 3 · 2 + 2" },
+          { "label": "Ergebnis", "expression": "y = 4" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-visual",
+      "narrationRef": "visual",
+      "component": "AnimatedCurveViz",
+      "props": {
+        "curveType": "quadratic",
+        "a": 1,
+        "b": -3,
+        "c": 2,
+        "xMin": -2,
+        "xMax": 2,
+        "mover": "🚗",
+        "label": "Eine Funktion höheren Grades kann mehrere Bögen haben"
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "c = y-Achsenabschnitt, Funktionswert durch Einsetzen" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

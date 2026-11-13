@@ -1,0 +1,38 @@
+{
+  "slug": "fos11-kruemmung-wendepunkte-ep1",
+  "topicSlug": "fos11-kruemmung-wendepunkte",
+  "topicRef": "FOS11 2.2.2",
+  "title": "Krümmungsverhalten und Wendepunkte",
+  "episodeNumber": 1,
+  "estimatedMinutes": 5,
+  "script": [
+    { "beatId": "intro", "narration": "Die zweite Ableitung f''(x) beschreibt die Krümmung des Graphen: Ist f''(x) größer als 0, ist der Graph linksgekrümmt (konvex). Ist f''(x) kleiner als 0, ist er rechtsgekrümmt (konkav)." },
+    { "beatId": "why", "narration": "Genau dort, wo sich die Krümmung ändert – also das Vorzeichen von f'' wechselt – liegt ein Wendepunkt. Der Graph wechselt von einer Linkskurve in eine Rechtskurve oder umgekehrt." },
+    { "beatId": "method", "narration": "Notwendige Bedingung für einen Wendepunkt: f''(x) gleich 0. Anschließend prüfst du, ob sich das Vorzeichen von f'' tatsächlich ändert." },
+    { "beatId": "example", "narration": "Beispiel: f''(x) gleich 6x minus 12. Nullsetzen ergibt 6x minus 12 gleich 0, also x gleich 2. Für x kleiner 2 ist f'' negativ – rechtsgekrümmt. Für x größer 2 ist f'' positiv – linksgekrümmt. Bei x gleich 2 liegt also ein Wendepunkt." },
+    { "beatId": "recap", "narration": "Zusammengefasst: f''(x) gleich 0 liefert die Wendestelle, der Vorzeichenwechsel von f'' bestätigt den Wendepunkt und zeigt, wie sich die Krümmung ändert." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "f''(x) > 0", "expression": "linksgekrümmt (konvex)" },
+      { "label": "f''(x) < 0", "expression": "rechtsgekrümmt (konkav)" }
+    ] } },
+    { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Wendepunkt", "expression": "Vorzeichenwechsel von f'' → Krümmungswechsel" }
+    ] } },
+    { "beatId": "beat-method", "narrationRef": "method", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Notwendige Bedingung", "expression": "f''(x) = 0" },
+      { "label": "Hinreichend", "expression": "Vorzeichenwechsel von f'' an dieser Stelle prüfen" }
+    ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Zweite Ableitung", "expression": "f''(x) = 6x - 12" },
+      { "label": "Nullsetzen", "expression": "6x - 12 = 0 → x = 2" },
+      { "label": "x < 2", "expression": "f''(x) < 0 → rechtsgekrümmt" },
+      { "label": "x > 2", "expression": "f''(x) > 0 → linksgekrümmt" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "f''(x) = 0 und Vorzeichenwechsel → Wendepunkt" }
+    ] } }
+  ],
+  "videoUrl": null
+}
