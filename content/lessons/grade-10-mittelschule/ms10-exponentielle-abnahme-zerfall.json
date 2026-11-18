@@ -1,0 +1,85 @@
+{
+  "slug": "ms10-exponentielle-abnahme-zerfall-ep1",
+  "topicSlug": "ms10-exponentielle-abnahme-zerfall",
+  "topicRef": "M10 2.3",
+  "title": "Exponentielle Abnahme & radioaktiver Zerfall",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro", "narration": "Nicht alles wächst – manches nimmt exponentiell ab. Statt mit einem Faktor größer als 1 zu multiplizieren, multiplizierst du jeden Schritt mit einem Faktor kleiner als 1." },
+    { "beatId": "why", "narration": "Schrumpfende Bevölkerungen, sinkende Kaufkraft durch Inflation oder der Zerfall radioaktiver Stoffe – all das folgt demselben Abnahme-Muster." },
+    { "beatId": "formula", "narration": "Die Formel: K(n) = K0 mal (1 minus p durch 100) hoch n. Der Faktor (1 minus p/100) ist kleiner als 1, deshalb wird der Wert immer kleiner." },
+    { "beatId": "halflife", "narration": "Ein besonderer Fall ist der radioaktive Zerfall: Nach der Halbwertszeit T ist immer genau die Hälfte der Substanz übrig – egal, wie viel es vorher war." },
+    { "beatId": "example", "narration": "Ein Stoff mit Halbwertszeit 5 Tage und Anfangsmenge 800 Gramm halbiert sich nach 5 Tagen auf 400 Gramm, nach 10 Tagen auf 200 Gramm, nach 15 Tagen auf 100 Gramm." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Exponentielle Abnahme multipliziert mit einem Faktor kleiner 1 – bei radioaktivem Zerfall halbiert sich die Menge nach jeder Halbwertszeit." }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Wachstum", "expression": "Faktor > 1" },
+          { "label": "Abnahme", "expression": "Faktor < 1" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-why",
+      "narrationRef": "why",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Beispiele", "expression": "Bevölkerungsabnahme, Inflation, radioaktiver Zerfall" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-formula",
+      "narrationRef": "formula",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Formel", "expression": "K(n) = K0 · (1 - p/100)^n" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-halflife",
+      "narrationRef": "halflife",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Halbwertszeit", "expression": "N(t) = N0 · (1/2)^(t/T)" },
+          { "label": "Bedeutung", "expression": "Nach jeder Halbwertszeit T: Menge halbiert sich" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "AnimatedCurveViz",
+      "props": {
+        "curveType": "exponential",
+        "initial": 800,
+        "base": 0.5,
+        "xMin": 0,
+        "xMax": 3,
+        "mover": "☢️",
+        "label": "800 g, Halbwertszeit 5 Tage: 800 → 400 → 200 → 100"
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Halbwertszeit T: N(t) = N0 · (1/2)^(t/T)" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "ms10-lineare-funktionen-achsenschnittpunkte-ep1",
+  "topicSlug": "ms10-lineare-funktionen-achsenschnittpunkte",
+  "topicRef": "M10 6.2",
+  "title": "Achsenschnittpunkte linearer Funktionen bestimmen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro", "narration": "Eine Gerade y = mx + b schneidet die y-Achse und meist auch die x-Achse – diese beiden Punkte heißen Achsenschnittpunkte." },
+    { "beatId": "why", "narration": "Achsenschnittpunkte helfen dir, eine Gerade schnell zu zeichnen oder einzuordnen, zum Beispiel den Startwert oder den Zeitpunkt, an dem ein Wert null wird." },
+    { "beatId": "y_intercept", "narration": "Den y-Achsenabschnitt findest du, indem du x = 0 einsetzt: y = m · 0 + b = b." },
+    { "beatId": "x_intercept", "narration": "Den x-Achsenabschnitt, auch Nullstelle genannt, findest du, indem du y = 0 setzt und nach x auflöst: x = -b/m." },
+    { "beatId": "example", "narration": "Bei y = 2x - 6 ist der y-Achsenabschnitt b = -6. Für die Nullstelle setzt du 0 = 2x - 6, also x = 3." },
+    { "beatId": "recap", "narration": "Zusammengefasst: x = 0 einsetzen für den y-Achsenabschnitt, y = 0 einsetzen für die Nullstelle." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "CoordinatePlaneViz", "props": { "range": 6, "points": [
+      { "x": 0, "y": -6, "label": "y-Achsenabschnitt" },
+      { "x": 3, "y": 0, "label": "Nullstelle" }
+    ] } },
+    { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Anwendung", "expression": "Startwert, Nullstelle schnell ablesen" }
+    ] } },
+    { "beatId": "beat-y-intercept", "narrationRef": "y_intercept", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Bedingung", "expression": "x = 0 einsetzen" },
+      { "label": "y-Achsenabschnitt", "expression": "y = m · 0 + b = b" }
+    ] } },
+    { "beatId": "beat-x-intercept", "narrationRef": "x_intercept", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Bedingung", "expression": "y = 0 setzen" },
+      { "label": "Nach x auflösen", "expression": "x = -b / m" }
+    ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Gleichung", "expression": "y = 2x - 6" },
+      { "label": "y-Achsenabschnitt", "expression": "b = -6" },
+      { "label": "Nullstelle", "expression": "0 = 2x - 6  →  x = 3" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "y-Achse: x = 0.  x-Achse: y = 0." }
+    ] } }
+  ],
+  "videoUrl": null
+}

@@ -1,0 +1,43 @@
+{
+  "slug": "ms10-quadratische-funktionen-schnittpunkte-ep1",
+  "topicSlug": "ms10-quadratische-funktionen-schnittpunkte",
+  "topicRef": "M10 7.7",
+  "title": "Achsenschnittpunkte und Schnittpunkte quadratischer Funktionen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro", "narration": "Die Schnittpunkte einer Parabel mit der x-Achse heißen Nullstellen. Du findest sie, indem du die Funktionsgleichung gleich null setzt und nach x auflöst." },
+    { "beatId": "why", "narration": "Nullstellen zeigen dir, wo der Graph die x-Achse kreuzt – wichtig zum Beispiel bei Gewinnzonen oder Flugbahnen, wo du wissen willst, wann ein Wert null wird." },
+    { "beatId": "rein", "narration": "Bei einer rein-quadratischen Gleichung x² = c ziehst du einfach die Wurzel: x = plus/minus Wurzel aus c." },
+    { "beatId": "formula", "narration": "Bei einer gemischtquadratischen Gleichung x² + px + q = 0 nutzt du die Mitternachtsformel: x = (-p plus/minus Wurzel aus (p² - 4q)) durch 2." },
+    { "beatId": "example", "narration": "Bei x² - x - 6 = 0 ist p = -1 und q = -6. Eingesetzt: x = (1 plus/minus Wurzel aus (1 + 24)) durch 2 = (1 plus/minus 5) durch 2. Das ergibt x₁ = -2 und x₂ = 3." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Nullstellen = Schnittpunkte mit der x-Achse. Rein-quadratisch: Wurzel ziehen. Gemischtquadratisch: Mitternachtsformel anwenden." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "CoordinatePlaneViz", "props": { "range": 6, "points": [
+      { "x": -2, "y": 0, "label": "Nullstelle" },
+      { "x": 3, "y": 0, "label": "Nullstelle" }
+    ] } },
+    { "beatId": "beat-why", "narrationRef": "why", "component": "AnimatedCurveViz", "props": {
+      "curveType": "quadratic", "a": 1, "b": -1, "c": -6, "xMin": -3, "xMax": 4,
+      "mover": "⚽", "label": "Die Parabel schneidet die x-Achse bei den Nullstellen"
+    } },
+    { "beatId": "beat-rein", "narrationRef": "rein", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Gleichung", "expression": "x² = c" },
+      { "label": "Wurzel ziehen", "expression": "x = ±√c" }
+    ] } },
+    { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Gleichung", "expression": "x² + px + q = 0" },
+      { "label": "Mitternachtsformel", "expression": "x = (-p ± √(p² - 4q)) / 2" }
+    ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Gleichung", "expression": "x² - x - 6 = 0" },
+      { "label": "Einsetzen", "expression": "x = (1 ± √(1 + 24)) / 2 = (1 ± 5) / 2" },
+      { "label": "Nullstellen", "expression": "x₁ = -2, x₂ = 3" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "Nullstellen: f(x) = 0 lösen" }
+    ] } }
+  ],
+  "videoUrl": null
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "ms10-zusammengesetzte-koerper-ep1",
+  "topicSlug": "ms10-zusammengesetzte-koerper",
+  "topicRef": "M10 3.2",
+  "title": "Größen an zusammengesetzten Körpern berechnen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro", "narration": "Ein zusammengesetzter Körper besteht aus mehreren einfachen Körpern, die aneinander oder aufeinander gesetzt sind – zum Beispiel ein Zylinder mit einer Halbkugel obendrauf." },
+    { "beatId": "why", "narration": "Silos, Raketenspitzen, Flaschen – viele Alltagsgegenstände sind zusammengesetzte Körper. Du berechnest Volumen und Oberfläche, indem du die einzelnen Formeln kombinierst." },
+    { "beatId": "approach", "narration": "Zuerst zerlegst du den Körper in seine Grundformen, berechnest jede Teilgröße einzeln, und addierst sie dann. Bei der Oberfläche lässt du verdeckte Flächen weg." },
+    { "beatId": "example", "narration": "Ein Silo aus einem Zylinder mit Radius 3 m, Höhe 5 m, und einer aufgesetzten Halbkugel mit Radius 3 m hat ein Volumen von Zylindervolumen plus Halbkugelvolumen, zusammen etwa 197,92 Kubikmeter." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Zerlege den Körper in Grundformen, rechne jede Teilgröße einzeln aus, und addiere sie – bei Flächen ohne die verdeckten Teile." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Zusammengesetzter Körper", "expression": "Zylinder + Halbkugel" }
+    ] } },
+    { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Beispiele", "expression": "Silo, Raketenspitze, Flasche" }
+    ] } },
+    { "beatId": "beat-approach", "narrationRef": "approach", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Schritt 1", "expression": "In Grundformen zerlegen" },
+      { "label": "Schritt 2", "expression": "Jede Teilgröße einzeln berechnen" },
+      { "label": "Schritt 3", "expression": "Teilgrößen addieren (verdeckte Flächen weglassen)" }
+    ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Zylindervolumen", "expression": "V_Zylinder = π · 3² · 5 ≈ 141,37 m³" },
+      { "label": "Halbkugelvolumen", "expression": "V_Halbkugel = (2/3) · π · 3³ ≈ 56,55 m³" },
+      { "label": "Summe", "expression": "V ≈ 197,92 m³" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "Zerlegen → einzeln berechnen → addieren" }
+    ] } }
+  ],
+  "videoUrl": null
+}

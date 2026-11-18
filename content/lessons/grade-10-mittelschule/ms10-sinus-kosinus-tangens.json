@@ -1,15 +1,15 @@
 {
   "slug": "ms10-sinus-kosinus-tangens-ep1",
   "topicSlug": "ms10-sinus-kosinus-tangens",
-  "topicRef": "M10 LB4",
+  "topicRef": "M10 4.1",
   "title": "Sinus, Kosinus, Tangens im rechtwinkligen Dreieck",
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
     { "beatId": "intro", "narration": "In einem rechtwinkligen Dreieck beschreiben Sinus, Kosinus und Tangens das Verhältnis zweier Seiten zueinander, abhängig vom Winkel." },
-    { "beatId": "why", "narration": "Mit diesen Verhältnissen kannst du fehlende Seiten oder Winkel berechnen, ohne sie direkt zu messen – zum Beispiel die Höhe eines Turms." },
+    { "beatId": "why", "narration": "Mit diesen Verhältnissen kannst du aus zwei bekannten Seiten den Winkel bestimmen, oder aus einer Seite und einem bekannten Winkel die fehlende Seite berechnen." },
     { "beatId": "definitions", "narration": "Sinus ist Gegenkathete durch Hypotenuse, Kosinus ist Ankathete durch Hypotenuse, Tangens ist Gegenkathete durch Ankathete." },
-    { "beatId": "example", "narration": "Der Tangens von 60 Grad ist etwa 1,73 – das nutzt du, um zum Beispiel eine Höhe aus einem Winkel und einer Entfernung zu berechnen." },
+    { "beatId": "example", "narration": "Der Tangens von 60 Grad ist etwa 1,73 – das ist ein fester Wert, mit dem du bei bekanntem Winkel sofort eine fehlende Seite berechnen kannst." },
     { "beatId": "recap", "narration": "Zusammengefasst: Merke dir die Eselsbrücke SOH-CAH-TOA – Sinus, Kosinus, Tangens als Seitenverhältnisse im rechtwinkligen Dreieck." }
   ],
   "storyboard": [

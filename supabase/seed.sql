@@ -84,34 +84,88 @@ on conflict (slug) do update set
   generator_key = excluded.generator_key,
   is_published = excluded.is_published;
 
--- Grade 10 Mittelschule M-Zug (M10) — LehrplanPLUS, confirmed current
--- ("gültig ab Schuljahr 2022/23"). Full program: all 17 topics published,
--- each with a lesson + a dedicated generator-backed exercise set.
+-- Grade 10 Mittelschule M-Zug (M10) — realigned 2026-11-18 to match the
+-- actual table of contents of the M10 textbook (7 chapters: 1 Potenzen und
+-- Wurzeln, 2 Exponentialfunktion, 3 Geometrie, 4 Trigonometrie,
+-- 5 Wahrscheinlichkeiten, 6 Lineare Funktionen und Gleichungen,
+-- 7 Quadratische Funktionen und Gleichungen), subsection by subsection,
+-- same pattern as the FOS11 realignment above. lehrplan_ref now holds the
+-- book's own section number ("M10 2.3" etc.). Chapter 8 "Prüfungsvorbereitung"
+-- is pure review/exam-prep and is intentionally not seeded, same as FOS11's
+-- Grundlagen appendix. 30 topics total (up from 17).
+--
+-- Two pre-existing bugs fixed as part of this realignment: powersRootsGenerator
+-- and trigRatioGenerator each used to be the generator_key for TWO different
+-- topics at once (tiers implicitly split between them), so opening either
+-- topic showed a mix of both skills — each now has its own dedicated
+-- generator covering its full tier 1-5 range. Also, 'Kathetensatz und
+-- Höhensatz' only ever implemented Höhensatz despite its name; it's now
+-- split into ms10-kathetensatz (newly implemented) and ms10-hoehensatz
+-- (the old rightTriangleTheoremsGenerator, renamed/unpublished old slug
+-- below) so Kathetensatz actually has working exercises.
 insert into topics (grade_id, slug, title, lehrplan_ref, sequence_order, generator_key, is_published)
 select g.id, v.slug, v.title, v.lehrplan_ref, v.sequence_order, v.generator_key, v.is_published
 from (values
-  ('ms10-potenzgesetze', 'Potenzschreibweise & Potenzgesetze', 'M10 LB1', 1, 'powersRootsGenerator', true),
-  ('ms10-wurzeln-wurzelgesetze', 'n-te Wurzel & Wurzelgesetze', 'M10 LB1', 2, 'powersRootsGenerator', true),
-  ('ms10-logarithmus-einfuehrung', 'Logarithmus zur Exponentenermittlung', 'M10 LB1', 3, 'logarithmGenerator', true),
-  ('ms10-exponentielles-wachstum', 'Exponentielles Wachstum & Abnahme', 'M10 LB2', 4, 'exponentialGrowthGenerator', true),
-  ('ms10-aehnlichkeit-zentrische-streckung', 'Ähnliche Figuren & zentrische Streckung', 'M10 LB3', 5, 'similarityGenerator', true),
-  ('ms10-strahlensaetze', 'Strahlensätze', 'M10 LB3', 6, 'strahlensatzGenerator', true),
-  ('ms10-kathetensatz-hoehensatz', 'Kathetensatz und Höhensatz', 'M10 LB3', 7, 'rightTriangleTheoremsGenerator', true),
-  ('ms10-sinus-kosinus-tangens', 'Sinus, Kosinus, Tangens im rechtwinkligen Dreieck', 'M10 LB4', 8, 'trigRatioGenerator', true),
-  ('ms10-trigonometrie-sachaufgaben', 'Trigonometrische Sachaufgaben', 'M10 LB4', 9, 'trigRatioGenerator', true),
-  ('ms10-einheitskreis-periodische-funktionen', 'Einheitskreis & periodische Vorgänge', 'M10 LB4', 10, 'unitCircleGenerator', true),
-  ('ms10-kugel-oberflaeche-volumen', 'Kugel: Oberfläche und Volumen', 'M10 LB5', 11, 'sphereGenerator', true),
-  ('ms10-baumdiagramme-pfadregeln', 'Baumdiagramme & Pfadregeln', 'M10 LB6', 12, 'treeProbabilityGenerator', true),
-  ('ms10-kombinatorik-permutationen', 'Kombinatorik: Permutationen', 'M10 LB6', 13, 'combinatoricsGenerator', true),
-  ('ms10-lineare-funktionen-funktionsgleichung', 'Lineare Funktionsgleichungen bestimmen', 'M10 LB7', 14, 'linearFunctionFromPointsGenerator', true),
-  ('ms10-quadratische-gleichungen', 'Rein-/gemischtquadratische Gleichungen', 'M10 LB7', 15, 'quadraticEquationGenerator', true),
-  ('ms10-bruchgleichungen', 'Bruchgleichungen', 'M10 LB7', 16, 'fractionEquationGenerator', true),
-  ('ms10-quadratische-funktionen-normalform-scheitelpunktform', 'Quadratische Funktionen: Normalform ↔ Scheitelpunktform', 'M10 LB7', 17, 'vertexFormConversionGenerator', true)
+  -- Chapter 1: Potenzen und Wurzeln
+  ('ms10-potenzgesetze', 'Potenzschreibweise & Potenzgesetze', 'M10 1.1', 1, 'powersRootsGenerator', true),
+  ('ms10-wurzeln-wurzelgesetze', 'n-te Wurzel & Wurzelgesetze', 'M10 1.2', 2, 'wurzelGesetzeGenerator', true),
+  ('ms10-logarithmus-einfuehrung', 'Logarithmus zur Exponentenermittlung', 'M10 1.3', 3, 'logarithmGenerator', true),
+  -- Chapter 2: Exponentialfunktion
+  ('ms10-lineares-exponentielles-wachstum-vergleichen', 'Lineares und exponentielles Wachstum vergleichen', 'M10 2.1', 4, 'growthComparisonGenerator', true),
+  ('ms10-exponentielles-wachstum', 'Exponentielles Wachstum: Kapital & Bevölkerung', 'M10 2.2', 5, 'exponentialGrowthGenerator', true),
+  ('ms10-exponentielle-abnahme-zerfall', 'Exponentielle Abnahme & radioaktiver Zerfall', 'M10 2.3', 6, 'exponentialDecayGenerator', true),
+  -- Chapter 3: Geometrie
+  ('ms10-kugel-oberflaeche-volumen', 'Kugel: Oberfläche und Volumen', 'M10 3.1', 7, 'sphereGenerator', true),
+  ('ms10-zusammengesetzte-koerper', 'Größen an zusammengesetzten Körpern berechnen', 'M10 3.2', 8, 'compositeSolidGenerator', true),
+  ('ms10-aehnlichkeit-zentrische-streckung', 'Ähnliche Figuren & zentrische Streckung', 'M10 3.3', 9, 'similarityGenerator', true),
+  ('ms10-strahlensaetze', 'Strahlensätze', 'M10 3.4', 10, 'strahlensatzGenerator', true),
+  ('ms10-kathetensatz', 'Kathetensatz', 'M10 3.5', 11, 'kathetensatzGenerator', true),
+  ('ms10-hoehensatz', 'Höhensatz', 'M10 3.6', 12, 'rightTriangleTheoremsGenerator', true),
+  -- Chapter 4: Trigonometrie
+  ('ms10-sinus-kosinus-tangens', 'Sinus, Kosinus, Tangens im rechtwinkligen Dreieck', 'M10 4.1', 13, 'trigRatioGenerator', true),
+  ('ms10-trigonometrie-sachaufgaben', 'Trigonometrische Sachaufgaben', 'M10 4.2', 14, 'trigWordProblemGenerator', true),
+  ('ms10-einheitskreis-periodische-funktionen', 'Einheitskreis & periodische Vorgänge', 'M10 4.3', 15, 'unitCircleGenerator', true),
+  ('ms10-periodische-vorgaenge-sinusfunktion', 'Periodische Vorgänge mit der Sinusfunktion beschreiben', 'M10 4.4', 16, 'periodicSineFunctionGenerator', true),
+  -- Chapter 5: Wahrscheinlichkeiten
+  ('ms10-baumdiagramme-pfadregeln', 'Baumdiagramme & Pfadregeln (mit Zurücklegen)', 'M10 5.1', 17, 'treeProbabilityGenerator', true),
+  ('ms10-baumdiagramme-ohne-zuruecklegen', 'Mehrstufige Zufallsexperimente ohne Zurücklegen', 'M10 5.2', 18, 'treeWithoutReplacementGenerator', true),
+  ('ms10-kombinatorik-permutationen', 'Kombinatorik: Permutationen', 'M10 5.3', 19, 'combinatoricsGenerator', true),
+  -- Chapter 6: Lineare Funktionen und Gleichungen
+  ('ms10-lineare-funktionen-funktionsgleichung', 'Lineare Funktionsgleichungen bestimmen', 'M10 6.1', 20, 'linearFunctionFromPointsGenerator', true),
+  ('ms10-lineare-funktionen-achsenschnittpunkte', 'Achsenschnittpunkte linearer Funktionen bestimmen', 'M10 6.2', 21, 'linearInterceptsGenerator', true),
+  ('ms10-lineare-funktionen-schnittpunkte', 'Schnittpunkte von linearen Funktionen bestimmen', 'M10 6.3', 22, 'lineIntersectionGenerator', true),
+  -- Chapter 7: Quadratische Funktionen und Gleichungen
+  ('ms10-binomische-formeln', 'Die binomischen Formeln verstehen und anwenden', 'M10 7.1', 23, 'binomialFormulaGenerator', true),
+  ('ms10-quadratische-funktionen-normalform-scheitelpunktform', 'Quadratische Funktionen: Normalform ↔ Scheitelpunktform', 'M10 7.2', 24, 'vertexFormConversionGenerator', true),
+  ('ms10-quadratische-gleichungen', 'Rein-/gemischtquadratische Gleichungen', 'M10 7.3', 25, 'quadraticEquationGenerator', true),
+  ('ms10-bruchgleichungen', 'Bruchgleichungen', 'M10 7.4', 26, 'fractionEquationGenerator', true),
+  ('ms10-quadratische-gleichungen-aufstellen', 'Quadratische Gleichungen aufstellen und lösen', 'M10 7.5', 27, 'quadraticWordProblemGenerator', true),
+  ('ms10-parabel-funktionsgleichung-ermitteln', 'Funktionsgleichungen von Parabeln ermitteln', 'M10 7.6', 28, 'functionFromZerosGenerator', true),
+  ('ms10-quadratische-funktionen-schnittpunkte', 'Achsenschnittpunkte und Schnittpunkte quadratischer Funktionen', 'M10 7.7', 29, 'quadraticEquationGenerator', true),
+  ('ms10-quadratische-gleichungssysteme', 'Gleichungssysteme mit quadratischen Gleichungen lösen', 'M10 7.8', 30, 'quadraticLinearSystemGenerator', true)
 ) as v(slug, title, lehrplan_ref, sequence_order, generator_key, is_published)
 join grades g on g.grade_number = 10 and g.school_track = 'mittelschule_m'
 on conflict (slug) do update set
+  title = excluded.title,
+  lehrplan_ref = excluded.lehrplan_ref,
+  sequence_order = excluded.sequence_order,
   generator_key = excluded.generator_key,
   is_published = excluded.is_published;
+
+-- The old combined Kathetensatz+Höhensatz topic this realignment split apart
+-- no longer appears in the values() list above, so unpublish it explicitly
+-- (same approach as the FOS11 realignment) rather than letting it linger.
+update topics set is_published = false
+where slug in (
+  'ms10-kathetensatz-hoehensatz'
+);
+
+-- The milestones insert below is guarded by NOT EXISTS on title, so it won't
+-- update an already-seeded "Höhensatz gemeistert" row's topicSlug — fix it
+-- explicitly here for environments that were seeded before this realignment.
+update milestones set unlock_rule = '{"type": "topic_mastered", "topicSlug": "ms10-hoehensatz"}'::jsonb
+where title = 'Höhensatz gemeistert'
+  and unlock_rule->>'topicSlug' = 'ms10-kathetensatz-hoehensatz';
 
 -- Grade 11 FOS — realigned 2026-11-13 to match the actual table of
 -- contents of the FOS11 textbook (3 chapters: 1 Ganzrationale Funktionen,
@@ -256,7 +310,7 @@ from (values
   (10, 'mittelschule_m', 'Exponentielles Wachstum gemeistert', 'trophy', 5, '{"type": "topic_mastered", "topicSlug": "ms10-exponentielles-wachstum"}'::jsonb),
   (10, 'mittelschule_m', 'Ähnlichkeit gemeistert', 'trophy', 6, '{"type": "topic_mastered", "topicSlug": "ms10-aehnlichkeit-zentrische-streckung"}'::jsonb),
   (10, 'mittelschule_m', 'Strahlensätze gemeistert', 'trophy', 7, '{"type": "topic_mastered", "topicSlug": "ms10-strahlensaetze"}'::jsonb),
-  (10, 'mittelschule_m', 'Höhensatz gemeistert', 'trophy', 8, '{"type": "topic_mastered", "topicSlug": "ms10-kathetensatz-hoehensatz"}'::jsonb),
+  (10, 'mittelschule_m', 'Höhensatz gemeistert', 'trophy', 8, '{"type": "topic_mastered", "topicSlug": "ms10-hoehensatz"}'::jsonb),
   (10, 'mittelschule_m', 'Trigonometrie gemeistert', 'trophy', 9, '{"type": "topic_mastered", "topicSlug": "ms10-sinus-kosinus-tangens"}'::jsonb),
   (10, 'mittelschule_m', 'Trigonometrische Sachaufgaben gemeistert', 'trophy', 10, '{"type": "topic_mastered", "topicSlug": "ms10-trigonometrie-sachaufgaben"}'::jsonb),
   (10, 'mittelschule_m', 'Einheitskreis gemeistert', 'trophy', 11, '{"type": "topic_mastered", "topicSlug": "ms10-einheitskreis-periodische-funktionen"}'::jsonb),
@@ -267,6 +321,19 @@ from (values
   (10, 'mittelschule_m', 'Quadratische Gleichungen gemeistert', 'trophy', 16, '{"type": "topic_mastered", "topicSlug": "ms10-quadratische-gleichungen"}'::jsonb),
   (10, 'mittelschule_m', 'Bruchgleichungen gemeistert', 'trophy', 17, '{"type": "topic_mastered", "topicSlug": "ms10-bruchgleichungen"}'::jsonb),
   (10, 'mittelschule_m', 'Scheitelpunktform gemeistert', 'trophy', 18, '{"type": "topic_mastered", "topicSlug": "ms10-quadratische-funktionen-normalform-scheitelpunktform"}'::jsonb),
+  (10, 'mittelschule_m', 'Wachstumsvergleich gemeistert', 'trophy', 19, '{"type": "topic_mastered", "topicSlug": "ms10-lineares-exponentielles-wachstum-vergleichen"}'::jsonb),
+  (10, 'mittelschule_m', 'Exponentielle Abnahme gemeistert', 'trophy', 20, '{"type": "topic_mastered", "topicSlug": "ms10-exponentielle-abnahme-zerfall"}'::jsonb),
+  (10, 'mittelschule_m', 'Zusammengesetzte Körper gemeistert', 'trophy', 21, '{"type": "topic_mastered", "topicSlug": "ms10-zusammengesetzte-koerper"}'::jsonb),
+  (10, 'mittelschule_m', 'Kathetensatz gemeistert', 'trophy', 22, '{"type": "topic_mastered", "topicSlug": "ms10-kathetensatz"}'::jsonb),
+  (10, 'mittelschule_m', 'Periodische Vorgänge gemeistert', 'trophy', 23, '{"type": "topic_mastered", "topicSlug": "ms10-periodische-vorgaenge-sinusfunktion"}'::jsonb),
+  (10, 'mittelschule_m', 'Baumdiagramme ohne Zurücklegen gemeistert', 'trophy', 24, '{"type": "topic_mastered", "topicSlug": "ms10-baumdiagramme-ohne-zuruecklegen"}'::jsonb),
+  (10, 'mittelschule_m', 'Achsenschnittpunkte gemeistert', 'trophy', 25, '{"type": "topic_mastered", "topicSlug": "ms10-lineare-funktionen-achsenschnittpunkte"}'::jsonb),
+  (10, 'mittelschule_m', 'Schnittpunkte linearer Funktionen gemeistert', 'trophy', 26, '{"type": "topic_mastered", "topicSlug": "ms10-lineare-funktionen-schnittpunkte"}'::jsonb),
+  (10, 'mittelschule_m', 'Binomische Formeln gemeistert', 'trophy', 27, '{"type": "topic_mastered", "topicSlug": "ms10-binomische-formeln"}'::jsonb),
+  (10, 'mittelschule_m', 'Quadratische Gleichungen aufstellen gemeistert', 'trophy', 28, '{"type": "topic_mastered", "topicSlug": "ms10-quadratische-gleichungen-aufstellen"}'::jsonb),
+  (10, 'mittelschule_m', 'Parabel-Funktionsgleichung gemeistert', 'trophy', 29, '{"type": "topic_mastered", "topicSlug": "ms10-parabel-funktionsgleichung-ermitteln"}'::jsonb),
+  (10, 'mittelschule_m', 'Schnittpunkte quadratischer Funktionen gemeistert', 'trophy', 30, '{"type": "topic_mastered", "topicSlug": "ms10-quadratische-funktionen-schnittpunkte"}'::jsonb),
+  (10, 'mittelschule_m', 'Quadratische Gleichungssysteme gemeistert', 'trophy', 31, '{"type": "topic_mastered", "topicSlug": "ms10-quadratische-gleichungssysteme"}'::jsonb),
   (11, 'fos', 'Erste Lektion: Funktionsbegriff', 'book-open', 1, '{"type": "lesson_completed", "lessonSlug": "fos11-funktionsbegriff-ep1"}'::jsonb),
   (11, 'fos', 'Funktionsbegriff gemeistert', 'trophy', 2, '{"type": "topic_mastered", "topicSlug": "fos11-funktionsbegriff"}'::jsonb),
   (11, 'fos', 'Lineare Funktionen: Graphen gemeistert', 'trophy', 3, '{"type": "topic_mastered", "topicSlug": "fos11-lineare-funktionen-graphen"}'::jsonb),

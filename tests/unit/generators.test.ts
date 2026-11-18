@@ -101,15 +101,18 @@ describe("placeValueGenerator", () => {
 });
 
 describe("powersRootsGenerator", () => {
+  // Dedicated now to power-rule content only (M10 1.1) -- root-extraction
+  // moved out to wurzelGesetzeGenerator (M10 1.2). See
+  // tests/unit/generators-m10-ch1-2.test.ts for the full per-tier coverage.
   it("is deterministic for a given seed and tier", () => {
     const a = powersRootsGenerator({ difficultyTier: 4, seed: 7 });
     const b = powersRootsGenerator({ difficultyTier: 4, seed: 7 });
     expect(a).toEqual(b);
   });
 
-  it("tiers 1-2 produce a positive integer power", () => {
+  it("tiers 1-4 produce a positive integer power", () => {
     for (let seed = 0; seed < 100; seed++) {
-      for (const tier of [1, 2]) {
+      for (const tier of [1, 2, 3, 4]) {
         const ex = powersRootsGenerator({ difficultyTier: tier, seed });
         expect(Number.isInteger(ex.answer.value)).toBe(true);
         expect(ex.answer.value).toBeGreaterThan(0);
@@ -117,21 +120,11 @@ describe("powersRootsGenerator", () => {
     }
   });
 
-  it("tier 3 always answers 1/denominator", () => {
+  it("tier 5 always answers 1/denominator", () => {
     for (let seed = 0; seed < 100; seed++) {
-      const ex = powersRootsGenerator({ difficultyTier: 3, seed });
+      const ex = powersRootsGenerator({ difficultyTier: 5, seed });
       expect(ex.answer.numerator).toBe(1);
       expect(ex.answer.denominator).toBeGreaterThan(0);
-    }
-  });
-
-  it("tiers 4-5 produce a root that is an exact (integer) answer", () => {
-    for (let seed = 0; seed < 100; seed++) {
-      for (const tier of [4, 5]) {
-        const ex = powersRootsGenerator({ difficultyTier: tier, seed });
-        expect(Number.isInteger(ex.answer.value)).toBe(true);
-        expect(ex.answer.value).toBeGreaterThanOrEqual(2);
-      }
     }
   });
 });
@@ -149,12 +142,15 @@ describe("logarithmGenerator", () => {
 });
 
 describe("exponentialGrowthGenerator", () => {
-  it("produces a positive integer result", () => {
+  // Percentage-rate compound growth (Zinseszins/Bevölkerungszunahme) --
+  // result is rounded to 2 decimals rather than a clean integer. See
+  // tests/unit/generators-m10-ch1-2.test.ts for the full formula check.
+  it("produces a positive result rounded to at most 2 decimals", () => {
     for (let seed = 0; seed < 100; seed++) {
       for (let tier = 1; tier <= 5; tier++) {
         const ex = exponentialGrowthGenerator({ difficultyTier: tier, seed });
-        expect(Number.isInteger(ex.answer.value)).toBe(true);
         expect(ex.answer.value).toBeGreaterThan(0);
+        expect(ex.answer.value).toBeCloseTo(Math.round(ex.answer.value! * 100) / 100, 9);
       }
     }
   });

@@ -1,21 +1,21 @@
 import { makeRng } from "./prng";
 import type { GeneratedExercise, GeneratorArgs } from "./types";
 
-// Powers & roots (M10 Lernbereich 1). Tiers 1-2: multiply powers with the
-// same base, numeric result (base/exponents kept small so the result stays
-// a manageable number). Tier 3: divide powers into a negative exponent,
-// answered as a fraction (a^-n = 1/a^n) -- reuses the existing fraction
-// answer input, no new UI needed. Tiers 4-5: n-th root of a perfect power,
-// chosen so the root is always a clean integer (no irrational results).
+// Potenzgesetze (M10 1.1) -- dedicated now to POWER-RULE content only across
+// all 5 tiers (root-extraction moved out to wurzelGesetzeGenerator, which is
+// the dedicated generator for M10 1.2, so the two topics no longer share a
+// mixed question pool). Every exponent/base combination below is capped so
+// the computed power never exceeds roughly 100 000.
 export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
 
-  if (difficultyTier <= 2) {
-    const maxExp = difficultyTier === 1 ? 2 : 3;
-    const m = rng.int(1, maxExp);
-    const n = rng.int(1, maxExp);
+  if (difficultyTier === 1) {
+    // a^m · a^n, same base -> a^(m+n)
+    const m = rng.int(1, 4);
+    const n = rng.int(1, 4);
     const sum = m + n;
-    const base = sum > 4 ? rng.pick([2, 3] as const) : rng.pick([2, 3, 5] as const);
+    const maxBase = Math.min(9, Math.floor(100000 ** (1 / sum)));
+    const base = rng.int(2, Math.max(2, maxBase));
     const result = base ** sum;
     return {
       question: { format: "numeric", prompt: `Vereinfache und berechne: ${base}^${m} · ${base}^${n}` },
@@ -28,38 +28,72 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     };
   }
 
-  if (difficultyTier === 3) {
+  if (difficultyTier === 2) {
+    // a^m ÷ a^n, same base, m > n -> a^(m-n)
     const n = rng.int(1, 3);
-    const m = rng.int(0, n - 1); // m < n, so the resulting exponent is negative
-    const base = rng.pick([2, 3] as const);
+    const m = n + rng.int(1, 4);
+    const base = rng.int(2, 9);
     const diff = m - n;
-    const denominator = base ** -diff;
+    const result = base ** diff;
     return {
-      question: { format: "fraction", prompt: `Vereinfache als Bruch: ${base}^${m} ÷ ${base}^${n}` },
-      answer: { numerator: 1, denominator },
+      question: { format: "numeric", prompt: `Vereinfache und berechne: ${base}^${m} ÷ ${base}^${n}` },
+      answer: { value: result },
       solutionSteps: [
         { label: "Potenzgesetz", expression: "a^m ÷ a^n = a^(m-n)" },
         { label: "Exponenten subtrahieren", expression: `${base}^${m} ÷ ${base}^${n} = ${base}^${diff}` },
-        { label: "Negativer Exponent", expression: `${base}^${diff} = 1/${base}^${-diff} = 1/${denominator}` },
+        { label: "Ergebnis", expression: `${base}^${diff} = ${result}` },
       ],
     };
   }
 
-  // Tiers 4-5: n-th root of a perfect power, root/n chosen so it's exact.
-  const n = difficultyTier === 4 ? rng.pick([2, 3] as const) : rng.pick([2, 3, 4] as const);
-  const root = rng.int(2, 5);
-  const radicand = root ** n;
-  const rootSymbol = n === 2 ? "√" : `${n}√`;
+  if (difficultyTier === 3) {
+    // (a^m)^n -- Potenz einer Potenz -> a^(m·n)
+    const m = rng.int(1, 3);
+    const n = rng.int(1, 3);
+    const product = m * n;
+    const maxBase = Math.min(9, Math.floor(100000 ** (1 / product)));
+    const base = rng.int(2, Math.max(2, maxBase));
+    const result = base ** product;
+    return {
+      question: { format: "numeric", prompt: `Vereinfache und berechne: (${base}^${m})^${n}` },
+      answer: { value: result },
+      solutionSteps: [
+        { label: "Potenzgesetz", expression: "(a^m)^n = a^(m·n)" },
+        { label: "Exponenten multiplizieren", expression: `(${base}^${m})^${n} = ${base}^${product}` },
+        { label: "Ergebnis", expression: `${base}^${product} = ${result}` },
+      ],
+    };
+  }
+
+  if (difficultyTier === 4) {
+    // a^m · b^m, same exponent (gleicher Exponent) -> (a·b)^m
+    const m = rng.int(1, 3);
+    const a = rng.int(2, 6);
+    const b = rng.int(2, 6);
+    const product = a * b;
+    const result = product ** m;
+    return {
+      question: { format: "numeric", prompt: `Vereinfache und berechne: ${a}^${m} · ${b}^${m}` },
+      answer: { value: result },
+      solutionSteps: [
+        { label: "Potenzgesetz", expression: "a^m · b^m = (a·b)^m" },
+        { label: "Basen multiplizieren", expression: `${a}^${m} · ${b}^${m} = (${a}·${b})^${m} = ${product}^${m}` },
+        { label: "Ergebnis", expression: `${product}^${m} = ${result}` },
+      ],
+    };
+  }
+
+  // Tier 5: a^(-n) as a fraction -> 1/a^n
+  const n = rng.int(1, 4);
+  const base = rng.int(2, 9);
+  const denominator = base ** n;
   return {
-    question: {
-      format: "numeric",
-      prompt: `Berechne die ${n}-te Wurzel aus ${radicand} (${rootSymbol}${radicand}).`,
-    },
-    answer: { value: root },
+    question: { format: "fraction", prompt: `Vereinfache als Bruch: ${base}^(-${n})` },
+    answer: { numerator: 1, denominator },
     solutionSteps: [
-      { label: "Frage", expression: `Welche Zahl hoch ${n} ergibt ${radicand}?` },
-      { label: "Probe", expression: `${root}^${n} = ${radicand}` },
-      { label: "Ergebnis", expression: `${rootSymbol}${radicand} = ${root}` },
+      { label: "Potenzgesetz", expression: "a^(-n) = 1/a^n" },
+      { label: "Einsetzen", expression: `${base}^(-${n}) = 1/${base}^${n}` },
+      { label: "Ergebnis", expression: `1/${base}^${n} = 1/${denominator}` },
     ],
   };
 }

@@ -1,0 +1,86 @@
+{
+  "slug": "ms10-lineares-exponentielles-wachstum-vergleichen-ep1",
+  "topicSlug": "ms10-lineares-exponentielles-wachstum-vergleichen",
+  "topicRef": "M10 2.1",
+  "title": "Lineares und exponentielles Wachstum vergleichen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro", "narration": "Zwei Werte starten gleich, wachsen aber unterschiedlich: Der eine kommt jeden Schritt um denselben Betrag dazu, der andere wird jeden Schritt mit demselben Faktor multipliziert." },
+    { "beatId": "why", "narration": "Diesen Unterschied zu erkennen ist wichtig, weil exponentielles Wachstum auf Dauer jedes lineare Wachstum überholt – egal, wie klein der Faktor am Anfang aussieht." },
+    { "beatId": "linear_rule", "narration": "Lineares Wachstum: Du addierst jeden Schritt denselben Zuwachs L. Nach n Schritten gilt: Wert = Start plus L mal n." },
+    { "beatId": "exponential_rule", "narration": "Exponentielles Wachstum: Du multiplizierst jeden Schritt mit demselben Faktor f. Nach n Schritten gilt: Wert = Start mal f hoch n." },
+    { "beatId": "example", "narration": "Beide starten bei 5. Linear wächst der Wert um 3 pro Schritt, exponentiell verdoppelt er sich. Nach 2 Schritten steht es noch 11 gegen 20 – nach 6 Schritten schon 23 gegen 320." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Linear heißt gleichbleibender Zuwachs, exponentiell heißt gleichbleibender Faktor – und der Faktor gewinnt langfristig immer." }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Linear", "expression": "5, 8, 11, 14, ..." },
+          { "label": "Exponentiell", "expression": "5, 10, 20, 40, ..." }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-why",
+      "narrationRef": "why",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Langfristig", "expression": "Exponentiell überholt linear immer" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-linear-rule",
+      "narrationRef": "linear_rule",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Wert(n) = Start + L · n" },
+          { "label": "Beispiel", "expression": "5 + 3 · 2 = 11" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-exponential-rule",
+      "narrationRef": "exponential_rule",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Wert(n) = Start · f^n" },
+          { "label": "Beispiel", "expression": "5 · 2^2 = 20" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "AnimatedCurveViz",
+      "props": {
+        "curveType": "exponential",
+        "initial": 5,
+        "base": 2,
+        "xMin": 0,
+        "xMax": 6,
+        "mover": "🐇",
+        "label": "Start 5: linear +3 pro Schritt vs. exponentiell ·2 pro Schritt – nach 6 Schritten 23 gegen 320"
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Linear: + Zuwachs | Exponentiell: · Faktor" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

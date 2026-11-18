@@ -1,0 +1,49 @@
+{
+  "slug": "ms10-periodische-vorgaenge-sinusfunktion-ep1",
+  "topicSlug": "ms10-periodische-vorgaenge-sinusfunktion",
+  "topicRef": "M10 4.4",
+  "title": "Periodische Vorgänge mit der Sinusfunktion beschreiben",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro", "narration": "Ein Riesenrad dreht sich immer wieder auf dieselbe Weise – die Höhe einer Gondel über dem Boden wiederholt sich periodisch. Das beschreibst du mit der Sinusfunktion." },
+    { "beatId": "why", "narration": "Gezeiten, Schwingungen, Riesenräder – überall, wo sich etwas regelmäßig wiederholt, hilft dir eine Sinusfunktion, den Verlauf vorherzusagen." },
+    { "beatId": "formula", "narration": "Die Höhe zum Zeitpunkt t ist h von t gleich A mal Sinus von 2 Pi mal t durch T, plus M. Dabei ist A die Amplitude, T die Umlaufzeit, und M die mittlere Höhe." },
+    { "beatId": "cycle", "narration": "Nach einem Viertel der Umlaufzeit ist die Gondel am höchsten Punkt, nach der Hälfte wieder auf mittlerer Höhe, und nach drei Vierteln am niedrigsten Punkt." },
+    { "beatId": "example", "narration": "Bei A = 10 m, T = 24 min und M = 10 m ist die Höhe zum Start h(0) = 10 m, nach einem Viertel der Umlaufzeit h(6) = 20 m, der höchste Punkt." },
+    { "beatId": "recap", "narration": "Zusammengefasst: h(t) = A · sin(2π·t/T) + M beschreibt jeden periodischen Vorgang – die Werte wiederholen sich nach jeder vollen Periode T." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "AnimatedCurveViz", "props": {
+      "curveType": "circular",
+      "radius": 1,
+      "startAngleDeg": -90,
+      "sweepDeg": 360,
+      "mover": "🎡",
+      "label": "Eine Gondel bewegt sich einmal rundherum und ihre Höhe über dem Boden wiederholt sich periodisch"
+    } },
+    { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Beispiele", "expression": "Gezeiten, Schwingungen, Riesenräder" }
+    ] } },
+    { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Formel", "expression": "h(t) = A · sin(2π·t / T) + M" },
+      { "label": "A", "expression": "Amplitude" },
+      { "label": "T", "expression": "Umlaufzeit (Periode)" },
+      { "label": "M", "expression": "mittlere Höhe" }
+    ] } },
+    { "beatId": "beat-cycle", "narrationRef": "cycle", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "t = T/4", "expression": "höchster Punkt" },
+      { "label": "t = T/2", "expression": "mittlere Höhe" },
+      { "label": "t = 3T/4", "expression": "niedrigster Punkt" }
+    ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Gegeben", "expression": "A = 10 m, T = 24 min, M = 10 m" },
+      { "label": "h(0)", "expression": "10 · sin(0°) + 10 = 10 m" },
+      { "label": "h(6)", "expression": "10 · sin(90°) + 10 = 20 m" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "h(t) = A · sin(2π·t / T) + M" }
+    ] } }
+  ],
+  "videoUrl": null
+}

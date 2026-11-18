@@ -1,0 +1,34 @@
+{
+  "slug": "ms10-kathetensatz-ep1",
+  "topicSlug": "ms10-kathetensatz",
+  "topicRef": "M10 3.5",
+  "title": "Kathetensatz",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    { "beatId": "intro", "narration": "In einem rechtwinkligen Dreieck teilt die Höhe auf die Hypotenuse diese in zwei Abschnitte p und q, mit p plus q gleich c. Daraus ergibt sich der Kathetensatz." },
+    { "beatId": "why", "narration": "Mit dem Kathetensatz berechnest du eine Kathete direkt aus einem Hypotenusenabschnitt und der ganzen Hypotenuse, ohne die andere Kathete zu kennen." },
+    { "beatId": "kathetensatz", "narration": "Der Kathetensatz: Kathete a zum Quadrat ist gleich p mal c, und Kathete b zum Quadrat ist gleich q mal c. Jede Kathete hängt nur von ihrem eigenen Hypotenusenabschnitt ab." },
+    { "beatId": "example", "narration": "Bei p = 4 cm und c = 13 cm ist a hoch 2 gleich 4 mal 13 gleich 52, also a gleich Wurzel aus 52, etwa 7,21 cm." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Der Kathetensatz verbindet jede Kathete mit ihrem eigenen Hypotenusenabschnitt und der gesamten Hypotenuse: a² = p · c, b² = q · c." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "AngleViz", "props": { "degrees": 90, "label": "90°" } },
+    { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Anwendung", "expression": "Kathete aus Hypotenusenabschnitt und Hypotenuse berechnen" }
+    ] } },
+    { "beatId": "beat-kathetensatz", "narrationRef": "kathetensatz", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Kathetensatz", "expression": "a² = p · c" },
+      { "label": "Kathetensatz", "expression": "b² = q · c" }
+    ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Gegeben", "expression": "p = 4 cm, c = 13 cm" },
+      { "label": "Einsetzen", "expression": "a² = 4 · 13 = 52" },
+      { "label": "Wurzel ziehen", "expression": "a = √52 ≈ 7,21 cm" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "a² = p · c ,  b² = q · c" }
+    ] } }
+  ],
+  "videoUrl": null
+}

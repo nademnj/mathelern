@@ -63,6 +63,18 @@ import { generate as relativeFrequencyGenerator } from "./relativeFrequencyGener
 import { generate as probabilityRulesGenerator } from "./probabilityRulesGenerator";
 import { generate as countingPrincipleGenerator } from "./countingPrincipleGenerator";
 import { generate as samplingGenerator } from "./samplingGenerator";
+import { generate as wurzelGesetzeGenerator } from "./wurzelGesetzeGenerator";
+import { generate as growthComparisonGenerator } from "./growthComparisonGenerator";
+import { generate as exponentialDecayGenerator } from "./exponentialDecayGenerator";
+import { generate as compositeSolidGenerator } from "./compositeSolidGenerator";
+import { generate as kathetensatzGenerator } from "./kathetensatzGenerator";
+import { generate as trigWordProblemGenerator } from "./trigWordProblemGenerator";
+import { generate as periodicSineFunctionGenerator } from "./periodicSineFunctionGenerator";
+import { generate as treeWithoutReplacementGenerator } from "./treeWithoutReplacementGenerator";
+import { generate as linearInterceptsGenerator } from "./linearInterceptsGenerator";
+import { generate as binomialFormulaGenerator } from "./binomialFormulaGenerator";
+import { generate as quadraticWordProblemGenerator } from "./quadraticWordProblemGenerator";
+import { generate as quadraticLinearSystemGenerator } from "./quadraticLinearSystemGenerator";
 import type { GeneratorFn } from "./types";
 
 export const generatorRegistry: Record<string, GeneratorFn> = {
@@ -131,6 +143,18 @@ export const generatorRegistry: Record<string, GeneratorFn> = {
   probabilityRulesGenerator,
   countingPrincipleGenerator,
   samplingGenerator,
+  wurzelGesetzeGenerator,
+  growthComparisonGenerator,
+  exponentialDecayGenerator,
+  compositeSolidGenerator,
+  kathetensatzGenerator,
+  trigWordProblemGenerator,
+  periodicSineFunctionGenerator,
+  treeWithoutReplacementGenerator,
+  linearInterceptsGenerator,
+  binomialFormulaGenerator,
+  quadraticWordProblemGenerator,
+  quadraticLinearSystemGenerator,
 };
 
 export type { GeneratedExercise, GeneratedAnswer, SolutionStep, GeneratorArgs } from "./types";

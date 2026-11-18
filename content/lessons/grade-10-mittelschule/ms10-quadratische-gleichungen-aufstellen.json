@@ -1,0 +1,39 @@
+{
+  "slug": "ms10-quadratische-gleichungen-aufstellen-ep1",
+  "topicSlug": "ms10-quadratische-gleichungen-aufstellen",
+  "topicRef": "M10 7.5",
+  "title": "Quadratische Gleichungen aufstellen und lösen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 5,
+  "script": [
+    { "beatId": "intro", "narration": "Manche Sachaufgaben führen auf eine quadratische Gleichung – du musst den Text erst in eine Gleichung übersetzen, bevor du rechnen kannst." },
+    { "beatId": "why", "narration": "Das brauchst du zum Beispiel bei Flächenaufgaben oder bei Zahlenrätseln, bei denen ein Produkt gegeben ist." },
+    { "beatId": "numbers", "narration": "Bei aufeinanderfolgenden Zahlen x und x+1 mit gegebenem Produkt stellst du auf: x · (x + 1) = Produkt, also x² + x - Produkt = 0." },
+    { "beatId": "rectangle", "narration": "Bei einem Rechteck, das um d länger als breit ist, mit gegebener Fläche, stellst du auf: x · (x + d) = Fläche, also x² + dx - Fläche = 0." },
+    { "beatId": "example", "narration": "Ist das Produkt zweier aufeinanderfolgender Zahlen 30, dann löst x² + x - 30 = 0 mit der Mitternachtsformel zu x = 5. Die größere Zahl ist also 6." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Text in eine Gleichung übersetzen, mit der Mitternachtsformel lösen, negative Lösung verwerfen." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Text → Gleichung", "expression": "Sachaufgabe → x² + px + q = 0" }
+    ] } },
+    { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Beispiele", "expression": "Flächenaufgaben, Zahlenrätsel" }
+    ] } },
+    { "beatId": "beat-numbers", "narrationRef": "numbers", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Ansatz", "expression": "x · (x + 1) = Produkt" },
+      { "label": "Umgeformt", "expression": "x² + x - Produkt = 0" }
+    ] } },
+    { "beatId": "beat-rectangle", "narrationRef": "rectangle", "component": "AreaGridViz", "props": { "width": 5, "height": 7, "unit": "cm", "highlightArea": true } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Gleichung", "expression": "x² + x - 30 = 0" },
+      { "label": "Mitternachtsformel", "expression": "x = (-1 ± √(1 + 120)) / 2" },
+      { "label": "Positive Lösung", "expression": "x = 5" },
+      { "label": "Größere Zahl", "expression": "5 + 1 = 6" }
+    ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
+      { "label": "Merksatz", "expression": "Aufstellen → Mitternachtsformel → negative Lösung verwerfen" }
+    ] } }
+  ],
+  "videoUrl": null
+}
