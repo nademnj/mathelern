@@ -7,8 +7,9 @@ import type { GeneratedExercise, GeneratorArgs } from "./types";
 // so f' is positive outside [lo,hi] and negative inside it). That means f
 // rises, then falls, then rises again: x = lo is always the Hochpunkt and
 // x = hi is always the Tiefpunkt.
-export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
+export function generate({ difficultyTier, seed, locale }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
+  const fr = locale === "fr";
   const { r1, r2, p, q } = makeMonicQuadraticFromRoots(rng, {
     min: -(3 + difficultyTier),
     max: 3 + difficultyTier,
@@ -20,16 +21,21 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   const derivativeExpr = `f'(x) = 3x² ${bCoef >= 0 ? "+" : "-"} ${Math.abs(bCoef)}x ${cCoef >= 0 ? "+" : "-"} ${Math.abs(cCoef)}`;
 
   const baseSteps = [
-    { label: "Ableitung", expression: derivativeExpr },
-    { label: "Notwendige Bedingung", expression: "f'(x) = 0" },
-    { label: "Lösungen (Extremstellen)", expression: `x = ${lo} und x = ${hi}` },
+    { label: fr ? "Dérivée" : "Ableitung", expression: derivativeExpr },
+    { label: fr ? "Condition nécessaire" : "Notwendige Bedingung", expression: "f'(x) = 0" },
+    {
+      label: fr ? "Solutions (points critiques)" : "Lösungen (Extremstellen)",
+      expression: `x = ${lo} ${fr ? "et" : "und"} x = ${hi}`,
+    },
   ];
 
   if (difficultyTier === 1) {
     return {
       question: {
         format: "numeric",
-        prompt: `Gegeben ist ${derivativeExpr}. Wie lautet die kleinere der beiden Extremstellen von f?`,
+        prompt: fr
+          ? `On donne ${derivativeExpr}. Quel est le plus petit des deux points critiques de f ?`
+          : `Gegeben ist ${derivativeExpr}. Wie lautet die kleinere der beiden Extremstellen von f?`,
       },
       answer: { value: lo },
       solutionSteps: baseSteps,
@@ -40,7 +46,9 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `Gegeben ist ${derivativeExpr}. Wie lautet die größere der beiden Extremstellen von f?`,
+        prompt: fr
+          ? `On donne ${derivativeExpr}. Quel est le plus grand des deux points critiques de f ?`
+          : `Gegeben ist ${derivativeExpr}. Wie lautet die größere der beiden Extremstellen von f?`,
       },
       answer: { value: hi },
       solutionSteps: baseSteps,
@@ -51,27 +59,45 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `Gegeben ist ${derivativeExpr}. Für welchen x-Wert beginnt der fallende Bereich von f (die kleinere Extremstelle)?`,
+        prompt: fr
+          ? `On donne ${derivativeExpr}. À partir de quelle valeur de x f commence-t-elle à décroître (le plus petit point critique) ?`
+          : `Gegeben ist ${derivativeExpr}. Für welchen x-Wert beginnt der fallende Bereich von f (die kleinere Extremstelle)?`,
       },
       answer: { value: lo },
       solutionSteps: [
         ...baseSteps,
-        { label: "Vorzeichenwechsel von f'", expression: `f' wechselt bei x = ${lo} von + zu - ⇒ f fällt ab hier` },
+        {
+          label: fr ? "Changement de signe de f'" : "Vorzeichenwechsel von f'",
+          expression: fr
+            ? `f' passe de + à - en x = ${lo} ⇒ f décroît à partir de là`
+            : `f' wechselt bei x = ${lo} von + zu - ⇒ f fällt ab hier`,
+        },
       ],
     };
   }
 
   const signSteps = [
     ...baseSteps,
-    { label: `Vorzeichenwechsel bei x = ${lo}`, expression: "f' wechselt von + zu - ⇒ Hochpunkt" },
-    { label: `Vorzeichenwechsel bei x = ${hi}`, expression: "f' wechselt von - zu + ⇒ Tiefpunkt" },
+    {
+      label: fr ? `Changement de signe en x = ${lo}` : `Vorzeichenwechsel bei x = ${lo}`,
+      expression: fr ? "f' passe de + à - ⇒ maximum local" : "f' wechselt von + zu - ⇒ Hochpunkt",
+    },
+    {
+      label: fr ? `Changement de signe en x = ${hi}` : `Vorzeichenwechsel bei x = ${hi}`,
+      expression: fr ? "f' passe de - à + ⇒ minimum local" : "f' wechselt von - zu + ⇒ Tiefpunkt",
+    },
   ];
 
+  // answer.text stays the German canonical term regardless of locale --
+  // isAnswerCorrect() normalizes a French-typed "maximum local"/"minimum
+  // local" against it via lib/generators/textAnswerVocabulary.ts.
   if (difficultyTier === 4) {
     return {
       question: {
         format: "text",
-        prompt: `Handelt es sich bei der Extremstelle x = ${lo} um einen Hochpunkt oder einen Tiefpunkt?`,
+        prompt: fr
+          ? `Le point critique x = ${lo} est-il un maximum local ou un minimum local ?`
+          : `Handelt es sich bei der Extremstelle x = ${lo} um einen Hochpunkt oder einen Tiefpunkt?`,
       },
       answer: { text: "Hochpunkt" },
       solutionSteps: signSteps,
@@ -81,7 +107,9 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   return {
     question: {
       format: "text",
-      prompt: `Handelt es sich bei der Extremstelle x = ${hi} um einen Hochpunkt oder einen Tiefpunkt?`,
+      prompt: fr
+        ? `Le point critique x = ${hi} est-il un maximum local ou un minimum local ?`
+        : `Handelt es sich bei der Extremstelle x = ${hi} um einen Hochpunkt oder einen Tiefpunkt?`,
     },
     answer: { text: "Tiefpunkt" },
     solutionSteps: signSteps,

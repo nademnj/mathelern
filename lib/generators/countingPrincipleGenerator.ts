@@ -6,19 +6,36 @@ import type { GeneratedExercise, GeneratorArgs } from "./types";
 // Matches content/lessons/grade-11-fos/fos11-kombinatorik-zaehlprinzip.json.
 
 const PAIR_CONTEXTS = [
-  { subject: "Outfits", n1: "Hemden", n2: "Hosen" },
-  { subject: "Menüs", n1: "Vorspeisen", n2: "Hauptgerichte" },
-  { subject: "Varianten", n1: "Farben", n2: "Größen" },
+  { subject: { de: "Outfits", fr: "tenues" }, n1: { de: "Hemden", fr: "chemises" }, n2: { de: "Hosen", fr: "pantalons" } },
+  { subject: { de: "Menüs", fr: "menus" }, n1: { de: "Vorspeisen", fr: "entrées" }, n2: { de: "Hauptgerichte", fr: "plats principaux" } },
+  { subject: { de: "Varianten", fr: "variantes" }, n1: { de: "Farben", fr: "couleurs" }, n2: { de: "Größen", fr: "tailles" } },
 ] as const;
 
 const TRIPLE_CONTEXTS = [
-  { subject: "Menüs", n1: "Vorspeisen", n2: "Hauptgerichte", n3: "Nachspeisen" },
-  { subject: "Outfits", n1: "T-Shirt-Farben", n2: "Größen", n3: "Hemdenmuster" },
-  { subject: "Kombinationen", n1: "Farben", n2: "Formen", n3: "Materialien" },
+  {
+    subject: { de: "Menüs", fr: "menus" },
+    n1: { de: "Vorspeisen", fr: "entrées" },
+    n2: { de: "Hauptgerichte", fr: "plats principaux" },
+    n3: { de: "Nachspeisen", fr: "desserts" },
+  },
+  {
+    subject: { de: "Outfits", fr: "tenues" },
+    n1: { de: "T-Shirt-Farben", fr: "couleurs de t-shirt" },
+    n2: { de: "Größen", fr: "tailles" },
+    n3: { de: "Hemdenmuster", fr: "motifs de chemise" },
+  },
+  {
+    subject: { de: "Kombinationen", fr: "combinaisons" },
+    n1: { de: "Farben", fr: "couleurs" },
+    n2: { de: "Formen", fr: "formes" },
+    n3: { de: "Materialien", fr: "matériaux" },
+  },
 ] as const;
 
-export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
+export function generate({ difficultyTier, seed, locale }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
+  const fr = locale === "fr";
+  const L = fr ? "fr" : "de";
 
   if (difficultyTier <= 2) {
     const n1 = rng.int(2, 5);
@@ -29,13 +46,15 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `Du hast ${n1} verschiedene ${ctx.n1} und ${n2} verschiedene ${ctx.n2}. Wie viele verschiedene Kombinationen (${ctx.subject}) gibt es insgesamt?`,
+        prompt: fr
+          ? `Tu as ${n1} ${ctx.n1.fr} différentes et ${n2} ${ctx.n2.fr} différents. Combien de combinaisons (${ctx.subject.fr}) existe-t-il au total ?`
+          : `Du hast ${n1} verschiedene ${ctx.n1[L]} und ${n2} verschiedene ${ctx.n2[L]}. Wie viele verschiedene Kombinationen (${ctx.subject[L]}) gibt es insgesamt?`,
       },
       answer: { value: total },
       solutionSteps: [
-        { label: "Zählprinzip", expression: "Anzahl = n₁ · n₂" },
-        { label: "Einsetzen", expression: `${n1} · ${n2}` },
-        { label: "Ergebnis", expression: `${total}` },
+        { label: fr ? "Principe de dénombrement" : "Zählprinzip", expression: fr ? "Nombre = n₁ · n₂" : "Anzahl = n₁ · n₂" },
+        { label: fr ? "Substitution" : "Einsetzen", expression: `${n1} · ${n2}` },
+        { label: fr ? "Résultat" : "Ergebnis", expression: `${total}` },
       ],
     };
   }
@@ -49,13 +68,15 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   return {
     question: {
       format: "numeric",
-      prompt: `Du hast ${n1} verschiedene ${ctx.n1}, ${n2} verschiedene ${ctx.n2} und ${n3} verschiedene ${ctx.n3}. Wie viele verschiedene Kombinationen (${ctx.subject}) gibt es insgesamt?`,
+      prompt: fr
+        ? `Tu as ${n1} ${ctx.n1.fr} différentes, ${n2} ${ctx.n2.fr} différents et ${n3} ${ctx.n3.fr} différents. Combien de combinaisons (${ctx.subject.fr}) existe-t-il au total ?`
+        : `Du hast ${n1} verschiedene ${ctx.n1.de}, ${n2} verschiedene ${ctx.n2.de} und ${n3} verschiedene ${ctx.n3.de}. Wie viele verschiedene Kombinationen (${ctx.subject.de}) gibt es insgesamt?`,
     },
     answer: { value: total },
     solutionSteps: [
-      { label: "Zählprinzip", expression: "Anzahl = n₁ · n₂ · n₃" },
-      { label: "Einsetzen", expression: `${n1} · ${n2} · ${n3}` },
-      { label: "Ergebnis", expression: `${total}` },
+      { label: fr ? "Principe de dénombrement" : "Zählprinzip", expression: fr ? "Nombre = n₁ · n₂ · n₃" : "Anzahl = n₁ · n₂ · n₃" },
+      { label: fr ? "Substitution" : "Einsetzen", expression: `${n1} · ${n2} · ${n3}` },
+      { label: fr ? "Résultat" : "Ergebnis", expression: `${total}` },
     ],
   };
 }

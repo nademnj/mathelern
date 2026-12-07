@@ -19,8 +19,9 @@ function nCr(n: number, r: number): number {
   return factorial(n) / (factorial(r) * factorial(n - r));
 }
 
-export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
+export function generate({ difficultyTier, seed, locale }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
+  const fr = locale === "fr";
 
   if (difficultyTier <= 2) {
     const n = rng.int(4, 7);
@@ -30,13 +31,18 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `Wie viele Möglichkeiten gibt es, aus ${n} Elementen ${r} Elemente GEORDNET auszuwählen (ohne Zurücklegen)?`,
+        prompt: fr
+          ? `De combien de façons peut-on choisir ${r} éléments parmi ${n}, de manière ORDONNÉE (sans répétition) ?`
+          : `Wie viele Möglichkeiten gibt es, aus ${n} Elementen ${r} Elemente GEORDNET auszuwählen (ohne Zurücklegen)?`,
       },
       answer: { value: result },
       solutionSteps: [
-        { label: "Formel (geordnet, ohne Wiederholung)", expression: "n! / (n - r)!" },
-        { label: "Einsetzen", expression: `${n}! / ${n - r}!` },
-        { label: "Ergebnis", expression: `${result}` },
+        {
+          label: fr ? "Formule (ordonné, sans répétition)" : "Formel (geordnet, ohne Wiederholung)",
+          expression: "n! / (n - r)!",
+        },
+        { label: fr ? "Substitution" : "Einsetzen", expression: `${n}! / ${n - r}!` },
+        { label: fr ? "Résultat" : "Ergebnis", expression: `${result}` },
       ],
     };
   }
@@ -49,13 +55,18 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `Wie viele Möglichkeiten gibt es, aus ${n} Elementen ${r} Elemente UNGEORDNET auszuwählen?`,
+        prompt: fr
+          ? `De combien de façons peut-on choisir ${r} éléments parmi ${n}, de manière NON ORDONNÉE ?`
+          : `Wie viele Möglichkeiten gibt es, aus ${n} Elementen ${r} Elemente UNGEORDNET auszuwählen?`,
       },
       answer: { value: result },
       solutionSteps: [
-        { label: "Formel (ungeordnet, ohne Wiederholung)", expression: "n! / (r! · (n - r)!)" },
-        { label: "Einsetzen", expression: `${n}! / (${r}! · ${n - r}!)` },
-        { label: "Ergebnis", expression: `${result}` },
+        {
+          label: fr ? "Formule (non ordonné, sans répétition)" : "Formel (ungeordnet, ohne Wiederholung)",
+          expression: "n! / (r! · (n - r)!)",
+        },
+        { label: fr ? "Substitution" : "Einsetzen", expression: `${n}! / (${r}! · ${n - r}!)` },
+        { label: fr ? "Résultat" : "Ergebnis", expression: `${result}` },
       ],
     };
   }
@@ -67,13 +78,18 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   return {
     question: {
       format: "numeric",
-      prompt: `Aus einer Gruppe von ${n} Personen sollen ${r} Personen für ein Team ausgewählt werden. Die Reihenfolge spielt keine Rolle. Wie viele verschiedene Teams sind möglich?`,
+      prompt: fr
+        ? `Dans un groupe de ${n} personnes, ${r} personnes doivent être sélectionnées pour une équipe. L'ordre n'a pas d'importance. Combien d'équipes différentes sont possibles ?`
+        : `Aus einer Gruppe von ${n} Personen sollen ${r} Personen für ein Team ausgewählt werden. Die Reihenfolge spielt keine Rolle. Wie viele verschiedene Teams sind möglich?`,
     },
     answer: { value: result },
     solutionSteps: [
-      { label: "Formel (ungeordnet, ohne Wiederholung)", expression: "n! / (r! · (n - r)!)" },
-      { label: "Einsetzen", expression: `${n}! / (${r}! · ${n - r}!)` },
-      { label: "Ergebnis", expression: `${result}` },
+      {
+        label: fr ? "Formule (non ordonné, sans répétition)" : "Formel (ungeordnet, ohne Wiederholung)",
+        expression: "n! / (r! · (n - r)!)",
+      },
+      { label: fr ? "Substitution" : "Einsetzen", expression: `${n}! / (${r}! · ${n - r}!)` },
+      { label: fr ? "Résultat" : "Ergebnis", expression: `${result}` },
     ],
   };
 }

@@ -14,8 +14,9 @@ function round2(x: number): number {
   return Math.round(x * 100) / 100;
 }
 
-export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
+export function generate({ difficultyTier, seed, locale }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
+  const fr = locale === "fr";
 
   if (difficultyTier <= 2) {
     const pA = rng.pick(COMPLEMENT_PROBS);
@@ -24,13 +25,15 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `P(A) = ${pA}. Wie groß ist P(Ā) (das Gegenereignis)?`,
+        prompt: fr
+          ? `P(A) = ${pA}. Quelle est P(Ā) (l'événement contraire) ?`
+          : `P(A) = ${pA}. Wie groß ist P(Ā) (das Gegenereignis)?`,
       },
       answer: { value: pNotA },
       solutionSteps: [
-        { label: "Gegenwahrscheinlichkeit", expression: "P(Ā) = 1 - P(A)" },
-        { label: "Einsetzen", expression: `1 - ${pA}` },
-        { label: "Ergebnis", expression: `${pNotA}` },
+        { label: fr ? "Probabilité contraire" : "Gegenwahrscheinlichkeit", expression: "P(Ā) = 1 - P(A)" },
+        { label: fr ? "Substitution" : "Einsetzen", expression: `1 - ${pA}` },
+        { label: fr ? "Résultat" : "Ergebnis", expression: `${pNotA}` },
       ],
     };
   }
@@ -48,13 +51,15 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `P(A) = ${pA}, P(B) = ${pB}, P(A∩B) = ${pAB}. Wie groß ist P(A∪B)?`,
+        prompt: fr
+          ? `P(A) = ${pA}, P(B) = ${pB}, P(A∩B) = ${pAB}. Quelle est P(A∪B) ?`
+          : `P(A) = ${pA}, P(B) = ${pB}, P(A∩B) = ${pAB}. Wie groß ist P(A∪B)?`,
       },
       answer: { value: pUnion },
       solutionSteps: [
-        { label: "Additionssatz", expression: "P(A∪B) = P(A) + P(B) - P(A∩B)" },
-        { label: "Einsetzen", expression: `${pA} + ${pB} - ${pAB}` },
-        { label: "Ergebnis", expression: `${pUnion}` },
+        { label: fr ? "Théorème d'addition" : "Additionssatz", expression: "P(A∪B) = P(A) + P(B) - P(A∩B)" },
+        { label: fr ? "Substitution" : "Einsetzen", expression: `${pA} + ${pB} - ${pAB}` },
+        { label: fr ? "Résultat" : "Ergebnis", expression: `${pUnion}` },
       ],
     };
   }
@@ -65,13 +70,18 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   return {
     question: {
       format: "numeric",
-      prompt: `P(A) = ${pA}, P(B) = ${pB}, P(A∪B) = ${pUnion}. Wie groß ist P(A∩B)?`,
+      prompt: fr
+        ? `P(A) = ${pA}, P(B) = ${pB}, P(A∪B) = ${pUnion}. Quelle est P(A∩B) ?`
+        : `P(A) = ${pA}, P(B) = ${pB}, P(A∪B) = ${pUnion}. Wie groß ist P(A∩B)?`,
     },
     answer: { value: reconstructedAB },
     solutionSteps: [
-      { label: "Additionssatz (umgestellt)", expression: "P(A∩B) = P(A) + P(B) - P(A∪B)" },
-      { label: "Einsetzen", expression: `${pA} + ${pB} - ${pUnion}` },
-      { label: "Ergebnis", expression: `${reconstructedAB}` },
+      {
+        label: fr ? "Théorème d'addition (réarrangé)" : "Additionssatz (umgestellt)",
+        expression: "P(A∩B) = P(A) + P(B) - P(A∪B)",
+      },
+      { label: fr ? "Substitution" : "Einsetzen", expression: `${pA} + ${pB} - ${pUnion}` },
+      { label: fr ? "Résultat" : "Ergebnis", expression: `${reconstructedAB}` },
     ],
   };
 }

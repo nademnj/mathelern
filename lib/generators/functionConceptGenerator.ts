@@ -5,8 +5,9 @@ import type { GeneratedExercise, GeneratorArgs } from "./types";
 // Tiers 1-2 evaluate a linear function, tier 3 a simple shifted parabola,
 // tier 4 probes the domain gap of a rational function, and tier 5 tests the
 // definition of "function" itself on a small x/y relation.
-export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
+export function generate({ difficultyTier, seed, locale }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
+  const fr = locale === "fr";
 
   if (difficultyTier === 1 || difficultyTier === 2) {
     const m = rng.pick([-3, -2, -1, 1, 2, 3] as const);
@@ -18,13 +19,16 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `Gegeben ist ${funcExpr}. Berechne f(${x0}).`,
+        prompt: fr ? `On donne ${funcExpr}. Calcule f(${x0}).` : `Gegeben ist ${funcExpr}. Berechne f(${x0}).`,
       },
       answer: { value: result },
       solutionSteps: [
-        { label: "Funktionsgleichung", expression: funcExpr },
-        { label: "Einsetzen", expression: `f(${x0}) = ${m} · ${x0} ${t >= 0 ? "+" : "-"} ${Math.abs(t)}` },
-        { label: "Ergebnis", expression: `f(${x0}) = ${result}` },
+        { label: fr ? "Équation de la fonction" : "Funktionsgleichung", expression: funcExpr },
+        {
+          label: fr ? "Substitution" : "Einsetzen",
+          expression: `f(${x0}) = ${m} · ${x0} ${t >= 0 ? "+" : "-"} ${Math.abs(t)}`,
+        },
+        { label: fr ? "Résultat" : "Ergebnis", expression: `f(${x0}) = ${result}` },
       ],
     };
   }
@@ -38,13 +42,16 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `Gegeben ist ${funcExpr}. Berechne f(${x0}).`,
+        prompt: fr ? `On donne ${funcExpr}. Calcule f(${x0}).` : `Gegeben ist ${funcExpr}. Berechne f(${x0}).`,
       },
       answer: { value: result },
       solutionSteps: [
-        { label: "Funktionsgleichung", expression: funcExpr },
-        { label: "Einsetzen", expression: `f(${x0}) = ${x0}² ${c >= 0 ? "+" : "-"} ${Math.abs(c)}` },
-        { label: "Ergebnis", expression: `f(${x0}) = ${result}` },
+        { label: fr ? "Équation de la fonction" : "Funktionsgleichung", expression: funcExpr },
+        {
+          label: fr ? "Substitution" : "Einsetzen",
+          expression: `f(${x0}) = ${x0}² ${c >= 0 ? "+" : "-"} ${Math.abs(c)}`,
+        },
+        { label: fr ? "Résultat" : "Ergebnis", expression: `f(${x0}) = ${result}` },
       ],
     };
   }
@@ -56,13 +63,21 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `Für welchen x-Wert ist die Funktion f(x) = ${k}/(x - ${a}) NICHT definiert?`,
+        prompt: fr
+          ? `Pour quelle valeur de x la fonction f(x) = ${k}/(x - ${a}) n'est-elle PAS définie ?`
+          : `Für welchen x-Wert ist die Funktion f(x) = ${k}/(x - ${a}) NICHT definiert?`,
       },
       answer: { value: a },
       solutionSteps: [
-        { label: "Definitionslücke", expression: `Der Nenner darf nicht 0 sein: x - ${a} ≠ 0` },
-        { label: "Auflösen", expression: `x ≠ ${a}` },
-        { label: "Ergebnis", expression: `Die Funktion ist bei x = ${a} nicht definiert` },
+        {
+          label: fr ? "Domaine de définition" : "Definitionslücke",
+          expression: fr ? `Le dénominateur ne doit pas être 0 : x - ${a} ≠ 0` : `Der Nenner darf nicht 0 sein: x - ${a} ≠ 0`,
+        },
+        { label: fr ? "Résoudre" : "Auflösen", expression: `x ≠ ${a}` },
+        {
+          label: fr ? "Résultat" : "Ergebnis",
+          expression: fr ? `La fonction n'est pas définie en x = ${a}` : `Die Funktion ist bei x = ${a} nicht definiert`,
+        },
       ],
     };
   }
@@ -84,18 +99,27 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   }
 
   const pairs = xs.map((x, i) => `(${x}|${ys[i]})`).join(", ");
+  // answer.text is ALWAYS the German canonical term, regardless of locale --
+  // grading normalizes "ja"/"oui" and "nein"/"non" via textAnswerVocabulary.ts.
   const answerText = isFunction ? "ja" : "nein";
 
   return {
     question: {
       format: "text",
-      prompt: `Ist die folgende Zuordnung eine Funktion? ${pairs}`,
+      prompt: fr
+        ? `La correspondance suivante est-elle une fonction ? ${pairs}`
+        : `Ist die folgende Zuordnung eine Funktion? ${pairs}`,
     },
     answer: { text: answerText },
     solutionSteps: [
-      { label: "Definition", expression: "Eine Zuordnung ist genau dann eine Funktion, wenn jedem x-Wert genau ein y-Wert zugeordnet ist" },
-      { label: "Prüfung", expression: `x-Werte: ${xs.join(", ")}` },
-      { label: "Ergebnis", expression: answerText },
+      {
+        label: fr ? "Définition" : "Definition",
+        expression: fr
+          ? "Une correspondance est une fonction si et seulement si chaque valeur de x est associée à exactement une valeur de y"
+          : "Eine Zuordnung ist genau dann eine Funktion, wenn jedem x-Wert genau ein y-Wert zugeordnet ist",
+      },
+      { label: fr ? "Vérification" : "Prüfung", expression: fr ? `Valeurs de x : ${xs.join(", ")}` : `x-Werte: ${xs.join(", ")}` },
+      { label: fr ? "Résultat" : "Ergebnis", expression: fr ? (isFunction ? "oui" : "non") : answerText },
     ],
   };
 }
