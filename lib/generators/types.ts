@@ -1,3 +1,6 @@
+import type { Locale } from "@/lib/i18n/types";
+import { textAnswerCodeFor } from "./textAnswerVocabulary";
+
 export interface GeneratedQuestion {
   prompt: string;
   format: "numeric" | "fraction" | "text";
@@ -21,7 +24,10 @@ export interface GeneratedExercise {
   solutionSteps: SolutionStep[];
 }
 
-export type GeneratorArgs = { difficultyTier: number; seed: number };
+// `locale` is optional and only M10/FOS11 generators branch on it -- every
+// other generator ignores the field and keeps returning German, so this is
+// additive and doesn't touch generators outside that scope.
+export type GeneratorArgs = { difficultyTier: number; seed: number; locale?: Locale };
 export type GeneratorFn = (args: GeneratorArgs) => GeneratedExercise;
 
 /** True if a submitted answer matches the generated answer (loose numeric tolerance). */
@@ -36,7 +42,15 @@ export function isAnswerCorrect(submitted: GeneratedAnswer, expected: GeneratedA
     return typeof submitted.value === "number" && Math.abs(submitted.value - expected.value) < 0.05;
   }
   if (expected.text !== undefined) {
-    return submitted.text?.trim().toLowerCase() === expected.text.trim().toLowerCase();
+    const submittedText = submitted.text?.trim().toLowerCase() ?? "";
+    const expectedText = expected.text.trim().toLowerCase();
+    if (submittedText === expectedText) return true;
+    // Accept the matching term in either language (e.g. a French-typed
+    // "convexe" for a German-canonical "linksgekrümmt" answer) regardless of
+    // which locale the question is currently displayed in.
+    const submittedCode = textAnswerCodeFor(submittedText);
+    const expectedCode = textAnswerCodeFor(expectedText);
+    return submittedCode !== null && submittedCode === expectedCode;
   }
   return false;
 }

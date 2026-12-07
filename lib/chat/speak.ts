@@ -1,5 +1,7 @@
 "use client";
 
+import type { Locale } from "@/lib/i18n/types";
+
 // Thin wrapper around the Web Speech API (free, no API key) -- used both for
 // the chat tutor's spoken answers and for lessons narrating themselves aloud.
 //
@@ -31,35 +33,35 @@ function loadVoices(): Promise<SpeechSynthesisVoice[]> {
   return voicesReady;
 }
 
-function pickBestGermanVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
-  const german = voices.filter((v) => v.lang?.toLowerCase().startsWith("de"));
-  const pool = german.length > 0 ? german : voices;
+function pickBestVoice(voices: SpeechSynthesisVoice[], locale: Locale): SpeechSynthesisVoice | null {
+  const langPrefix = locale === "fr" ? "fr" : "de";
+  const matching = voices.filter((v) => v.lang?.toLowerCase().startsWith(langPrefix));
+  const pool = matching.length > 0 ? matching : voices;
   if (pool.length === 0) return null;
 
+  // Chrome/Edge's cloud voices ("Google Deutsch"/"Google français", "...
+  // Online (Natural)") sound dramatically more fluid than the default local
+  // ones; fall back to a named local SAPI voice per language, least robotic
+  // of the usual OS-shipped options, before just taking whichever is first.
+  const namedFallback = locale === "fr" ? /denise|julie/i : /katja/i;
   return (
-    // Chrome/Edge's cloud voices ("Google Deutsch", "Microsoft Katja Online
-    // (Natural)") sound dramatically more fluid than the default local ones.
     pool.find((v) => /google/i.test(v.name)) ??
     pool.find((v) => /online.*natural|natural.*online/i.test(v.name)) ??
     pool.find((v) => /natural|neural/i.test(v.name)) ??
-    // Falling back to a local-only OS voice list (no cloud voice installed):
-    // of the handful of classic German SAPI voices, "Katja" reads as the
-    // least robotic -- worth naming explicitly rather than taking
-    // whichever voice happens to be listed first.
-    pool.find((v) => /katja/i.test(v.name)) ??
-    pool.find((v) => v.lang?.toLowerCase() === "de-de") ??
+    pool.find((v) => namedFallback.test(v.name)) ??
+    pool.find((v) => v.lang?.toLowerCase() === (locale === "fr" ? "fr-fr" : "de-de")) ??
     pool[0]
   );
 }
 
-export async function speakGerman(text: string) {
+export async function speak(text: string, locale: Locale) {
   try {
     window.speechSynthesis.cancel();
     const voices = await loadVoices();
-    const voice = pickBestGermanVoice(voices);
+    const voice = pickBestVoice(voices, locale);
 
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "de-DE";
+    utterance.lang = locale === "fr" ? "fr-FR" : "de-DE";
     // Slightly slower than default reads as more deliberate/natural rather
     // than rushed, and gives students with focus difficulties more time.
     utterance.rate = 0.95;
@@ -70,6 +72,11 @@ export async function speakGerman(text: string) {
   } catch {
     // Web Speech API unavailable (unsupported browser) -- fail silently, text is still shown.
   }
+}
+
+/** @deprecated use speak(text, "de") -- kept only to avoid touching every call site at once. */
+export async function speakGerman(text: string) {
+  return speak(text, "de");
 }
 
 export function stopSpeaking() {

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ExerciseRunner } from "@/components/exercise/ExerciseRunner";
+import type { Lesson } from "@/lib/content/lessonSchema";
 
 export default async function ExercisePage({
   params,
@@ -30,9 +31,11 @@ export default async function ExercisePage({
 
   // Skip the intro beats (history/why/real-world) for the sidebar recap --
   // those motivate the lesson, the exercise sidebar should recap the actual
-  // content a student might want to re-check mid-exercise.
+  // content a student might want to re-check mid-exercise. Narration stays
+  // raw (string | {de,fr}) here -- ExerciseRunner resolves it per the
+  // client's current locale so the sidebar can toggle instantly too.
   const summaryBullets = lesson
-    ? ((lesson.script_json as { beatId: string; narration: string }[]) ?? [])
+    ? ((lesson.script_json as { beatId: string; narration: Lesson["script"][number]["narration"] }[]) ?? [])
         .filter((s) => !s.beatId.startsWith("intro_"))
         .slice(0, 6)
         .map((s) => s.narration)

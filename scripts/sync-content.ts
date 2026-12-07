@@ -9,6 +9,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseLessonFile } from "../lib/content/lessonSchema";
 import { createAdminClient } from "../lib/supabase/admin";
+import { resolveLocalizedString } from "../lib/i18n/types";
 
 const CONTENT_DIR = join(__dirname, "..", "content", "lessons");
 const checkOnly = process.argv.includes("--check");
@@ -62,7 +63,9 @@ async function main() {
         topic_id: topic.id,
         title: lesson.title,
         episode_number: lesson.episodeNumber,
-        script_md: lesson.script.map((s) => s.narration).join("\n\n"),
+        // script_md is a plain-text mirror (not read by the app elsewhere) --
+        // always derive it from the German text regardless of locale.
+        script_md: lesson.script.map((s) => resolveLocalizedString(s.narration, "de")).join("\n\n"),
         script_json: lesson.script,
         storyboard_json: lesson.storyboard,
         video_url: lesson.videoUrl,

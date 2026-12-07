@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { resolveLocalizedString } from "@/lib/i18n/types";
+import { T } from "@/components/ui/T";
 
 export default async function TopicPage({
   params,
@@ -38,7 +40,9 @@ export default async function TopicPage({
 
       <Card>
         <CardHeader>
-          <CardTitle>Lektionen</CardTitle>
+          <CardTitle>
+            <T k="topic.lessons" />
+          </CardTitle>
         </CardHeader>
         <CardContent>
           {lessons && lessons.length > 0 ? (
@@ -50,10 +54,10 @@ export default async function TopicPage({
                     className="flex items-center justify-between rounded-md border px-4 py-3 hover:bg-muted"
                   >
                     <span>
-                      Folge {lesson.episode_number}: {lesson.title}
+                      <T k="topic.episode" vars={{ n: lesson.episode_number }} /> {resolveLocalizedString(lesson.title, "de")}
                     </span>
                     <span className="text-xs text-muted-foreground">
-                      ~{Math.round((lesson.duration_seconds_estimate ?? 180) / 60)} Min.
+                      ~{Math.round((lesson.duration_seconds_estimate ?? 180) / 60)} <T k="topic.minutesSuffix" />
                     </span>
                   </Link>
                 </li>
@@ -61,7 +65,7 @@ export default async function TopicPage({
             </ul>
           ) : (
             <p className="text-sm text-muted-foreground">
-              Für dieses Thema ist noch keine Lektion veröffentlicht.
+              <T k="topic.noLessonsPublished" />
             </p>
           )}
         </CardContent>
@@ -70,10 +74,19 @@ export default async function TopicPage({
       {topic.generator_key && (
         <Card>
           <CardHeader>
-            <CardTitle>Übungen</CardTitle>
+            <CardTitle>
+              <T k="topic.exercises" />
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <Button nativeButton={false} render={<Link href={`/exercise/${topic.slug}`}>Übungen starten</Link>} />
+            <Button
+              nativeButton={false}
+              render={
+                <Link href={`/exercise/${topic.slug}`}>
+                  <T k="topic.startExercises" />
+                </Link>
+              }
+            />
           </CardContent>
         </Card>
       )}

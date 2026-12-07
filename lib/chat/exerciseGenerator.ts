@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import type { GeneratedExercise } from "@/lib/generators/types";
+import type { Locale } from "@/lib/i18n/types";
 
 const MODEL = "claude-sonnet-5-5";
 
@@ -24,7 +25,37 @@ const aiExerciseSchema = z.object({
 // functions/growth, a non-calculator warm-up part then a calculator part,
 // standard exam verbs like "Bestimmen Sie"/"Begründen Sie"/"Skizzieren Sie")
 // researched via web search -- not verbatim exam text, just house style.
-function buildSystemPrompt(topicTitle: string, lehrplanRef: string, difficultyTier: number, avoidPrompts: string[]) {
+function buildSystemPrompt(
+  topicTitle: string,
+  lehrplanRef: string,
+  difficultyTier: number,
+  avoidPrompts: string[],
+  locale: Locale
+) {
+  if (locale === "fr") {
+    const avoidSection =
+      avoidPrompts.length > 0
+        ? `\n\nCes exercices ont déjà été proposés à l'élève - crée autre chose (d'autres nombres, un autre type d'exercice dans le même thème) :\n${avoidPrompts.map((p) => `- ${p}`).join("\n")}`
+        : "";
+
+    return `Tu es un professeur de mathématiques expérimenté qui crée de vrais exercices de contrôle dans le style d'une évaluation scolaire - pour que l'élève se prépare au mieux à son contrôle.
+
+Thème : "${topicTitle}" (référence programme : ${lehrplanRef})
+Niveau de difficulté : ${difficultyTier} sur 5 (1 = application directe simple/échauffement, comme le début d'un contrôle ; 5 = exercice exigeant à plusieurs étapes avec contexte concret ou justification, comme la fin d'un contrôle).
+
+Style d'un vrai contrôle que tu dois reproduire :
+- Énoncé clair avec les verbes habituels d'examen : "Détermine", "Calcule", "Indique", "Étudie", "Justifie".
+- Aux niveaux supérieurs (4-5) : contexte concret réaliste (ex. fonction coût/bénéfice, évolution d'un stock, solide géométrique) plutôt qu'une formule nue.
+- EXACTEMENT une sous-question avec EXACTEMENT un résultat final concret et vérifiable (nombre, fraction, ou un mot court fixe comme "paire"/"impaire"/"oui"/"non") - pas d'exercice en plusieurs parties a)/b)/c), car une seule réponse peut être vérifiée.
+- Des nombres réalistes et "propres" comme dans de vrais contrôles (pas de décimales disgracieuses si possible).
+- Format de réponse "text" UNIQUEMENT pour des termes courts et fixes (ex. type de symétrie), sinon "numeric" ou "fraction".
+- solutionSteps : 3 à 6 étapes de calcul compréhensibles, comme un corrigé.${avoidSection}
+
+IMPORTANT - Format de réponse : Réponds UNIQUEMENT avec un objet JSON, pas de blocs de code Markdown, pas de texte avant ou après. Format exact :
+{"prompt": "...", "format": "numeric", "answer": {"value": 12.5}, "solutionSteps": [{"label": "...", "expression": "..."}]}
+Pour "fraction" : "answer": {"numerator": 3, "denominator": 4}. Pour "text" : "answer": {"text": "paire"}.`;
+  }
+
   const avoidSection =
     avoidPrompts.length > 0
       ? `\n\nDiese Aufgaben wurden dem Schüler schon gestellt - erstelle etwas anderes (andere Zahlen, anderer Aufgabentyp innerhalb des Themas):\n${avoidPrompts.map((p) => `- ${p}`).join("\n")}`
@@ -64,6 +95,7 @@ export async function generateExamStyleExercise(context: {
   lehrplanRef: string;
   difficultyTier: number;
   avoidPrompts: string[];
+  locale: Locale;
 }): Promise<GeneratedExercise> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not configured.");
@@ -75,8 +107,16 @@ export async function generateExamStyleExercise(context: {
     // Short, schema-constrained JSON generation doesn't need deep reasoning
     // -- "low" effort keeps the (billed) adaptive-thinking overhead small.
     output_config: { effort: "low" },
-    system: buildSystemPrompt(context.topicTitle, context.lehrplanRef, context.difficultyTier, context.avoidPrompts),
-    messages: [{ role: "user", content: "Erstelle die Prüfungsaufgabe jetzt." }],
+    system: buildSystemPrompt(
+      context.topicTitle,
+      context.lehrplanRef,
+      context.difficultyTier,
+      context.avoidPrompts,
+      context.locale
+    ),
+    messages: [
+      { role: "user", content: context.locale === "fr" ? "Crée l'exercice de contrôle maintenant." : "Erstelle die Prüfungsaufgabe jetzt." },
+    ],
   });
 
   const textBlock = response.content.find((block): block is Anthropic.TextBlock => block.type === "text");

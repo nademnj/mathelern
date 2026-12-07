@@ -13,6 +13,9 @@ import {
 } from "@/actions/exercises";
 import type { GeneratedAnswer } from "@/lib/generators";
 import type { ExplainedStep } from "@/lib/chat/solutionExplainer";
+import type { LocalizedString } from "@/lib/i18n/types";
+import { resolveLocalizedString } from "@/lib/i18n/types";
+import { useLocale, useT } from "@/lib/i18n/LocaleContext";
 import { ExerciseQuestion, type AnswerDraft } from "./ExerciseQuestion";
 import { WorkedSolutionPanel } from "./WorkedSolutionPanel";
 import { DetailedSolutionPanel } from "./DetailedSolutionPanel";
@@ -51,9 +54,11 @@ export function ExerciseRunner({
   topicTitle: string;
   topicHref: string;
   lessonHref: string | null;
-  lessonSummary: { title: string; bullets: string[] } | null;
+  lessonSummary: { title: LocalizedString; bullets: LocalizedString[] } | null;
 }) {
   const router = useRouter();
+  const { locale } = useLocale();
+  const t = useT();
   const [status, setStatus] = useState<Status>("loading");
   const [exercise, setExercise] = useState<NextExercisePayload | null>(null);
   const [draft, setDraft] = useState<AnswerDraft>({});
@@ -65,6 +70,11 @@ export function ExerciseRunner({
   const startedAt = useRef(Date.now());
   const { setCurrentScreen } = useCurrentScreen();
 
+  const resolvedPrompt = exercise ? resolveLocalizedString(exercise.question.prompt, locale) : "";
+  const resolvedLessonTitle = lessonSummary ? resolveLocalizedString(lessonSummary.title, locale) : "";
+  const resolvedBullets = lessonSummary ? lessonSummary.bullets.map((b) => resolveLocalizedString(b, locale)) : [];
+  const resolvedSolutionSteps = feedback ? feedback.solutionSteps[locale] ?? feedback.solutionSteps.de : [];
+
   // Keep the chat widget aware of exactly which question is on screen, and
   // whether the student just got it right or wrong -- without this, the
   // tutor only knows the topic's name, not what's actually being asked.
@@ -74,12 +84,13 @@ export function ExerciseRunner({
       kind: "exercise",
       topicSlug,
       topicTitle,
-      questionPrompt: exercise.question.prompt,
+      questionPrompt: resolvedPrompt,
       questionFormat: exercise.question.format,
-      lessonSummaryBullets: lessonSummary?.bullets ?? null,
-      feedback: feedback ? { isCorrect: feedback.isCorrect, solutionSteps: feedback.solutionSteps } : null,
+      lessonSummaryBullets: resolvedBullets.length > 0 ? resolvedBullets : null,
+      feedback: feedback ? { isCorrect: feedback.isCorrect, solutionSteps: resolvedSolutionSteps } : null,
     });
-  }, [exercise, feedback, topicSlug, topicTitle, lessonSummary, setCurrentScreen]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- resolvedBullets/resolvedSolutionSteps are derived fresh each render from stable inputs already listed
+  }, [exercise, feedback, topicSlug, topicTitle, resolvedPrompt, setCurrentScreen]);
 
   useEffect(() => {
     return () => setCurrentScreen(null);
@@ -111,7 +122,7 @@ export function ExerciseRunner({
     setIsExamMode(true);
     setExplainStatus("idle");
     setExplainedSteps(null);
-    const result = await generateAiExercise(topicSlug);
+    const result = await generateAiExercise(topicSlug, locale);
     if ("error" in result) {
       setErrorMessage(result.error);
       setStatus("error");
@@ -148,7 +159,7 @@ export function ExerciseRunner({
   async function handleExplain() {
     if (!exercise) return;
     setExplainStatus("loading");
-    const result = await explainSolution(exercise.exerciseInstanceId);
+    const result = await explainSolution(exercise.exerciseInstanceId, locale);
     if ("error" in result) {
       setErrorMessage(result.error);
       setExplainStatus("error");
@@ -164,10 +175,15 @@ export function ExerciseRunner({
         onClick={() => router.back()}
         className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
       >
-        ← Zurück
+        {t("exercise.back")}
       </button>
       {lessonHref && (
-        <Button variant="outline" size="sm" nativeButton={false} render={<Link href={lessonHref}>📖 Zur Lektion</Link>} />
+        <Button
+          variant="outline"
+          size="sm"
+          nativeButton={false}
+          render={<Link href={lessonHref}>{t("exercise.toLesson")}</Link>}
+        />
       )}
     </div>
   );
@@ -185,12 +201,12 @@ export function ExerciseRunner({
     return (
       <div className="mx-auto max-w-md space-y-4 text-center">
         {topBar}
-        <h2 className="text-2xl font-semibold">🎉 Thema gemeistert!</h2>
+        <h2 className="text-2xl font-semibold">{t("exercise.masteredTitle")}</h2>
         <p className="text-muted-foreground">
-          Du beherrschst „{topicTitle}“ jetzt richtig gut. Mastery-Score: {Math.round(feedback.masteryScore)}/100
+          {t("exercise.masteredBody", { title: topicTitle, score: Math.round(feedback.masteryScore) })}
         </p>
-        <WorkedSolutionPanel steps={feedback.solutionSteps} />
-        <Button nativeButton={false} render={<Link href={topicHref}>Zurück zum Thema</Link>} />
+        <WorkedSolutionPanel steps={resolvedSolutionSteps} />
+        <Button nativeButton={false} render={<Link href={topicHref}>{t("exercise.backToTopic")}</Link>} />
       </div>
     );
   }
@@ -201,10 +217,12 @@ export function ExerciseRunner({
         {topBar}
         <div>
           <div className="flex items-start justify-between gap-3">
-            <h1 className="text-xl font-semibold">{topicTitle} – Übung</h1>
+            <h1 className="text-xl font-semibold">
+              {topicTitle} {t("exercise.titleSuffix")}
+            </h1>
             {isExamMode && (
               <span className="shrink-0 rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-secondary-foreground">
-                📝 Prüfungsmodus
+                {t("exercise.examMode")}
               </span>
             )}
           </div>
@@ -212,7 +230,7 @@ export function ExerciseRunner({
             <>
               <Progress value={exercise.masteryScore} className="mt-3" />
               <p className="mt-1 text-xs text-muted-foreground">
-                Stufe {exercise.difficultyTier} von 5 · Fortschritt {Math.round(exercise.masteryScore)}/100
+                {t("exercise.tierProgress", { t: exercise.difficultyTier, s: Math.round(exercise.masteryScore) })}
               </p>
             </>
           )}
@@ -221,29 +239,27 @@ export function ExerciseRunner({
               onClick={loadNextAiExercise}
               className="mt-2 text-xs text-primary underline hover:no-underline"
             >
-              📝 Prüfungsaufgabe generieren (KI, steigende Schwierigkeit)
+              {t("exercise.generateExam")}
             </button>
           )}
         </div>
 
         {status === "loading" || status === "submitting" ? (
-          <p className="text-center text-muted-foreground">Lädt…</p>
+          <p className="text-center text-muted-foreground">{t("exercise.loading")}</p>
         ) : status === "loadingAi" ? (
-          <p className="text-center text-muted-foreground">
-            📝 KI erstellt eine Prüfungsaufgabe im Stil einer echten Schulaufgabe…
-          </p>
+          <p className="text-center text-muted-foreground">{t("exercise.aiCreating")}</p>
         ) : exercise && status === "active" ? (
           <Card>
             <CardContent className="pt-6">
               <ExerciseQuestion
-                prompt={exercise.question.prompt}
+                prompt={resolvedPrompt}
                 format={exercise.question.format}
                 draft={draft}
                 onChange={setDraft}
               />
               <div className="mt-6 flex justify-center">
                 <Button onClick={handleSubmit} disabled={!isDraftComplete(exercise.question.format, draft)}>
-                  Antwort prüfen
+                  {t("exercise.checkAnswer")}
                 </Button>
               </div>
             </CardContent>
@@ -253,9 +269,9 @@ export function ExerciseRunner({
             <p
               className={`text-center text-lg font-medium ${feedback.isCorrect ? "text-emerald-600 dark:text-emerald-400" : "text-destructive"}`}
             >
-              {feedback.isCorrect ? "Richtig! 🎉" : "Noch nicht ganz richtig."}
+              {feedback.isCorrect ? t("exercise.correct") : t("exercise.incorrect")}
             </p>
-            <WorkedSolutionPanel steps={feedback.solutionSteps} />
+            <WorkedSolutionPanel steps={resolvedSolutionSteps} />
 
             {explainStatus === "idle" && (
               <div className="text-center">
@@ -263,22 +279,22 @@ export function ExerciseRunner({
                   onClick={handleExplain}
                   className="text-xs text-primary underline hover:no-underline"
                 >
-                  📋 Ergebnis zeigen: Schritt für Schritt erklärt (KI)
+                  {t("exercise.explainStepByStep")}
                 </button>
               </div>
             )}
             {explainStatus === "loading" && (
-              <p className="text-center text-xs text-muted-foreground">KI erklärt jeden Schritt…</p>
+              <p className="text-center text-xs text-muted-foreground">{t("exercise.aiExplaining")}</p>
             )}
             {explainStatus === "loaded" && explainedSteps && <DetailedSolutionPanel steps={explainedSteps} />}
 
             {feedback.needsWorkedExamples && <MasterySignalToast />}
             <div className="flex flex-wrap justify-center gap-3">
-              <Button variant="outline" nativeButton={false} render={<Link href={topicHref}>Beenden</Link>} />
+              <Button variant="outline" nativeButton={false} render={<Link href={topicHref}>{t("exercise.finish")}</Link>} />
               <Button variant="outline" onClick={loadNext}>
-                Nächste Übung
+                {t("exercise.nextExercise")}
               </Button>
-              <Button onClick={loadNextAiExercise}>📝 Nächste Prüfungsaufgabe</Button>
+              <Button onClick={loadNextAiExercise}>{t("exercise.nextExam")}</Button>
             </div>
           </div>
         ) : null}
@@ -288,16 +304,16 @@ export function ExerciseRunner({
         <aside className="mt-8 lg:mt-14">
           <Card>
             <CardContent className="space-y-2 pt-6">
-              <p className="text-xs font-semibold uppercase text-muted-foreground">📘 Lektion zur Erinnerung</p>
-              <p className="text-sm font-medium">{lessonSummary.title}</p>
+              <p className="text-xs font-semibold uppercase text-muted-foreground">{t("exercise.lessonRecapTitle")}</p>
+              <p className="text-sm font-medium">{resolvedLessonTitle}</p>
               <ul className="space-y-1.5 text-xs text-muted-foreground">
-                {lessonSummary.bullets.map((b, i) => (
+                {resolvedBullets.map((b, i) => (
                   <li key={i}>• {b}</li>
                 ))}
               </ul>
               {lessonHref && (
                 <Link href={lessonHref} className="inline-block pt-1 text-xs text-primary underline hover:no-underline">
-                  Lektion nochmal ansehen
+                  {t("exercise.reviewLesson")}
                 </Link>
               )}
             </CardContent>

@@ -3,6 +3,7 @@ import { requireStudent } from "@/lib/auth/roles";
 import { getGrade } from "@/lib/curriculum/getGrade";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { GradeRoadmap, type RoadmapTopic } from "@/components/progress/GradeRoadmap";
+import { T } from "@/components/ui/T";
 
 export default async function StudentDashboardPage() {
   const { profile, student } = await requireStudent();
@@ -35,20 +36,21 @@ export default async function StudentDashboardPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <h1 className="text-2xl font-semibold">
-        Willkommen, {profile.display_name}!
+        <T k="dashboard.welcome" vars={{ name: profile.display_name }} />
       </h1>
 
       <Card>
         <CardHeader>
-          <CardTitle>{grade?.label ?? `${student?.grade_level}. Klasse`} – Lektionen wählen</CardTitle>
+          <CardTitle>
+            {grade?.label ?? `${student?.grade_level}. Klasse`} <T k="dashboard.chooseLesson" />
+          </CardTitle>
         </CardHeader>
         <CardContent>
           {roadmapTopics.length > 0 ? (
             <GradeRoadmap topics={roadmapTopics} />
           ) : (
             <p className="text-sm text-muted-foreground">
-              Für deine Klasse sind noch keine Lektionen veröffentlicht. Schau
-              bald wieder vorbei!
+              <T k="dashboard.noLessons" />
             </p>
           )}
         </CardContent>
@@ -56,11 +58,13 @@ export default async function StudentDashboardPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Einladungscode für Eltern</CardTitle>
+          <CardTitle>
+            <T k="dashboard.parentInviteTitle" />
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">
-            Gib diesen Code deinen Eltern, damit sie deinen Fortschritt sehen können:
+            <T k="dashboard.parentInviteBody" />
           </p>
           <p className="mt-2 font-mono text-2xl tracking-widest">{student?.invite_code}</p>
         </CardContent>

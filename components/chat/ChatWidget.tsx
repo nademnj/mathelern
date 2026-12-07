@@ -7,11 +7,14 @@ import { ChatMessageBubble } from "./ChatMessageBubble";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useCurrentScreen } from "@/lib/chat/CurrentScreenContext";
-import { speakGerman } from "@/lib/chat/speak";
+import { speak } from "@/lib/chat/speak";
+import { useLocale, useT } from "@/lib/i18n/LocaleContext";
 
 export function ChatWidget() {
   const pathname = usePathname();
   const { currentScreen } = useCurrentScreen();
+  const { locale } = useLocale();
+  const t = useT();
   // Only /topic/:slug and /exercise/:slug carry the topic slug directly in
   // the URL -- good enough context for "what is the student looking at"
   // on those pages. On a lesson or exercise page, currentScreen (set by
@@ -72,14 +75,14 @@ export function ChatWidget() {
               feedback: currentScreen.feedback,
             }
           : null;
-    const result = await sendChatMessage(text, topicSlug, screenContext);
+    const result = await sendChatMessage(text, topicSlug, screenContext, locale);
     setPending(false);
     if ("error" in result) {
       setError(result.error);
       return;
     }
     setMessages((prev) => [...prev, result.assistantMessage]);
-    if (voiceOn) speakGerman(result.assistantMessage.content);
+    if (voiceOn) speak(result.assistantMessage.content, locale);
   }
 
   return (
@@ -87,7 +90,7 @@ export function ChatWidget() {
       <button
         onClick={() => setIsOpen((v) => !v)}
         className="fixed right-5 bottom-5 z-50 flex size-14 items-center justify-center rounded-full bg-primary text-xl text-primary-foreground shadow-lg hover:bg-primary/90"
-        aria-label={isOpen ? "Mathe-Tutor schließen" : "Mathe-Tutor öffnen"}
+        aria-label={isOpen ? t("chat.closeTutor") : t("chat.openTutor")}
       >
         {isOpen ? "✕" : "💬"}
       </button>
@@ -96,36 +99,34 @@ export function ChatWidget() {
         <div className="fixed right-5 bottom-24 z-50 flex h-[32rem] w-[22rem] max-w-[calc(100vw-2.5rem)] flex-col rounded-lg border border-border bg-card shadow-xl">
           <div className="border-b border-border px-4 py-3">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-semibold">Mathe-Tutor</span>
+              <span className="text-sm font-semibold">{t("chat.title")}</span>
               <button
                 onClick={() => {
                   setVoiceOn((v) => !v);
                   if (voiceOn) window.speechSynthesis?.cancel();
                 }}
                 className="text-xs text-muted-foreground hover:text-foreground"
-                aria-label={voiceOn ? "Sprachausgabe stummschalten" : "Sprachausgabe einschalten"}
-                title={voiceOn ? "Sprachausgabe stummschalten" : "Sprachausgabe einschalten"}
+                aria-label={voiceOn ? t("chat.muteSpeech") : t("chat.unmuteSpeech")}
+                title={voiceOn ? t("chat.muteSpeech") : t("chat.unmuteSpeech")}
               >
                 {voiceOn ? "🔊" : "🔇"}
               </button>
             </div>
             {currentScreen?.kind === "lesson" && (
               <p className="mt-0.5 text-xs text-muted-foreground">
-                📍 sieht gerade: {currentScreen.lessonTitle} (Schritt {currentScreen.currentStepIndex + 1})
+                {t("chat.seeingLesson", { title: currentScreen.lessonTitle, n: currentScreen.currentStepIndex + 1 })}
               </p>
             )}
             {currentScreen?.kind === "exercise" && (
               <p className="mt-0.5 text-xs text-muted-foreground">
-                📍 sieht gerade: {currentScreen.topicTitle} – „{currentScreen.questionPrompt}“
+                {t("chat.seeingExercise", { title: currentScreen.topicTitle, prompt: currentScreen.questionPrompt })}
               </p>
             )}
           </div>
 
           <div className="flex-1 space-y-3 overflow-y-auto px-4 py-3">
             {loaded && messages.length === 0 && (
-              <p className="text-center text-sm text-muted-foreground">
-                Frag mich etwas zu deiner aktuellen Aufgabe!
-              </p>
+              <p className="text-center text-sm text-muted-foreground">{t("chat.emptyState")}</p>
             )}
             {messages.map((m) => (
               <ChatMessageBubble
@@ -136,7 +137,7 @@ export function ChatWidget() {
                 generatedSteps={m.generatedSteps}
               />
             ))}
-            {pending && <p className="text-xs text-muted-foreground">Tutor tippt…</p>}
+            {pending && <p className="text-xs text-muted-foreground">{t("chat.typing")}</p>}
             <div ref={bottomRef} />
           </div>
 
@@ -149,12 +150,12 @@ export function ChatWidget() {
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSend();
               }}
-              placeholder="Frag etwas…"
+              placeholder={t("chat.placeholder")}
               disabled={pending}
               className="flex-1"
             />
             <Button size="sm" onClick={handleSend} disabled={pending || !input.trim()}>
-              Senden
+              {t("chat.send")}
             </Button>
           </div>
         </div>

@@ -1,13 +1,17 @@
+"use client";
+
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FormulaText } from "@/components/ui/FormulaText";
 import type { ExplainedStep } from "@/lib/chat/solutionExplainer";
+import { useT } from "@/lib/i18n/LocaleContext";
 
 export function DetailedSolutionPanel({ steps }: { steps: ExplainedStep[] }) {
+  const t = useT();
   return (
     <Card className="border-accent-foreground/20 bg-accent/40">
       <CardHeader>
-        <CardTitle className="text-sm">📋 Schritt für Schritt erklärt</CardTitle>
+        <CardTitle className="text-sm">{t("detailedSolution.title")}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {steps.map((step, i) => (
@@ -23,7 +27,7 @@ export function DetailedSolutionPanel({ steps }: { steps: ExplainedStep[] }) {
                 href={`/topic/${step.relatedTopicSlug}`}
                 className="inline-block text-xs text-primary underline hover:no-underline"
               >
-                🔗 Hängt zusammen mit: {step.relatedTopicTitle}
+                {t("detailedSolution.related")} {step.relatedTopicTitle}
               </Link>
             )}
           </div>

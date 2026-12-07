@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { TopicMasteryStatus } from "@/lib/types/db";
+import { T } from "@/components/ui/T";
 import { MasteryBar } from "./MasteryBar";
 
 export interface RoadmapTopic {
@@ -11,7 +12,11 @@ export interface RoadmapTopic {
 
 export function GradeRoadmap({ topics }: { topics: RoadmapTopic[] }) {
   if (topics.length === 0) {
-    return <p className="text-sm text-muted-foreground">Noch keine Themen veröffentlicht.</p>;
+    return (
+      <p className="text-sm text-muted-foreground">
+        <T k="gradeRoadmap.noTopics" />
+      </p>
+    );
   }
 
   return (

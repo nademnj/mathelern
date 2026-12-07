@@ -68,7 +68,10 @@ export interface Database {
         id: string;
         topic_id: string;
         slug: string;
-        title: string;
+        // jsonb -- a plain JSON string (legacy/untranslated lessons) or a
+        // {de,fr} object (bilingual M10/FOS11 lessons). See
+        // lib/content/lessonSchema.ts and migration 0013.
+        title: string | { de: string; fr: string };
         episode_number: number;
         script_md: string;
         script_json: unknown;

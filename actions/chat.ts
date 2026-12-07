@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { askTutor, type ChatTurn, type LessonInfo, type ExerciseInfo } from "@/lib/chat/anthropicClient";
+import { resolveLocalizedString, type Locale, type LocalizedString as LocalizedStringType } from "@/lib/i18n/types";
 
 const MAX_MESSAGE_LENGTH = 500;
 const MAX_MESSAGES_PER_DAY = 100;
@@ -59,7 +60,8 @@ export type ChatScreenContext =
 export async function sendChatMessage(
   message: string,
   topicSlug: string | null,
-  screenContext: ChatScreenContext | null
+  screenContext: ChatScreenContext | null,
+  locale: Locale
 ): Promise<{ assistantMessage: ChatMessageRow } | { error: string }> {
   const trimmed = message.trim();
   if (!trimmed) return { error: "Bitte eine Frage eingeben." };
@@ -111,11 +113,14 @@ export async function sendChatMessage(
       .maybeSingle();
     if (lesson) {
       const storyboard = lesson.storyboard_json as { narrationRef: string }[];
-      const script = lesson.script_json as { beatId: string; narration: string }[];
+      const script = lesson.script_json as { beatId: string; narration: LocalizedStringType }[];
       const scriptByBeatId = new Map(script.map((s) => [s.beatId, s.narration]));
-      const orderedNarrations = storyboard.map((beat) => scriptByBeatId.get(beat.narrationRef) ?? "");
+      const orderedNarrations = storyboard.map((beat) => {
+        const narration = scriptByBeatId.get(beat.narrationRef);
+        return narration ? resolveLocalizedString(narration, locale) : "";
+      });
       lessonInfo = {
-        title: lesson.title,
+        title: resolveLocalizedString(lesson.title, locale),
         orderedNarrations,
         currentStepIndex: Math.min(screenContext.currentStepIndex, orderedNarrations.length - 1),
       };
@@ -166,6 +171,7 @@ export async function sendChatMessage(
       topicTitle,
       lessonInfo,
       exerciseInfo,
+      locale,
     });
   } catch (err) {
     return { error: err instanceof Error ? err.message : "Der Tutor ist gerade nicht erreichbar." };

@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
+import type { Locale } from "@/lib/i18n/types";
 
 const MODEL = "claude-sonnet-5-5";
 
@@ -22,9 +23,34 @@ function buildSystemPrompt(
   questionPrompt: string,
   basicSteps: { label: string; expression: string }[],
   topicTitle: string,
-  candidateTopics: { slug: string; title: string }[]
+  candidateTopics: { slug: string; title: string }[],
+  locale: Locale
 ) {
   const stepsText = basicSteps.map((s, i) => `${i + 1}. ${s.label}: ${s.expression}`).join("\n");
+
+  if (locale === "fr") {
+    const candidatesText =
+      candidateTopics.length > 0 ? candidateTopics.map((t) => `- "${t.slug}": ${t.title}`).join("\n") : "(aucun)";
+
+    return `Tu es un professeur de mathématiques patient. Un élève vient de traiter cet exercice du thème "${topicTitle}" :
+
+"${questionPrompt}"
+
+La solution résumée est :
+${stepsText}
+
+Explique chaque étape en détail pour un élève qui ne l'a pas encore bien comprise : CE QUI est fait, POURQUOI (quelle règle/idée s'applique) et COMMENT (calcul concret). 2 à 4 phrases par étape, en français simple.
+
+Si une étape s'appuie sur une notion d'un AUTRE thème listé ci-dessous (ex. une règle de calcul enseignée là-bas), indique son slug exact dans "relatedTopicSlug" - mais SEULEMENT si le lien est vraiment pertinent, sinon laisse-le de côté (null). N'invente jamais un slug qui n'est pas dans la liste.
+
+Thèmes disponibles pour les liens :
+${candidatesText}
+
+IMPORTANT - Format de réponse : Réponds UNIQUEMENT avec un objet JSON, pas de blocs de code Markdown, pas de texte avant ou après. Format exact :
+{"steps": [{"title": "titre court", "explanation": "explication détaillée", "relatedTopicSlug": null, "relatedTopicTitle": null}]}
+Si relatedTopicSlug est renseigné, mets relatedTopicTitle au titre exact de la liste.`;
+  }
+
   const candidatesText =
     candidateTopics.length > 0
       ? candidateTopics.map((t) => `- "${t.slug}": ${t.title}`).join("\n")
@@ -54,6 +80,7 @@ export async function explainExerciseSolution(context: {
   basicSteps: { label: string; expression: string }[];
   topicTitle: string;
   candidateTopics: { slug: string; title: string }[];
+  locale: Locale;
 }): Promise<ExplainedStep[]> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not configured.");
@@ -63,8 +90,16 @@ export async function explainExerciseSolution(context: {
     model: MODEL,
     max_tokens: 1400,
     output_config: { effort: "low" },
-    system: buildSystemPrompt(context.questionPrompt, context.basicSteps, context.topicTitle, context.candidateTopics),
-    messages: [{ role: "user", content: "Erkläre die Lösung jetzt." }],
+    system: buildSystemPrompt(
+      context.questionPrompt,
+      context.basicSteps,
+      context.topicTitle,
+      context.candidateTopics,
+      context.locale
+    ),
+    messages: [
+      { role: "user", content: context.locale === "fr" ? "Explique la solution maintenant." : "Erkläre die Lösung jetzt." },
+    ],
   });
 
   const textBlock = response.content.find((block): block is Anthropic.TextBlock => block.type === "text");

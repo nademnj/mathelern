@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
+import type { Locale } from "@/lib/i18n/types";
 
 const MODEL = "claude-sonnet-5-5";
 
@@ -37,8 +38,17 @@ export interface ExerciseInfo {
   feedback: { isCorrect: boolean; solutionSteps: { label: string; expression: string }[] } | null;
 }
 
-function buildLessonSection(lessonInfo: LessonInfo | null): string {
+function buildLessonSection(lessonInfo: LessonInfo | null, locale: Locale): string {
   if (!lessonInfo) return "";
+  if (locale === "fr") {
+    const lines = lessonInfo.orderedNarrations
+      .map((text, i) => `${i + 1}. ${text}${i === lessonInfo.currentStepIndex ? "   <-- l'élève est ICI EXACTEMENT" : ""}`)
+      .join("\n");
+    return `\n\nL'élève regarde actuellement la leçon "${lessonInfo.title}". Voici le texte complet de la leçon, dans l'ordre où l'élève le découvre :
+${lines}
+
+L'élève est ACTUELLEMENT à l'étape ${lessonInfo.currentStepIndex + 1} sur ${lessonInfo.orderedNarrations.length} (marquée ci-dessus). Si l'élève demande "ça", "cette partie" ou similaire, ou demande de l'aide en général, cela concerne EXACTEMENT cette étape, pas la leçon entière - explique de préférence cette partie, mais tu peux faire référence aux étapes précédentes si cela aide.`;
+  }
   const lines = lessonInfo.orderedNarrations
     .map((text, i) => `${i + 1}. ${text}${i === lessonInfo.currentStepIndex ? "   <-- GENAU HIER ist der Schüler GERADE" : ""}`)
     .join("\n");
@@ -48,8 +58,23 @@ ${lines}
 Der Schüler ist GERADE auf Schritt ${lessonInfo.currentStepIndex + 1} von ${lessonInfo.orderedNarrations.length} (oben markiert). Wenn der Schüler nach "das hier", "dieser Teil" o.ä. fragt, oder allgemein um Hilfe bittet, bezieht sich das auf GENAU DIESEN Schritt, nicht auf die Lektion als Ganzes - erkläre bevorzugt diesen Teil, kannst aber auf frühere Schritte verweisen, wenn das hilft.`;
 }
 
-function buildExerciseSection(exerciseInfo: ExerciseInfo | null): string {
+function buildExerciseSection(exerciseInfo: ExerciseInfo | null, locale: Locale): string {
   if (!exerciseInfo) return "";
+  if (locale === "fr") {
+    const summary = exerciseInfo.lessonSummaryBullets
+      ? `\nPour rappel, l'élève a aussi ce résumé de la leçon à côté :\n${exerciseInfo.lessonSummaryBullets.map((b) => `- ${b}`).join("\n")}`
+      : "";
+    const feedback = exerciseInfo.feedback
+      ? exerciseInfo.feedback.isCorrect
+        ? "\nL'élève vient de résoudre CORRECTEMENT cet exercice."
+        : `\nL'élève vient de résoudre INCORRECTEMENT cet exercice. La solution correcte (pas forcément déjà vue par l'élève) :\n${exerciseInfo.feedback.solutionSteps.map((s) => `- ${s.label}: ${s.expression}`).join("\n")}`
+      : "\nL'élève n'a pas encore répondu à cet exercice.";
+    return `\n\nL'élève travaille ACTUELLEMENT sur cet exercice (format de réponse : ${exerciseInfo.questionFormat}) :
+"${exerciseInfo.questionPrompt}"
+${feedback}${summary}
+
+Si l'élève demande "ça", "cet exercice" ou similaire, ou demande de l'aide en général, cela concerne EXACTEMENT cet exercice. NE révèle PAS directement la solution finale ou le résultat, même si tu le vois ci-dessus - donne plutôt une piste de réflexion ou la prochaine étape pour que l'élève avance par lui-même, sauf s'il demande explicitement la solution complète ou s'il a déjà résolu l'exercice incorrectement et a besoin de l'explication.`;
+  }
   const summary = exerciseInfo.lessonSummaryBullets
     ? `\nZur Erinnerung steht dem Schüler daneben diese Lektions-Zusammenfassung zur Verfügung:\n${exerciseInfo.lessonSummaryBullets.map((b) => `- ${b}`).join("\n")}`
     : "";
@@ -76,14 +101,28 @@ function buildSystemPrompt(
   schoolTrackLabel: string,
   topicTitle: string | null,
   lessonInfo: LessonInfo | null,
-  exerciseInfo: ExerciseInfo | null
+  exerciseInfo: ExerciseInfo | null,
+  locale: Locale
 ) {
+  if (locale === "fr") {
+    return `Tu es un professeur particulier de mathématiques patient et bienveillant pour un élève de ${gradeLevel}e (${schoolTrackLabel}) suivant le programme bavarois LehrplanPLUS. L'élève a souvent une faible capacité de concentration, donc :
+- Réponds brièvement (2-4 phrases), clairement et avec encouragement, en français.
+- Explique étape par étape, pas tout en une fois.
+- Reste centré sur les mathématiques ; pour d'autres sujets, ramène gentiment l'élève à l'exercice de maths.
+- Si l'élève dit qu'il ne comprend toujours pas, ou si une décomposition visuelle étape par étape aiderait vraiment, ajoute une courte explication étape par étape (2-6 étapes). N'utilise PAS cela pour chaque réponse - seulement quand une réponse texte normale ne suffit pas.
+${topicTitle ? `L'élève se trouve actuellement dans le thème "${topicTitle}".` : ""}${buildLessonSection(lessonInfo, locale)}${buildExerciseSection(exerciseInfo, locale)}
+
+IMPORTANT - Format de réponse : Réponds UNIQUEMENT avec un objet JSON, pas de blocs de code Markdown, pas de texte avant ou après. Format exact :
+{"chatMessage": "ta réponse ici", "visualExplanation": {"title": "titre court", "steps": [{"label": "...", "expression": "..."}]}}
+Le champ "visualExplanation" est optionnel - omets-le complètement si aucune explication étape par étape n'est nécessaire.`;
+  }
+
   return `Du bist ein geduldiger, freundlicher Mathe-Nachhilfelehrer für einen Schüler der ${gradeLevel}. Klasse (${schoolTrackLabel}) nach dem bayerischen LehrplanPLUS. Der Schüler hat oft wenig Konzentrationsausdauer, also:
 - Antworte kurz (2-4 Sätze), klar und ermutigend, auf Deutsch.
 - Erkläre Schritt für Schritt, nicht alles auf einmal.
 - Bleibe beim Thema Mathematik; bei anderen Themen lenke freundlich zurück zur Matheaufgabe.
 - Wenn der Schüler sagt, er versteht es immer noch nicht, oder wenn eine schrittweise visuelle Aufschlüsselung wirklich helfen würde, füge eine kurze Schritt-für-Schritt-Erklärung hinzu (2-6 Schritte). Nutze das NICHT für jede Antwort - nur wenn eine normale Textantwort nicht reicht.
-${topicTitle ? `Der Schüler befindet sich gerade im Thema "${topicTitle}".` : ""}${buildLessonSection(lessonInfo)}${buildExerciseSection(exerciseInfo)}
+${topicTitle ? `Der Schüler befindet sich gerade im Thema "${topicTitle}".` : ""}${buildLessonSection(lessonInfo, locale)}${buildExerciseSection(exerciseInfo, locale)}
 
 WICHTIG - Antwortformat: Antworte AUSSCHLIESSLICH mit einem JSON-Objekt, keine Markdown-Codeblöcke, kein Text davor oder danach. Exaktes Format:
 {"chatMessage": "deine Antwort hier", "visualExplanation": {"title": "kurzer Titel", "steps": [{"label": "...", "expression": "..."}]}}
@@ -112,6 +151,7 @@ export async function askTutor(
     topicTitle: string | null;
     lessonInfo: LessonInfo | null;
     exerciseInfo: ExerciseInfo | null;
+    locale: Locale;
   }
 ): Promise<TutorResponse> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -130,7 +170,8 @@ export async function askTutor(
       context.schoolTrackLabel,
       context.topicTitle,
       context.lessonInfo,
-      context.exerciseInfo
+      context.exerciseInfo,
+      context.locale
     ),
     messages: history.map((turn) => ({
       role: turn.role === "student" ? "user" : "assistant",

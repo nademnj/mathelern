@@ -14,6 +14,28 @@ import { STRUGGLING_THRESHOLD } from "@/lib/adaptive/masteryModel";
 import { checkAndAwardMilestones } from "@/lib/milestones/checkMilestones";
 import { generateExamStyleExercise } from "@/lib/chat/exerciseGenerator";
 import { explainExerciseSolution, type ExplainedStep } from "@/lib/chat/solutionExplainer";
+import type { Locale } from "@/lib/i18n/types";
+import type { SolutionStep } from "@/lib/generators/types";
+
+/** A prompt string stored before this feature ({de,fr} pair) shipped is just
+ * a flat string -- handle both shapes so older exercise_instances rows (and
+ * AI-exam-mode rows, which only ever hold one language) never crash. */
+function resolvePromptText(renderedQuestion: unknown, locale: Locale): string {
+  const prompt = (renderedQuestion as { prompt?: unknown })?.prompt;
+  if (typeof prompt === "string") return prompt;
+  if (prompt && typeof prompt === "object") {
+    const pair = prompt as Partial<Record<Locale, string>>;
+    return pair[locale] ?? pair.de ?? pair.fr ?? "";
+  }
+  return "";
+}
+
+/** Same defensive handling for solution_steps, which is now a {de,fr} pair. */
+function resolveSolutionSteps(stored: unknown, locale: Locale): SolutionStep[] {
+  if (Array.isArray(stored)) return stored as SolutionStep[];
+  const pair = stored as Partial<Record<Locale, SolutionStep[]>> | null;
+  return pair?.[locale] ?? pair?.de ?? [];
+}
 
 function toMasteryState(row: {
   mastery_score: number;
@@ -33,7 +55,7 @@ function toMasteryState(row: {
 
 export interface NextExercisePayload {
   exerciseInstanceId: string;
-  question: { prompt: string; format: "numeric" | "fraction" | "text" };
+  question: { prompt: { de: string; fr: string }; format: "numeric" | "fraction" | "text" };
   difficultyTier: number;
   isRemedial: boolean;
   masteryScore: number;
@@ -82,8 +104,14 @@ export async function getNextExercise(
     .maybeSingle();
   if (!exerciseDef) return { error: "Keine Übung für diesen Schwierigkeitsgrad gefunden." };
 
+  // Render both languages up front -- the PRNG is seeded, so a German call
+  // and a French call with the same seed produce the identical numeric
+  // answer and only differ in prompt/solutionStep text. This lets the client
+  // toggle locale on an already-fetched exercise with zero extra round trip,
+  // and keeps the answer itself off the wire in a locale-specific way.
   const seed = Math.floor(Math.random() * 2 ** 31);
-  const exercise = generatorFn({ difficultyTier, seed });
+  const deExercise = generatorFn({ difficultyTier, seed, locale: "de" });
+  const frExercise = generatorFn({ difficultyTier, seed, locale: "fr" });
 
   const { data: instance, error: instanceError } = await admin
     .from("exercise_instances")
@@ -91,7 +119,10 @@ export async function getNextExercise(
       exercise_id: exerciseDef.id,
       student_id: studentId,
       seed,
-      rendered_question: exercise.question,
+      rendered_question: {
+        prompt: { de: deExercise.question.prompt, fr: frExercise.question.prompt },
+        format: deExercise.question.format,
+      },
     })
     .select("id")
     .single();
@@ -99,14 +130,14 @@ export async function getNextExercise(
 
   const { error: answerError } = await admin.from("exercise_instance_answers").insert({
     exercise_instance_id: instance.id,
-    rendered_answer: exercise.answer,
-    solution_steps: exercise.solutionSteps,
+    rendered_answer: deExercise.answer,
+    solution_steps: { de: deExercise.solutionSteps, fr: frExercise.solutionSteps },
   });
   if (answerError) return { error: answerError.message };
 
   return {
     exerciseInstanceId: instance.id,
-    question: exercise.question,
+    question: { prompt: { de: deExercise.question.prompt, fr: frExercise.question.prompt }, format: deExercise.question.format },
     difficultyTier,
     isRemedial,
     masteryScore: masteryState?.masteryScore ?? 0,
@@ -123,7 +154,8 @@ export async function getNextExercise(
  * submitAttempt() and the mastery ladder need no changes at all.
  */
 export async function generateAiExercise(
-  topicSlug: string
+  topicSlug: string,
+  locale: Locale
 ): Promise<NextExercisePayload | { error: string }> {
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
@@ -161,7 +193,7 @@ export async function generateAiExercise(
           .order("created_at", { ascending: false })
           .limit(5)
       : { data: [] as { rendered_question: unknown }[] };
-  const avoidPrompts = (recentRows ?? []).map((r) => (r.rendered_question as { prompt: string }).prompt);
+  const avoidPrompts = (recentRows ?? []).map((r) => resolvePromptText(r.rendered_question, locale));
 
   let exercise;
   try {
@@ -170,6 +202,7 @@ export async function generateAiExercise(
       lehrplanRef: topic.lehrplan_ref ?? topic.title,
       difficultyTier,
       avoidPrompts,
+      locale,
     });
   } catch (err) {
     return { error: err instanceof Error ? err.message : "Die Prüfungsaufgabe konnte nicht erstellt werden." };
@@ -189,6 +222,14 @@ export async function generateAiExercise(
     .single();
   if (exerciseError || !exerciseDef) return { error: exerciseError?.message ?? "Übung konnte nicht erstellt werden." };
 
+  // AI-exam questions are only ever generated in one language (doubling the
+  // Claude call just for an instant toggle isn't worth the extra latency) --
+  // both locale keys get the same text, so the UI never has to special-case
+  // this path; toggling afterwards just doesn't retranslate this one
+  // question. Generating a fresh one post-toggle gets the new language.
+  const bilingualPrompt = { de: exercise.question.prompt, fr: exercise.question.prompt };
+  const bilingualSteps = { de: exercise.solutionSteps, fr: exercise.solutionSteps };
+
   const seed = Math.floor(Math.random() * 2 ** 31);
   const { data: instance, error: instanceError } = await admin
     .from("exercise_instances")
@@ -196,7 +237,7 @@ export async function generateAiExercise(
       exercise_id: exerciseDef.id,
       student_id: studentId,
       seed,
-      rendered_question: exercise.question,
+      rendered_question: { prompt: bilingualPrompt, format: exercise.question.format },
     })
     .select("id")
     .single();
@@ -205,13 +246,13 @@ export async function generateAiExercise(
   const { error: answerError } = await admin.from("exercise_instance_answers").insert({
     exercise_instance_id: instance.id,
     rendered_answer: exercise.answer,
-    solution_steps: exercise.solutionSteps,
+    solution_steps: bilingualSteps,
   });
   if (answerError) return { error: answerError.message };
 
   return {
     exerciseInstanceId: instance.id,
-    question: exercise.question,
+    question: { prompt: bilingualPrompt, format: exercise.question.format },
     difficultyTier,
     isRemedial,
     masteryScore: masteryState?.masteryScore ?? 0,
@@ -221,7 +262,10 @@ export async function generateAiExercise(
 
 export interface SubmitAttemptResult {
   isCorrect: boolean;
-  solutionSteps: { label: string; expression: string }[];
+  // Both languages -- the exercise is already answered at this point, so
+  // revealing both is harmless, and it lets the feedback screen's language
+  // toggle work instantly with no further server round trip.
+  solutionSteps: { de: SolutionStep[]; fr: SolutionStep[] };
   masteryScore: number;
   masteryStatus: MasteryState["status"];
   difficultyTier: number;
@@ -337,9 +381,17 @@ export async function submitAttempt(
 
   const signal = computeMasterySignal(nextState);
 
+  const storedSteps = answerRow.solution_steps;
+  const solutionSteps = Array.isArray(storedSteps)
+    ? { de: storedSteps as SolutionStep[], fr: storedSteps as SolutionStep[] }
+    : {
+        de: resolveSolutionSteps(storedSteps, "de"),
+        fr: resolveSolutionSteps(storedSteps, "fr"),
+      };
+
   return {
     isCorrect,
-    solutionSteps: (answerRow.solution_steps as { label: string; expression: string }[]) ?? [],
+    solutionSteps,
     masteryScore: nextState.masteryScore,
     masteryStatus: nextState.status,
     difficultyTier: nextState.lastDifficultyTier,
@@ -356,7 +408,8 @@ export async function submitAttempt(
  * hallucinated link can never reach the UI.
  */
 export async function explainSolution(
-  exerciseInstanceId: string
+  exerciseInstanceId: string,
+  locale: Locale
 ): Promise<{ steps: ExplainedStep[] } | { error: string }> {
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
@@ -402,15 +455,16 @@ export async function explainSolution(
     .neq("id", exerciseDef.topic_id)
     .limit(25);
 
-  const basicSteps = (answerRow.solution_steps as { label: string; expression: string }[]) ?? [];
+  const basicSteps = resolveSolutionSteps(answerRow.solution_steps, locale);
   if (basicSteps.length === 0) return { error: "Für diese Übung gibt es keinen Lösungsweg." };
 
   try {
     const steps = await explainExerciseSolution({
-      questionPrompt: (instance.rendered_question as { prompt: string }).prompt,
+      questionPrompt: resolvePromptText(instance.rendered_question, locale),
       basicSteps,
       topicTitle: topic.title,
       candidateTopics: siblingTopics ?? [],
+      locale,
     });
     return { steps };
   } catch (err) {

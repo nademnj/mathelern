@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { GradeRoadmap, type RoadmapTopic } from "@/components/progress/GradeRoadmap";
 import { MilestoneBadge } from "@/components/progress/MilestoneBadge";
+import { T } from "@/components/ui/T";
 
 export default async function ProgressPage() {
   const { student } = await requireStudent();
@@ -52,23 +53,29 @@ export default async function ProgressPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <h1 className="text-2xl font-semibold">Fortschritt – {grade?.label ?? `${gradeLevel}. Klasse`}</h1>
+      <h1 className="text-2xl font-semibold">
+        <T k="progress.title" vars={{ grade: grade?.label ?? `${gradeLevel}. Klasse` }} />
+      </h1>
 
       <Card>
         <CardHeader>
-          <CardTitle>Gesamtfortschritt</CardTitle>
+          <CardTitle>
+            <T k="progress.overall" />
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           <Progress value={overallPercent} />
           <p className="text-sm text-muted-foreground">
-            {masteredCount} von {roadmapTopics.length} Themen gemeistert ({overallPercent}%)
+            <T k="progress.summary" vars={{ m: masteredCount, n: roadmapTopics.length, p: overallPercent }} />
           </p>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
-          <CardTitle>Themen</CardTitle>
+          <CardTitle>
+            <T k="progress.topics" />
+          </CardTitle>
         </CardHeader>
         <CardContent>
           <GradeRoadmap topics={roadmapTopics} />
@@ -77,7 +84,9 @@ export default async function ProgressPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Meilensteine</CardTitle>
+          <CardTitle>
+            <T k="progress.milestones" />
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
           {milestones && milestones.length > 0 ? (
@@ -85,7 +94,9 @@ export default async function ProgressPage() {
               <MilestoneBadge key={m.id} title={m.title} achieved={achievedIds.has(m.id)} />
             ))
           ) : (
-            <p className="text-sm text-muted-foreground">Noch keine Meilensteine verfügbar.</p>
+            <p className="text-sm text-muted-foreground">
+              <T k="progress.noMilestones" />
+            </p>
           )}
         </CardContent>
       </Card>

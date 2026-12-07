@@ -4,6 +4,18 @@ import { z } from "zod";
 // discriminated union below is what makes a typo'd component name fail at
 // `npm run sync-content` time instead of for a live student.
 
+// Every free-text field accepts EITHER a plain string (legacy content,
+// treated as German) OR { de, fr } (bilingual, used by M10/FOS11 going
+// forward) -- so existing Realschule content keeps validating unchanged
+// while new lessons can be authored bilingually in the same JSON shape, no
+// separate per-language files. See lib/content/localizeLesson.ts for the
+// render-time resolver.
+const localizedStringSchema = z.union([z.string().min(1), z.object({ de: z.string().min(1), fr: z.string().min(1) })]);
+const localizedStringArraySchema = z.union([
+  z.array(z.string().min(1)),
+  z.object({ de: z.array(z.string().min(1)), fr: z.array(z.string().min(1)) }),
+]);
+
 const numberLineVizSchema = z.object({
   component: z.literal("NumberLineViz"),
   props: z.object({
@@ -12,7 +24,7 @@ const numberLineVizSchema = z.object({
     step: z.number().positive().optional(),
     highlight: z.array(z.number()).default([]),
     jumpTo: z.number().optional(),
-    highlightLabel: z.string().optional(),
+    highlightLabel: localizedStringSchema.optional(),
   }),
 });
 
@@ -23,7 +35,7 @@ const fractionBarVizSchema = z.object({
     denominator: z.number().int().positive(),
     compareNumerator: z.number().int().nonnegative().optional(),
     compareDenominator: z.number().int().positive().optional(),
-    label: z.string().optional(),
+    label: localizedStringSchema.optional(),
   }),
 });
 
@@ -31,7 +43,7 @@ const equationStepRevealSchema = z.object({
   component: z.literal("EquationStepReveal"),
   props: z.object({
     steps: z
-      .array(z.object({ label: z.string(), expression: z.string() }))
+      .array(z.object({ label: localizedStringSchema, expression: localizedStringSchema }))
       .min(1),
   }),
 });
@@ -50,7 +62,7 @@ const angleVizSchema = z.object({
   component: z.literal("AngleViz"),
   props: z.object({
     degrees: z.number().min(0).max(360),
-    label: z.string().optional(),
+    label: localizedStringSchema.optional(),
   }),
 });
 
@@ -58,7 +70,7 @@ const coordinatePlaneVizSchema = z.object({
   component: z.literal("CoordinatePlaneViz"),
   props: z.object({
     range: z.number().int().positive().default(10),
-    points: z.array(z.object({ x: z.number(), y: z.number(), label: z.string().optional() })).default([]),
+    points: z.array(z.object({ x: z.number(), y: z.number(), label: localizedStringSchema.optional() })).default([]),
   }),
 });
 
@@ -66,7 +78,7 @@ const barModelVizSchema = z.object({
   component: z.literal("BarModelViz"),
   props: z.object({
     total: z.number().positive(),
-    parts: z.array(z.object({ value: z.number().nonnegative(), label: z.string() })),
+    parts: z.array(z.object({ value: z.number().nonnegative(), label: localizedStringSchema })),
     unit: z.string().optional(),
   }),
 });
@@ -74,8 +86,8 @@ const barModelVizSchema = z.object({
 const treeDiagramVizSchema = z.object({
   component: z.literal("TreeDiagramViz"),
   props: z.object({
-    branches: z.array(z.object({ label: z.string(), probability: z.string() })).min(1),
-    secondBranches: z.array(z.object({ label: z.string(), probability: z.string() })).min(1),
+    branches: z.array(z.object({ label: localizedStringSchema, probability: z.string() })).min(1),
+    secondBranches: z.array(z.object({ label: localizedStringSchema, probability: z.string() })).min(1),
     highlightPath: z.tuple([z.string(), z.string()]).optional(),
   }),
 });
@@ -100,8 +112,8 @@ const animatedCurveVizSchema = z.object({
     startAngleDeg: z.number().optional(),
     sweepDeg: z.number().optional(),
     mover: z.string().optional(),
-    label: z.string().optional(),
-    markVertex: z.string().optional(),
+    label: localizedStringSchema.optional(),
+    markVertex: localizedStringSchema.optional(),
   }),
 });
 
@@ -113,9 +125,9 @@ const lessonIntroVizSchema = z.object({
   component: z.literal("LessonIntroViz"),
   props: z.object({
     phase: z.enum(["history", "why", "realWorld"]),
-    heading: z.string().min(1),
-    body: z.string().optional(),
-    items: z.array(z.string().min(1)).optional(),
+    heading: localizedStringSchema,
+    body: localizedStringSchema.optional(),
+    items: localizedStringArraySchema.optional(),
   }),
 });
 
@@ -143,11 +155,11 @@ export const lessonSchema = z.object({
   slug: z.string().min(1),
   topicSlug: z.string().min(1),
   topicRef: z.string().min(1),
-  title: z.string().min(1),
+  title: localizedStringSchema,
   episodeNumber: z.number().int().positive().default(1),
   estimatedMinutes: z.number().positive(),
   script: z
-    .array(z.object({ beatId: z.string().min(1), narration: z.string().min(1) }))
+    .array(z.object({ beatId: z.string().min(1), narration: localizedStringSchema }))
     .min(1),
   storyboard: z.array(storyboardBeatSchema).min(1),
   videoUrl: z.string().url().nullable().default(null),

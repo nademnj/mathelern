@@ -2,7 +2,8 @@
 
 import { EquationStepReveal } from "@/components/visuals/EquationStepReveal";
 import { FormulaText } from "@/components/ui/FormulaText";
-import { speakGerman } from "@/lib/chat/speak";
+import { speak } from "@/lib/chat/speak";
+import { useLocale, useT } from "@/lib/i18n/LocaleContext";
 
 export interface ChatMessageBubbleProps {
   role: "student" | "assistant";
@@ -13,6 +14,8 @@ export interface ChatMessageBubbleProps {
 
 export function ChatMessageBubble({ role, content, generatedTitle, generatedSteps }: ChatMessageBubbleProps) {
   const isStudent = role === "student";
+  const { locale } = useLocale();
+  const t = useT();
 
   return (
     <div className={`flex ${isStudent ? "justify-end" : "justify-start"}`}>
@@ -24,10 +27,10 @@ export function ChatMessageBubble({ role, content, generatedTitle, generatedStep
         <p className="whitespace-pre-wrap">{isStudent ? content : <FormulaText text={content} />}</p>
         {!isStudent && (
           <button
-            onClick={() => speakGerman(content)}
+            onClick={() => speak(content, locale)}
             className="mt-1 text-xs text-muted-foreground underline hover:text-foreground"
           >
-            🔊 Vorlesen
+            {t("chat.listen")}
           </button>
         )}
         {generatedSteps && generatedSteps.length > 0 && (
