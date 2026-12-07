@@ -2,18 +2,18 @@
   "slug": "fos11-nullstellen-ganzrationaler-funktionen-ep1",
   "topicSlug": "fos11-nullstellen-ganzrationaler-funktionen",
   "topicRef": "FOS11 1.4.3",
-  "title": "Nullstellen ganzrationaler Funktionen höheren Grades",
+  "title": { "de": "Nullstellen ganzrationaler Funktionen höheren Grades", "fr": "Racines des fonctions polynomiales de degré supérieur" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Nullstellen sind die Stellen, an denen der Graph einer Funktion die x-Achse schneidet – dort ist y gleich 0. Bei einer Funktion dritten Grades gibt es bis zu drei davon." },
-    { "beatId": "why", "narration": "Kennst du bereits eine Nullstelle, kannst du die Funktion vereinfachen und die restlichen Nullstellen leichter finden – zum Beispiel, um alle Gewinnschwellen eines Unternehmens zu bestimmen." },
-    { "beatId": "method_division", "narration": "Ist x1 eine bekannte Nullstelle, kannst du den Linearfaktor (x minus x1) durch Polynomdivision abspalten. Es bleibt eine quadratische Gleichung übrig." },
-    { "beatId": "method_quadratic", "narration": "Diese quadratische Gleichung löst du wie gewohnt mit der Mitternachtsformel – das liefert die beiden restlichen Nullstellen." },
-    { "beatId": "example_division", "narration": "Für x hoch 3 minus 2x hoch 2 minus 5x plus 6 mit bekannter Nullstelle x1 gleich 1 ergibt die Polynomdivision x hoch 2 minus 1x minus 6." },
-    { "beatId": "example_quadratic", "narration": "Die Mitternachtsformel liefert für x hoch 2 minus 1x minus 6 gleich 0 die Lösungen x2 gleich minus 2 und x3 gleich 3." },
-    { "beatId": "example_result", "narration": "Die Funktion hat also drei Nullstellen: minus 2, 1 und 3. Die größte davon ist x gleich 3." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Bekannte Nullstelle abspalten, quadratische Gleichung mit der Mitternachtsformel lösen, alle Nullstellen zusammenfassen." }
+    { "beatId": "intro", "narration": { "de": "Nullstellen sind die Stellen, an denen der Graph einer Funktion die x-Achse schneidet – dort ist y gleich 0. Bei einer Funktion dritten Grades gibt es bis zu drei davon.", "fr": "Les racines sont les points où le graphique d'une fonction coupe l'axe des x – là, y est égal à 0. Pour une fonction de degré 3, il peut y en avoir jusqu'à trois." } },
+    { "beatId": "why", "narration": { "de": "Kennst du bereits eine Nullstelle, kannst du die Funktion vereinfachen und die restlichen Nullstellen leichter finden – zum Beispiel, um alle Gewinnschwellen eines Unternehmens zu bestimmen.", "fr": "Si tu connais déjà une racine, tu peux simplifier la fonction et trouver plus facilement les racines restantes – par exemple pour déterminer tous les seuils de rentabilité d'une entreprise." } },
+    { "beatId": "method_division", "narration": { "de": "Ist x1 eine bekannte Nullstelle, kannst du den Linearfaktor (x minus x1) durch Polynomdivision abspalten. Es bleibt eine quadratische Gleichung übrig.", "fr": "Si x1 est une racine connue, tu peux extraire le facteur linéaire (x moins x1) par division polynomiale. Il reste alors une équation du second degré." } },
+    { "beatId": "method_quadratic", "narration": { "de": "Diese quadratische Gleichung löst du wie gewohnt mit der Mitternachtsformel – das liefert die beiden restlichen Nullstellen.", "fr": "Tu résous cette équation du second degré comme d'habitude avec la formule quadratique – cela donne les deux racines restantes." } },
+    { "beatId": "example_division", "narration": { "de": "Für x hoch 3 minus 2x hoch 2 minus 5x plus 6 mit bekannter Nullstelle x1 gleich 1 ergibt die Polynomdivision x hoch 2 minus 1x minus 6.", "fr": "Pour x puissance 3 moins 2x puissance 2 moins 5x plus 6 avec la racine connue x1 égal 1, la division polynomiale donne x puissance 2 moins 1x moins 6." } },
+    { "beatId": "example_quadratic", "narration": { "de": "Die Mitternachtsformel liefert für x hoch 2 minus 1x minus 6 gleich 0 die Lösungen x2 gleich minus 2 und x3 gleich 3.", "fr": "La formule quadratique donne pour x puissance 2 moins 1x moins 6 égal 0 les solutions x2 égal moins 2 et x3 égal 3." } },
+    { "beatId": "example_result", "narration": { "de": "Die Funktion hat also drei Nullstellen: minus 2, 1 und 3. Die größte davon ist x gleich 3.", "fr": "La fonction a donc trois racines : moins 2, 1 et 3. La plus grande d'entre elles est x égal 3." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Bekannte Nullstelle abspalten, quadratische Gleichung mit der Mitternachtsformel lösen, alle Nullstellen zusammenfassen.", "fr": "En résumé : extraire la racine connue, résoudre l'équation du second degré avec la formule quadratique, puis réunir toutes les racines." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "AnimatedCurveViz", "props": {
@@ -24,33 +24,33 @@
       "xMin": -5,
       "xMax": 2,
       "mover": "💰",
-      "label": "Gewinnkurve: die Nullstellen sind die Gewinnschwellen (Break-even)"
+      "label": { "de": "Gewinnkurve: die Nullstellen sind die Gewinnschwellen (Break-even)", "fr": "Courbe de profit : les racines sont les seuils de rentabilité (point mort)" }
     } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Alle Gewinnschwellen eines Unternehmens bestimmen" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "Alle Gewinnschwellen eines Unternehmens bestimmen", "fr": "Déterminer tous les seuils de rentabilité d'une entreprise" } }
     ] } },
     { "beatId": "beat-method-division", "narrationRef": "method_division", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Bekannte Nullstelle", "expression": "x₁ gegeben" },
-      { "label": "Polynomdivision", "expression": "(x³ + ax² + bx + c) : (x - x₁) = x² + ux + v" }
+      { "label": { "de": "Bekannte Nullstelle", "fr": "Racine connue" }, "expression": { "de": "x₁ gegeben", "fr": "x₁ donné" } },
+      { "label": { "de": "Polynomdivision", "fr": "Division polynomiale" }, "expression": "(x³ + ax² + bx + c) : (x - x₁) = x² + ux + v" }
     ] } },
     { "beatId": "beat-method-quadratic", "narrationRef": "method_quadratic", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Mitternachtsformel", "expression": "x = (-u ± √(u² - 4v)) / 2" }
+      { "label": { "de": "Mitternachtsformel", "fr": "Formule quadratique" }, "expression": "x = (-u ± √(u² - 4v)) / 2" }
     ] } },
     { "beatId": "beat-example-division", "narrationRef": "example_division", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Funktion", "expression": "y = x³ - 2x² - 5x + 6" },
-      { "label": "Bekannte Nullstelle", "expression": "x₁ = 1" },
-      { "label": "Polynomdivision", "expression": "(x³ - 2x² - 5x + 6) : (x - 1) = x² - 1x - 6" }
+      { "label": { "de": "Funktion", "fr": "Fonction" }, "expression": "y = x³ - 2x² - 5x + 6" },
+      { "label": { "de": "Bekannte Nullstelle", "fr": "Racine connue" }, "expression": "x₁ = 1" },
+      { "label": { "de": "Polynomdivision", "fr": "Division polynomiale" }, "expression": "(x³ - 2x² - 5x + 6) : (x - 1) = x² - 1x - 6" }
     ] } },
     { "beatId": "beat-example-quadratic", "narrationRef": "example_quadratic", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gleichung", "expression": "x² - 1x - 6 = 0" },
-      { "label": "Lösungen", "expression": "x₂ = -2, x₃ = 3" }
+      { "label": { "de": "Gleichung", "fr": "Équation" }, "expression": "x² - 1x - 6 = 0" },
+      { "label": { "de": "Lösungen", "fr": "Solutions" }, "expression": "x₂ = -2, x₃ = 3" }
     ] } },
     { "beatId": "beat-example-result", "narrationRef": "example_result", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Alle Nullstellen", "expression": "x₁ = 1, x₂ = -2, x₃ = 3" },
-      { "label": "Größte Nullstelle", "expression": "x = 3" }
+      { "label": { "de": "Alle Nullstellen", "fr": "Toutes les racines" }, "expression": "x₁ = 1, x₂ = -2, x₃ = 3" },
+      { "label": { "de": "Größte Nullstelle", "fr": "Plus grande racine" }, "expression": "x = 3" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Bekannte Nullstelle abspalten → quadratische Gleichung lösen" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Bekannte Nullstelle abspalten → quadratische Gleichung lösen", "fr": "Extraire la racine connue → résoudre l'équation du second degré" } }
     ] } }
   ],
   "videoUrl": null

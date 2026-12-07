@@ -2,16 +2,16 @@
   "slug": "fos11-lineare-funktionen-parameter-ep1",
   "topicSlug": "fos11-lineare-funktionen-parameter",
   "topicRef": "FOS11 1.2.3",
-  "title": "Lineare Funktionen mit Parameter",
+  "title": { "de": "Lineare Funktionen mit Parameter", "fr": "Fonctions affines avec paramètre" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro_why", "narration": "Manchmal enthält eine Funktionsgleichung einen Parameter a statt einer festen Zahl. Wenn du weißt, dass der Graph durch einen bestimmten Punkt geht, kannst du a berechnen." },
-    { "beatId": "method", "narration": "Du setzt die Koordinaten des gegebenen Punktes in die Funktionsgleichung ein und löst die entstehende Gleichung nach a auf." },
-    { "beatId": "example_setup", "narration": "Die Funktion f(x) gleich a mal x plus 2 geht durch den Punkt P(1|5). Wir setzen x gleich 1 und y gleich 5 ein." },
-    { "beatId": "example_solve", "narration": "a mal 1 plus 2 gleich 5 ergibt a plus 2 gleich 5, also a gleich 3." },
-    { "beatId": "example_result", "narration": "Die gesuchte Funktion lautet also f(x) gleich 3x plus 2." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Punkt einsetzen, Gleichung nach a auflösen – fertig ist der Parameter." }
+    { "beatId": "intro_why", "narration": { "de": "Manchmal enthält eine Funktionsgleichung einen Parameter a statt einer festen Zahl. Wenn du weißt, dass der Graph durch einen bestimmten Punkt geht, kannst du a berechnen.", "fr": "Parfois, une équation de fonction contient un paramètre a au lieu d'un nombre fixe. Si tu sais que le graphe passe par un point donné, tu peux calculer a." } },
+    { "beatId": "method", "narration": { "de": "Du setzt die Koordinaten des gegebenen Punktes in die Funktionsgleichung ein und löst die entstehende Gleichung nach a auf.", "fr": "Tu remplaces les coordonnées du point donné dans l'équation de la fonction et tu résous l'équation obtenue pour a." } },
+    { "beatId": "example_setup", "narration": { "de": "Die Funktion f(x) gleich a mal x plus 2 geht durch den Punkt P(1|5). Wir setzen x gleich 1 und y gleich 5 ein.", "fr": "La fonction f(x) égal à a fois x plus 2 passe par le point P(1|5). On remplace x par 1 et y par 5." } },
+    { "beatId": "example_solve", "narration": { "de": "a mal 1 plus 2 gleich 5 ergibt a plus 2 gleich 5, also a gleich 3.", "fr": "a fois 1 plus 2 égal à 5 donne a plus 2 égal à 5, donc a égal à 3." } },
+    { "beatId": "example_result", "narration": { "de": "Die gesuchte Funktion lautet also f(x) gleich 3x plus 2.", "fr": "La fonction recherchée est donc f(x) égal à 3x plus 2." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Punkt einsetzen, Gleichung nach a auflösen – fertig ist der Parameter.", "fr": "En résumé : remplacer le point, résoudre l'équation pour a – le paramètre est trouvé." } }
   ],
   "storyboard": [
     {
@@ -20,8 +20,8 @@
       "component": "LessonIntroViz",
       "props": {
         "phase": "why",
-        "heading": "Warum lernen wir das?",
-        "body": "Ein Parameter macht eine ganze Familie von Geraden möglich. Ein bekannter Punkt legt fest, welche Gerade aus dieser Familie tatsächlich gemeint ist."
+        "heading": { "de": "Warum lernen wir das?", "fr": "Pourquoi apprend-on cela ?" },
+        "body": { "de": "Ein Parameter macht eine ganze Familie von Geraden möglich. Ein bekannter Punkt legt fest, welche Gerade aus dieser Familie tatsächlich gemeint ist.", "fr": "Un paramètre rend possible toute une famille de droites. Un point connu fixe quelle droite de cette famille est réellement visée." }
       }
     },
     {
@@ -30,8 +30,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Vorgehen", "expression": "Punkt P(x0|y0) einsetzen" },
-          { "label": "Ziel", "expression": "Entstehende Gleichung nach a auflösen" }
+          { "label": { "de": "Vorgehen", "fr": "Démarche" }, "expression": { "de": "Punkt P(x0|y0) einsetzen", "fr": "Remplacer le point P(x0|y0)" } },
+          { "label": { "de": "Ziel", "fr": "Objectif" }, "expression": { "de": "Entstehende Gleichung nach a auflösen", "fr": "Résoudre l'équation obtenue pour a" } }
         ]
       }
     },
@@ -41,9 +41,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Funktion", "expression": "f(x) = a · x + 2" },
-          { "label": "Punkt", "expression": "P(1|5)" },
-          { "label": "Einsetzen", "expression": "a · 1 + 2 = 5" }
+          { "label": { "de": "Funktion", "fr": "Fonction" }, "expression": "f(x) = a · x + 2" },
+          { "label": { "de": "Punkt", "fr": "Point" }, "expression": "P(1|5)" },
+          { "label": { "de": "Einsetzen", "fr": "Remplacement" }, "expression": "a · 1 + 2 = 5" }
         ]
       }
     },
@@ -53,8 +53,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Vereinfachen", "expression": "a + 2 = 5" },
-          { "label": "Ergebnis", "expression": "a = 3" }
+          { "label": { "de": "Vereinfachen", "fr": "Simplification" }, "expression": "a + 2 = 5" },
+          { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "a = 3" }
         ]
       }
     },
@@ -64,7 +64,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Funktionsgleichung", "expression": "f(x) = 3x + 2" }
+          { "label": { "de": "Funktionsgleichung", "fr": "Équation de la fonction" }, "expression": "f(x) = 3x + 2" }
         ]
       }
     },
@@ -74,7 +74,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Merksatz", "expression": "Punkt einsetzen → nach a auflösen" }
+          { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "Punkt einsetzen → nach a auflösen", "fr": "Remplacer le point → résoudre pour a" } }
         ]
       }
     }

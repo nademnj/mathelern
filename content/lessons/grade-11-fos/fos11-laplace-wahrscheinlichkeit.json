@@ -2,27 +2,27 @@
   "slug": "fos11-laplace-wahrscheinlichkeit-ep1",
   "topicSlug": "fos11-laplace-wahrscheinlichkeit",
   "topicRef": "FOS11 3.2.3",
-  "title": "Laplace-Wahrscheinlichkeit",
+  "title": { "de": "Laplace-Wahrscheinlichkeit", "fr": "Probabilité de Laplace" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Sind alle Ergebnisse eines Zufallsexperiments gleich wahrscheinlich, sprechen wir von einem Laplace-Experiment – wie beim fairen Würfel." },
-    { "beatId": "why", "narration": "Die Laplace-Formel ist die einfachste Methode, um Wahrscheinlichkeiten zu berechnen, wenn Symmetrie vorliegt." },
-    { "beatId": "formula", "narration": "P von A gleich Anzahl der günstigen Ergebnisse geteilt durch Anzahl aller möglichen Ergebnisse." },
-    { "beatId": "example", "narration": "In einer Urne mit 8 Kugeln, davon 3 rote: P(rot) gleich 3 durch 8." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Laplace-Wahrscheinlichkeit gleich günstige durch mögliche Ergebnisse – nur bei Gleichwahrscheinlichkeit anwendbar." }
+    { "beatId": "intro", "narration": { "de": "Sind alle Ergebnisse eines Zufallsexperiments gleich wahrscheinlich, sprechen wir von einem Laplace-Experiment – wie beim fairen Würfel.", "fr": "Si tous les résultats d'une expérience aléatoire sont également probables, on parle d'une expérience de Laplace – comme avec un dé équilibré." } },
+    { "beatId": "why", "narration": { "de": "Die Laplace-Formel ist die einfachste Methode, um Wahrscheinlichkeiten zu berechnen, wenn Symmetrie vorliegt.", "fr": "La formule de Laplace est la méthode la plus simple pour calculer des probabilités lorsqu'il y a symétrie." } },
+    { "beatId": "formula", "narration": { "de": "P von A gleich Anzahl der günstigen Ergebnisse geteilt durch Anzahl aller möglichen Ergebnisse.", "fr": "P de A est égal au nombre de résultats favorables divisé par le nombre total de résultats possibles." } },
+    { "beatId": "example", "narration": { "de": "In einer Urne mit 8 Kugeln, davon 3 rote: P(rot) gleich 3 durch 8.", "fr": "Dans une urne contenant 8 boules, dont 3 rouges : P(rouge) est égal à 3 divisé par 8." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Laplace-Wahrscheinlichkeit gleich günstige durch mögliche Ergebnisse – nur bei Gleichwahrscheinlichkeit anwendbar.", "fr": "En résumé : la probabilité de Laplace est égale aux résultats favorables divisés par les résultats possibles – applicable uniquement en cas d'équiprobabilité." } }
   ],
   "storyboard": [
-    { "beatId": "beat-intro", "narrationRef": "intro", "component": "FractionBarViz", "props": { "numerator": 3, "denominator": 8, "label": "rote Kugeln" } },
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "FractionBarViz", "props": { "numerator": 3, "denominator": 8, "label": { "de": "rote Kugeln", "fr": "boules rouges" } } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Voraussetzung", "expression": "Alle Ergebnisse gleich wahrscheinlich" }
+      { "label": { "de": "Voraussetzung", "fr": "Condition" }, "expression": { "de": "Alle Ergebnisse gleich wahrscheinlich", "fr": "Tous les résultats sont également probables" } }
     ] } },
     { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Laplace-Formel", "expression": "P(A) = günstige / mögliche" }
+      { "label": { "de": "Laplace-Formel", "fr": "Formule de Laplace" }, "expression": { "de": "P(A) = günstige / mögliche", "fr": "P(A) = favorables / possibles" } }
     ] } },
-    { "beatId": "beat-example", "narrationRef": "example", "component": "FractionBarViz", "props": { "numerator": 3, "denominator": 8, "label": "P(rot)" } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "FractionBarViz", "props": { "numerator": 3, "denominator": 8, "label": { "de": "P(rot)", "fr": "P(rouge)" } } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "P(A) = günstige / mögliche" }
+      { "label": { "de": "Merksatz", "fr": "Résumé" }, "expression": { "de": "P(A) = günstige / mögliche", "fr": "P(A) = favorables / possibles" } }
     ] } }
   ],
   "videoUrl": null

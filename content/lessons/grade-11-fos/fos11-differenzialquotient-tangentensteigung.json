@@ -2,15 +2,15 @@
   "slug": "fos11-differenzialquotient-tangentensteigung-ep1",
   "topicSlug": "fos11-differenzialquotient-tangentensteigung",
   "topicRef": "FOS11 2.1.1",
-  "title": "Differenzialquotient & Tangentensteigung",
+  "title": { "de": "Differenzialquotient & Tangentensteigung", "fr": "Nombre dérivé et pente de la tangente" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Lässt du beim Differenzenquotienten den zweiten Punkt immer näher an den ersten heranrücken, erhältst du den Differenzialquotienten – die Steigung der Tangente in genau einem Punkt." },
-    { "beatId": "why", "narration": "Das ist die Momentangeschwindigkeit statt der Durchschnittsgeschwindigkeit – wie schnell sich etwas GENAU JETZT verändert." },
-    { "beatId": "derivative", "narration": "Für f(x) gleich x hoch 2 ist die Ableitung f'(x) gleich 2x – eine Formel, die dir sofort die Tangentensteigung an jeder Stelle gibt." },
-    { "beatId": "example", "narration": "An der Stelle x gleich 3 ist die Tangentensteigung f'(3) gleich 2 mal 3 gleich 6." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Der Differenzialquotient f'(x) gibt dir die Steigung der Tangente an einem einzelnen Punkt." }
+    { "beatId": "intro", "narration": { "de": "Lässt du beim Differenzenquotienten den zweiten Punkt immer näher an den ersten heranrücken, erhältst du den Differenzialquotienten – die Steigung der Tangente in genau einem Punkt.", "fr": "Si tu rapproches de plus en plus le deuxième point du premier dans le taux de variation, tu obtiens le nombre dérivé – la pente de la tangente en un seul point précis." } },
+    { "beatId": "why", "narration": { "de": "Das ist die Momentangeschwindigkeit statt der Durchschnittsgeschwindigkeit – wie schnell sich etwas GENAU JETZT verändert.", "fr": "C'est la vitesse instantanée au lieu de la vitesse moyenne – à quelle vitesse quelque chose change EXACTEMENT MAINTENANT." } },
+    { "beatId": "derivative", "narration": { "de": "Für f(x) gleich x hoch 2 ist die Ableitung f'(x) gleich 2x – eine Formel, die dir sofort die Tangentensteigung an jeder Stelle gibt.", "fr": "Pour f(x) égal à x au carré, la dérivée f'(x) est égale à 2x – une formule qui te donne immédiatement la pente de la tangente en tout point." } },
+    { "beatId": "example", "narration": { "de": "An der Stelle x gleich 3 ist die Tangentensteigung f'(3) gleich 2 mal 3 gleich 6.", "fr": "Au point x égal à 3, la pente de la tangente f'(3) est égale à 2 fois 3, soit 6." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Der Differenzialquotient f'(x) gibt dir die Steigung der Tangente an einem einzelnen Punkt.", "fr": "En résumé : le nombre dérivé f'(x) te donne la pente de la tangente en un point précis." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "CoordinatePlaneViz", "props": { "range": 10, "points": [ { "x": 3, "y": 9, "label": "P" } ] } },
@@ -20,18 +20,18 @@
       "xMin": 0,
       "xMax": 5,
       "mover": "🚗",
-      "label": "Momentangeschwindigkeit: wie schnell GENAU bei x = 3?"
+      "label": { "de": "Momentangeschwindigkeit: wie schnell GENAU bei x = 3?", "fr": "Vitesse instantanée : à quelle vitesse EXACTEMENT en x = 3 ?" }
     } },
     { "beatId": "beat-derivative", "narrationRef": "derivative", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Funktion", "expression": "f(x) = x²" },
-      { "label": "Ableitung", "expression": "f'(x) = 2x" }
+      { "label": { "de": "Funktion", "fr": "Fonction" }, "expression": "f(x) = x²" },
+      { "label": { "de": "Ableitung", "fr": "Dérivée" }, "expression": "f'(x) = 2x" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Einsetzen", "expression": "f'(3) = 2 · 3" },
-      { "label": "Ergebnis", "expression": "f'(3) = 6" }
+      { "label": { "de": "Einsetzen", "fr": "Substitution" }, "expression": "f'(3) = 2 · 3" },
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "f'(3) = 6" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "f'(x) = Tangentensteigung an der Stelle x" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "f'(x) = Tangentensteigung an der Stelle x", "fr": "f'(x) = pente de la tangente au point x" } }
     ] } }
   ],
   "videoUrl": null

@@ -2,32 +2,32 @@
   "slug": "fos11-vierfeldertafel-haeufigkeiten-ep1",
   "topicSlug": "fos11-vierfeldertafel-haeufigkeiten",
   "topicRef": "FOS11 3.2.5",
-  "title": "Vierfeldertafel & relative Häufigkeiten",
+  "title": { "de": "Vierfeldertafel & relative Häufigkeiten", "fr": "Tableau de contingence et fréquences relatives" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Eine Vierfeldertafel ordnet Daten nach zwei Merkmalen gleichzeitig – zum Beispiel 'männlich/weiblich' und 'Raucher/Nichtraucher'." },
-    { "beatId": "why", "narration": "So siehst du auf einen Blick, wie zwei Merkmale zusammenhängen – wichtig für Statistik in Medizin, Marktforschung und mehr." },
-    { "beatId": "structure", "narration": "Die vier Felder zeigen die Kombinationen: A und B, A und nicht-B, nicht-A und B, nicht-A und nicht-B. Zeilen- und Spaltensummen ergänzen die Tafel." },
-    { "beatId": "example", "narration": "Ist |A ∩ B| gleich 15 und |A ∩ nicht-B| gleich 10, dann ist die Zeilensumme |A| gleich 15 plus 10 gleich 25." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Zeilen- und Spaltensummen einer Vierfeldertafel ergeben sich durch einfaches Addieren der Felder." }
+    { "beatId": "intro", "narration": { "de": "Eine Vierfeldertafel ordnet Daten nach zwei Merkmalen gleichzeitig – zum Beispiel 'männlich/weiblich' und 'Raucher/Nichtraucher'.", "fr": "Un tableau de contingence classe des données selon deux caractéristiques à la fois – par exemple « homme/femme » et « fumeur/non-fumeur »." } },
+    { "beatId": "why", "narration": { "de": "So siehst du auf einen Blick, wie zwei Merkmale zusammenhängen – wichtig für Statistik in Medizin, Marktforschung und mehr.", "fr": "Ainsi, tu vois d'un seul coup d'œil comment deux caractéristiques sont liées – important pour les statistiques en médecine, en étude de marché et bien plus encore." } },
+    { "beatId": "structure", "narration": { "de": "Die vier Felder zeigen die Kombinationen: A und B, A und nicht-B, nicht-A und B, nicht-A und nicht-B. Zeilen- und Spaltensummen ergänzen die Tafel.", "fr": "Les quatre cases montrent les combinaisons : A et B, A et non-B, non-A et B, non-A et non-B. Les sommes des lignes et des colonnes complètent le tableau." } },
+    { "beatId": "example", "narration": { "de": "Ist |A ∩ B| gleich 15 und |A ∩ nicht-B| gleich 10, dann ist die Zeilensumme |A| gleich 15 plus 10 gleich 25.", "fr": "Si |A ∩ B| est égal à 15 et |A ∩ non-B| est égal à 10, alors la somme de la ligne |A| est égale à 15 plus 10, soit 25." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Zeilen- und Spaltensummen einer Vierfeldertafel ergeben sich durch einfaches Addieren der Felder.", "fr": "En résumé : les sommes des lignes et des colonnes d'un tableau de contingence s'obtiennent simplement en additionnant les cases." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Zwei Merkmale", "expression": "A/Ā und B/B̄" }
+      { "label": { "de": "Zwei Merkmale", "fr": "Deux caractéristiques" }, "expression": { "de": "A/Ā und B/B̄", "fr": "A/Ā et B/B̄" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Statistik, Medizin, Marktforschung" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "Statistik, Medizin, Marktforschung", "fr": "Statistiques, médecine, étude de marché" } }
     ] } },
     { "beatId": "beat-structure", "narrationRef": "structure", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Vier Felder", "expression": "A∩B, A∩B̄, Ā∩B, Ā∩B̄" }
+      { "label": { "de": "Vier Felder", "fr": "Quatre cases" }, "expression": "A∩B, A∩B̄, Ā∩B, Ā∩B̄" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gegeben", "expression": "|A ∩ B| = 15, |A ∩ B̄| = 10" },
-      { "label": "Zeilensumme", "expression": "|A| = 15 + 10 = 25" }
+      { "label": { "de": "Gegeben", "fr": "Données" }, "expression": "|A ∩ B| = 15, |A ∩ B̄| = 10" },
+      { "label": { "de": "Zeilensumme", "fr": "Somme de la ligne" }, "expression": "|A| = 15 + 10 = 25" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Randsummen = Summe der Felder in Zeile/Spalte" }
+      { "label": { "de": "Merksatz", "fr": "Résumé" }, "expression": { "de": "Randsummen = Summe der Felder in Zeile/Spalte", "fr": "Sommes marginales = somme des cases de la ligne/colonne" } }
     ] } }
   ],
   "videoUrl": null

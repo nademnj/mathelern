@@ -2,37 +2,37 @@
   "slug": "fos11-wahrscheinlichkeiten-von-ereignissen-ep1",
   "topicSlug": "fos11-wahrscheinlichkeiten-von-ereignissen",
   "topicRef": "FOS11 3.2.2",
-  "title": "Wahrscheinlichkeiten von Ereignissen: Rechenregeln",
+  "title": { "de": "Wahrscheinlichkeiten von Ereignissen: Rechenregeln", "fr": "Probabilités d'événements : règles de calcul" },
   "episodeNumber": 1,
   "estimatedMinutes": 5,
   "script": [
-    { "beatId": "intro", "narration": "Mit ein paar einfachen Rechenregeln kannst du die Wahrscheinlichkeit von Ereignissen bestimmen, ohne jedes Mal neu zu zählen." },
-    { "beatId": "complement", "narration": "Die Gegenwahrscheinlichkeit: P von Ā, also dem Gegenereignis, ist 1 minus P von A. Tritt A nicht ein, passiert alles andere." },
-    { "beatId": "complementExample", "narration": "Ist P von A gleich 0,3, dann ist P von Ā gleich 1 minus 0,3 gleich 0,7." },
-    { "beatId": "addition", "narration": "Der Additionssatz: P von A vereinigt B ist P von A plus P von B minus P von A geschnitten B. Die Schnittmenge wird abgezogen, damit sie nicht doppelt gezählt wird." },
-    { "beatId": "additionExample", "narration": "Ist P von A gleich 0,4, P von B gleich 0,3 und P von A geschnitten B gleich 0,1, dann ist P von A vereinigt B gleich 0,4 plus 0,3 minus 0,1 gleich 0,6." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Gegenwahrscheinlichkeit 1 minus P von A, und Additionssatz P von A plus P von B minus P von A geschnitten B – diese Regeln lassen sich auch nach jeder Größe umstellen." }
+    { "beatId": "intro", "narration": { "de": "Mit ein paar einfachen Rechenregeln kannst du die Wahrscheinlichkeit von Ereignissen bestimmen, ohne jedes Mal neu zu zählen.", "fr": "Avec quelques règles de calcul simples, tu peux déterminer la probabilité d'événements sans devoir recompter chaque fois." } },
+    { "beatId": "complement", "narration": { "de": "Die Gegenwahrscheinlichkeit: P von Ā, also dem Gegenereignis, ist 1 minus P von A. Tritt A nicht ein, passiert alles andere.", "fr": "La probabilité contraire : P de Ā, c'est-à-dire l'événement contraire, est égale à 1 moins P de A. Si A ne se produit pas, c'est tout le reste qui se produit." } },
+    { "beatId": "complementExample", "narration": { "de": "Ist P von A gleich 0,3, dann ist P von Ā gleich 1 minus 0,3 gleich 0,7.", "fr": "Si P de A est égal à 0,3, alors P de Ā est égal à 1 moins 0,3, soit 0,7." } },
+    { "beatId": "addition", "narration": { "de": "Der Additionssatz: P von A vereinigt B ist P von A plus P von B minus P von A geschnitten B. Die Schnittmenge wird abgezogen, damit sie nicht doppelt gezählt wird.", "fr": "Le théorème d'addition : P de A union B est égal à P de A plus P de B moins P de A inter B. L'intersection est soustraite afin qu'elle ne soit pas comptée deux fois." } },
+    { "beatId": "additionExample", "narration": { "de": "Ist P von A gleich 0,4, P von B gleich 0,3 und P von A geschnitten B gleich 0,1, dann ist P von A vereinigt B gleich 0,4 plus 0,3 minus 0,1 gleich 0,6.", "fr": "Si P de A est égal à 0,4, P de B est égal à 0,3 et P de A inter B est égal à 0,1, alors P de A union B est égal à 0,4 plus 0,3 moins 0,1, soit 0,6." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Gegenwahrscheinlichkeit 1 minus P von A, und Additionssatz P von A plus P von B minus P von A geschnitten B – diese Regeln lassen sich auch nach jeder Größe umstellen.", "fr": "En résumé : probabilité contraire 1 moins P de A, et théorème d'addition P de A plus P de B moins P de A inter B – ces règles peuvent aussi être réarrangées pour chaque grandeur." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Idee", "expression": "Rechenregeln statt Abzählen" }
+      { "label": { "de": "Idee", "fr": "Idée" }, "expression": { "de": "Rechenregeln statt Abzählen", "fr": "règles de calcul au lieu de compter" } }
     ] } },
     { "beatId": "beat-complement", "narrationRef": "complement", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gegenwahrscheinlichkeit", "expression": "P(Ā) = 1 - P(A)" }
+      { "label": { "de": "Gegenwahrscheinlichkeit", "fr": "Probabilité contraire" }, "expression": "P(Ā) = 1 - P(A)" }
     ] } },
     { "beatId": "beat-complementExample", "narrationRef": "complementExample", "component": "EquationStepReveal", "props": { "steps": [
       { "label": "P(A) = 0,3", "expression": "P(Ā) = 1 - 0,3" },
-      { "label": "Ergebnis", "expression": "P(Ā) = 0,7" }
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "P(Ā) = 0,7" }
     ] } },
     { "beatId": "beat-addition", "narrationRef": "addition", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Additionssatz", "expression": "P(A∪B) = P(A) + P(B) - P(A∩B)" }
+      { "label": { "de": "Additionssatz", "fr": "Théorème d'addition" }, "expression": "P(A∪B) = P(A) + P(B) - P(A∩B)" }
     ] } },
     { "beatId": "beat-additionExample", "narrationRef": "additionExample", "component": "EquationStepReveal", "props": { "steps": [
       { "label": "P(A)=0,4, P(B)=0,3, P(A∩B)=0,1", "expression": "0,4 + 0,3 - 0,1" },
-      { "label": "Ergebnis", "expression": "P(A∪B) = 0,6" }
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "P(A∪B) = 0,6" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "P(Ā) = 1 - P(A);  P(A∪B) = P(A) + P(B) - P(A∩B)" }
+      { "label": { "de": "Merksatz", "fr": "Résumé" }, "expression": "P(Ā) = 1 - P(A);  P(A∪B) = P(A) + P(B) - P(A∩B)" }
     ] } }
   ],
   "videoUrl": null

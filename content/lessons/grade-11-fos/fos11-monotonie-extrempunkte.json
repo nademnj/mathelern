@@ -2,36 +2,36 @@
   "slug": "fos11-monotonie-extrempunkte-ep1",
   "topicSlug": "fos11-monotonie-extrempunkte",
   "topicRef": "FOS11 2.2.1",
-  "title": "Monotonieverhalten und Extrempunkte",
+  "title": { "de": "Monotonieverhalten und Extrempunkte", "fr": "Monotonie et extremums" },
   "episodeNumber": 1,
   "estimatedMinutes": 5,
   "script": [
-    { "beatId": "intro", "narration": "Das Vorzeichen der Ableitung f'(x) verrät dir, ob die Funktion f steigt oder fällt – das nennt man das Monotonieverhalten." },
-    { "beatId": "why", "narration": "Ist f'(x) größer als 0, steigt die Funktion. Ist f'(x) kleiner als 0, fällt sie. Genau an den Stellen, wo sich das Vorzeichen ändert, liegt ein Extrempunkt." },
-    { "beatId": "method", "narration": "Notwendige Bedingung für einen Extrempunkt: f'(x) gleich 0. Wechselt das Vorzeichen von f' dort von Plus nach Minus, liegt ein Hochpunkt vor. Wechselt es von Minus nach Plus, liegt ein Tiefpunkt vor." },
-    { "beatId": "example", "narration": "Beispiel: f'(x) gleich 3x hoch 2 minus 12 hat die Nullstellen x gleich minus 2 und x gleich 2. Bei x gleich minus 2 wechselt f' von Plus nach Minus – ein Hochpunkt. Bei x gleich 2 wechselt f' von Minus nach Plus – ein Tiefpunkt." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Ableitung gleich 0 setzen liefert die Extremstellen, der Vorzeichenwechsel von f' entscheidet, ob es ein Hoch- oder ein Tiefpunkt ist." }
+    { "beatId": "intro", "narration": { "de": "Das Vorzeichen der Ableitung f'(x) verrät dir, ob die Funktion f steigt oder fällt – das nennt man das Monotonieverhalten.", "fr": "Le signe de la dérivée f'(x) t'indique si la fonction f est croissante ou décroissante – c'est ce qu'on appelle le comportement de monotonie." } },
+    { "beatId": "why", "narration": { "de": "Ist f'(x) größer als 0, steigt die Funktion. Ist f'(x) kleiner als 0, fällt sie. Genau an den Stellen, wo sich das Vorzeichen ändert, liegt ein Extrempunkt.", "fr": "Si f'(x) est supérieur à 0, la fonction est croissante. Si f'(x) est inférieur à 0, elle est décroissante. C'est précisément aux points où le signe change que se trouve un extremum." } },
+    { "beatId": "method", "narration": { "de": "Notwendige Bedingung für einen Extrempunkt: f'(x) gleich 0. Wechselt das Vorzeichen von f' dort von Plus nach Minus, liegt ein Hochpunkt vor. Wechselt es von Minus nach Plus, liegt ein Tiefpunkt vor.", "fr": "Condition nécessaire pour un extremum : f'(x) égal à 0. Si le signe de f' change à cet endroit de plus à moins, il s'agit d'un maximum. S'il change de moins à plus, il s'agit d'un minimum." } },
+    { "beatId": "example", "narration": { "de": "Beispiel: f'(x) gleich 3x hoch 2 minus 12 hat die Nullstellen x gleich minus 2 und x gleich 2. Bei x gleich minus 2 wechselt f' von Plus nach Minus – ein Hochpunkt. Bei x gleich 2 wechselt f' von Minus nach Plus – ein Tiefpunkt.", "fr": "Exemple : f'(x) égal à 3x au carré moins 12 a pour zéros x égal à moins 2 et x égal à 2. En x égal à moins 2, f' change de plus à moins – un maximum. En x égal à 2, f' change de moins à plus – un minimum." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Ableitung gleich 0 setzen liefert die Extremstellen, der Vorzeichenwechsel von f' entscheidet, ob es ein Hoch- oder ein Tiefpunkt ist.", "fr": "En résumé : poser la dérivée égale à 0 donne les points candidats à un extremum, et le changement de signe de f' détermine s'il s'agit d'un maximum ou d'un minimum." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "f'(x) > 0", "expression": "Funktion steigt" },
-      { "label": "f'(x) < 0", "expression": "Funktion fällt" }
+      { "label": "f'(x) > 0", "expression": { "de": "Funktion steigt", "fr": "La fonction est croissante" } },
+      { "label": "f'(x) < 0", "expression": { "de": "Funktion fällt", "fr": "La fonction est décroissante" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Vorzeichenwechsel von f'", "expression": "+ → - : Hochpunkt      - → + : Tiefpunkt" }
+      { "label": { "de": "Vorzeichenwechsel von f'", "fr": "Changement de signe de f'" }, "expression": { "de": "+ → - : Hochpunkt      - → + : Tiefpunkt", "fr": "+ → - : maximum      - → + : minimum" } }
     ] } },
     { "beatId": "beat-method", "narrationRef": "method", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Notwendige Bedingung", "expression": "f'(x) = 0" },
-      { "label": "Hinreichend", "expression": "Vorzeichenwechsel von f' an dieser Stelle prüfen" }
+      { "label": { "de": "Notwendige Bedingung", "fr": "Condition nécessaire" }, "expression": "f'(x) = 0" },
+      { "label": { "de": "Hinreichend", "fr": "Condition suffisante" }, "expression": { "de": "Vorzeichenwechsel von f' an dieser Stelle prüfen", "fr": "Vérifier le changement de signe de f' en ce point" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Ableitung", "expression": "f'(x) = 3x² - 12" },
-      { "label": "Nullsetzen", "expression": "3x² - 12 = 0 → x = -2 oder x = 2" },
-      { "label": "x = -2: + → -", "expression": "Hochpunkt" },
-      { "label": "x = 2: - → +", "expression": "Tiefpunkt" }
+      { "label": { "de": "Ableitung", "fr": "Dérivée" }, "expression": "f'(x) = 3x² - 12" },
+      { "label": { "de": "Nullsetzen", "fr": "Mise à zéro" }, "expression": { "de": "3x² - 12 = 0 → x = -2 oder x = 2", "fr": "3x² - 12 = 0 → x = -2 ou x = 2" } },
+      { "label": "x = -2: + → -", "expression": { "de": "Hochpunkt", "fr": "Maximum" } },
+      { "label": "x = 2: - → +", "expression": { "de": "Tiefpunkt", "fr": "Minimum" } }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "f'(x) = 0 und Vorzeichenwechsel → Hoch- oder Tiefpunkt" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "f'(x) = 0 und Vorzeichenwechsel → Hoch- oder Tiefpunkt", "fr": "f'(x) = 0 et changement de signe → maximum ou minimum" } }
     ] } }
   ],
   "videoUrl": null

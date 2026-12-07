@@ -2,35 +2,35 @@
   "slug": "fos11-differenzenquotient-sekantensteigung-ep1",
   "topicSlug": "fos11-differenzenquotient-sekantensteigung",
   "topicRef": "FOS11 2.1.1",
-  "title": "Differenzenquotient & Sekantensteigung",
+  "title": { "de": "Differenzenquotient & Sekantensteigung", "fr": "Taux d'accroissement et pente de la sécante" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Der Differenzenquotient misst die durchschnittliche Änderungsrate zwischen zwei Punkten einer Funktion – die Steigung der Sekante." },
-    { "beatId": "why", "narration": "So berechnest du zum Beispiel die Durchschnittsgeschwindigkeit zwischen zwei Zeitpunkten, wenn du nur die zurückgelegte Strecke kennst." },
-    { "beatId": "formula", "narration": "Die Formel: Differenzenquotient gleich (f von x2 minus f von x1) geteilt durch (x2 minus x1)." },
-    { "beatId": "example", "narration": "Für f(x) gleich x hoch 2, zwischen x1 gleich 1 und x2 gleich 4: (16 minus 1) durch (4 minus 1) gleich 15 durch 3 gleich 5." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Der Differenzenquotient ist die Steigung der Sekante durch zwei Punkte – eine durchschnittliche Änderungsrate." }
+    { "beatId": "intro", "narration": { "de": "Der Differenzenquotient misst die durchschnittliche Änderungsrate zwischen zwei Punkten einer Funktion – die Steigung der Sekante.", "fr": "Le taux d'accroissement mesure le taux de variation moyen entre deux points d'une fonction – la pente de la sécante." } },
+    { "beatId": "why", "narration": { "de": "So berechnest du zum Beispiel die Durchschnittsgeschwindigkeit zwischen zwei Zeitpunkten, wenn du nur die zurückgelegte Strecke kennst.", "fr": "Cela te permet par exemple de calculer la vitesse moyenne entre deux instants, si tu connais seulement la distance parcourue." } },
+    { "beatId": "formula", "narration": { "de": "Die Formel: Differenzenquotient gleich (f von x2 minus f von x1) geteilt durch (x2 minus x1).", "fr": "La formule : taux d'accroissement égal (f de x2 moins f de x1) divisé par (x2 moins x1)." } },
+    { "beatId": "example", "narration": { "de": "Für f(x) gleich x hoch 2, zwischen x1 gleich 1 und x2 gleich 4: (16 minus 1) durch (4 minus 1) gleich 15 durch 3 gleich 5.", "fr": "Pour f(x) égal x puissance 2, entre x1 égal 1 et x2 égal 4 : (16 moins 1) divisé par (4 moins 1) égal 15 divisé par 3 égal 5." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Der Differenzenquotient ist die Steigung der Sekante durch zwei Punkte – eine durchschnittliche Änderungsrate.", "fr": "En résumé : le taux d'accroissement est la pente de la sécante passant par deux points – un taux de variation moyen." } }
   ],
   "storyboard": [
-    { "beatId": "beat-intro", "narrationRef": "intro", "component": "CoordinatePlaneViz", "props": { "range": 18, "points": [ { "x": 1, "y": 1, "label": "P1" }, { "x": 4, "y": 16, "label": "P2" } ] } },
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "CoordinatePlaneViz", "props": { "range": 18, "points": [ { "x": 1, "y": 1, "label": { "de": "P1", "fr": "P1" } }, { "x": 4, "y": 16, "label": { "de": "P2", "fr": "P2" } } ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "AnimatedCurveViz", "props": {
       "curveType": "quadratic",
       "a": 1,
       "xMin": 1,
       "xMax": 4,
       "mover": "🚗",
-      "label": "Durchschnittsgeschwindigkeit zwischen zwei Zeitpunkten = Sekantensteigung"
+      "label": { "de": "Durchschnittsgeschwindigkeit zwischen zwei Zeitpunkten = Sekantensteigung", "fr": "Vitesse moyenne entre deux instants = pente de la sécante" }
     } },
     { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Formel", "expression": "(f(x₂) - f(x₁)) / (x₂ - x₁)" }
+      { "label": { "de": "Formel", "fr": "Formule" }, "expression": "(f(x₂) - f(x₁)) / (x₂ - x₁)" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "f(x) = x², x₁=1, x₂=4", "expression": "(16 - 1) / (4 - 1)" },
-      { "label": "Ergebnis", "expression": "15 / 3 = 5" }
+      { "label": { "de": "f(x) = x², x₁=1, x₂=4", "fr": "f(x) = x², x₁=1, x₂=4" }, "expression": "(16 - 1) / (4 - 1)" },
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "15 / 3 = 5" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Differenzenquotient = Sekantensteigung" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Differenzenquotient = Sekantensteigung", "fr": "Taux d'accroissement = pente de la sécante" } }
     ] } }
   ],
   "videoUrl": null

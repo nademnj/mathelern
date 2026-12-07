@@ -2,33 +2,33 @@
   "slug": "fos11-ereignisse-mengenoperationen-ep1",
   "topicSlug": "fos11-ereignisse-mengenoperationen",
   "topicRef": "FOS11 3.1.2",
-  "title": "Ereignisse & Mengenoperationen",
+  "title": { "de": "Ereignisse & Mengenoperationen", "fr": "Événements et opérations sur les ensembles" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Ein Ereignis ist eine Teilmenge des Ergebnisraums – zum Beispiel 'gerade Zahl würfeln'. Mit Mengenoperationen verknüpfst du mehrere Ereignisse." },
-    { "beatId": "why", "narration": "So kannst du komplexere Fragen beantworten, wie 'Wahrscheinlichkeit für A oder B' oder 'A und B gleichzeitig'." },
-    { "beatId": "operations", "narration": "Vereinigung A ∪ B: A oder B tritt ein. Schnittmenge A ∩ B: beide treten ein. Komplement Ā: A tritt nicht ein." },
-    { "beatId": "formula", "narration": "Für die Vereinigung gilt: |A ∪ B| gleich |A| plus |B| minus |A ∩ B| – sonst zählst du die Schnittmenge doppelt." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Vereinigung, Schnittmenge und Komplement sind die Grundwerkzeuge, um Ereignisse zu kombinieren." }
+    { "beatId": "intro", "narration": { "de": "Ein Ereignis ist eine Teilmenge des Ergebnisraums – zum Beispiel 'gerade Zahl würfeln'. Mit Mengenoperationen verknüpfst du mehrere Ereignisse.", "fr": "Un événement est un sous-ensemble de l'univers des possibles – par exemple « obtenir un nombre pair ». Les opérations sur les ensembles permettent de combiner plusieurs événements." } },
+    { "beatId": "why", "narration": { "de": "So kannst du komplexere Fragen beantworten, wie 'Wahrscheinlichkeit für A oder B' oder 'A und B gleichzeitig'.", "fr": "Tu peux ainsi répondre à des questions plus complexes, comme « probabilité de A ou B » ou « A et B en même temps »." } },
+    { "beatId": "operations", "narration": { "de": "Vereinigung A ∪ B: A oder B tritt ein. Schnittmenge A ∩ B: beide treten ein. Komplement Ā: A tritt nicht ein.", "fr": "Union A ∪ B : A ou B se produit. Intersection A ∩ B : les deux se produisent. Complément Ā : A ne se produit pas." } },
+    { "beatId": "formula", "narration": { "de": "Für die Vereinigung gilt: |A ∪ B| gleich |A| plus |B| minus |A ∩ B| – sonst zählst du die Schnittmenge doppelt.", "fr": "Pour l'union, on a : |A ∪ B| égal à |A| plus |B| moins |A ∩ B| – sinon tu comptes l'intersection deux fois." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Vereinigung, Schnittmenge und Komplement sind die Grundwerkzeuge, um Ereignisse zu kombinieren.", "fr": "En résumé : union, intersection et complément sont les outils de base pour combiner des événements." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Beispiel", "expression": "A = {gerade Zahl} = {2, 4, 6}" }
+      { "label": { "de": "Beispiel", "fr": "Exemple" }, "expression": { "de": "A = {gerade Zahl} = {2, 4, 6}", "fr": "A = {nombre pair} = {2, 4, 6}" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "P(A oder B), P(A und B)" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "P(A oder B), P(A und B)", "fr": "P(A ou B), P(A et B)" } }
     ] } },
     { "beatId": "beat-operations", "narrationRef": "operations", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Vereinigung", "expression": "A ∪ B" },
-      { "label": "Schnittmenge", "expression": "A ∩ B" },
-      { "label": "Komplement", "expression": "Ā" }
+      { "label": { "de": "Vereinigung", "fr": "Union" }, "expression": "A ∪ B" },
+      { "label": { "de": "Schnittmenge", "fr": "Intersection" }, "expression": "A ∩ B" },
+      { "label": { "de": "Komplement", "fr": "Complément" }, "expression": "Ā" }
     ] } },
     { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Formel", "expression": "|A ∪ B| = |A| + |B| - |A ∩ B|" }
+      { "label": { "de": "Formel", "fr": "Formule" }, "expression": "|A ∪ B| = |A| + |B| - |A ∩ B|" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Schnittmenge nicht doppelt zählen" }
+      { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "Schnittmenge nicht doppelt zählen", "fr": "Ne pas compter l'intersection deux fois" } }
     ] } }
   ],
   "videoUrl": null

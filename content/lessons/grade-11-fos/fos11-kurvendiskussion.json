@@ -2,40 +2,40 @@
   "slug": "fos11-kurvendiskussion-ep1",
   "topicSlug": "fos11-kurvendiskussion",
   "topicRef": "FOS11 2.2.4",
-  "title": "Kurvendiskussion ganzrationaler Funktionen",
+  "title": { "de": "Kurvendiskussion ganzrationaler Funktionen", "fr": "Étude complète des fonctions polynomiales" },
   "episodeNumber": 1,
   "estimatedMinutes": 6,
   "script": [
-    { "beatId": "intro", "narration": "Eine vollständige Kurvendiskussion fasst alles zusammen, was du bisher über ganzrationale Funktionen gelernt hast: Nullstellen, Monotonie, Extrempunkte, Krümmung und Wendepunkte." },
-    { "beatId": "why", "narration": "Mit dieser Checkliste kannst du den Graphen jeder ganzrationalen Funktion vollständig beschreiben und skizzieren – ganz ohne sie vorher zu zeichnen." },
-    { "beatId": "checklist", "narration": "Der Ablauf: Erstens Definitionsbereich und Verhalten im Unendlichen. Zweitens Nullstellen bestimmen. Drittens über f' die Extrempunkte und das Monotonieverhalten finden. Viertens über f'' die Wendepunkte und das Krümmungsverhalten bestimmen." },
-    { "beatId": "example", "narration": "Beispiel: f(x) gleich (x plus 1)(x minus 1)(x minus 3) hat drei Nullstellen: minus 1, 1 und 3. Zwischen je zwei Nullstellen liegt nach dem Satz von Rolle mindestens ein Extrempunkt – bei drei Nullstellen also genau zwei Extrempunkte. Und da f'' einer Funktion dritten Grades linear ist, gibt es genau einen Wendepunkt." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Nullstellen, Extrempunkte über f', Wendepunkte über f'' – zusammen ergeben sie das vollständige Bild einer Kurvendiskussion." }
+    { "beatId": "intro", "narration": { "de": "Eine vollständige Kurvendiskussion fasst alles zusammen, was du bisher über ganzrationale Funktionen gelernt hast: Nullstellen, Monotonie, Extrempunkte, Krümmung und Wendepunkte.", "fr": "Une étude complète de fonction réunit tout ce que tu as appris jusqu'à présent sur les fonctions polynomiales : zéros, monotonie, extremums, courbure et points d'inflexion." } },
+    { "beatId": "why", "narration": { "de": "Mit dieser Checkliste kannst du den Graphen jeder ganzrationalen Funktion vollständig beschreiben und skizzieren – ganz ohne sie vorher zu zeichnen.", "fr": "Avec cette liste de vérification, tu peux décrire et esquisser complètement le graphe de n'importe quelle fonction polynomiale – sans même la tracer au préalable." } },
+    { "beatId": "checklist", "narration": { "de": "Der Ablauf: Erstens Definitionsbereich und Verhalten im Unendlichen. Zweitens Nullstellen bestimmen. Drittens über f' die Extrempunkte und das Monotonieverhalten finden. Viertens über f'' die Wendepunkte und das Krümmungsverhalten bestimmen.", "fr": "La démarche : premièrement, le domaine de définition et le comportement à l'infini. Deuxièmement, déterminer les zéros. Troisièmement, trouver les extremums et le comportement de monotonie à l'aide de f'. Quatrièmement, déterminer les points d'inflexion et le comportement de courbure à l'aide de f''." } },
+    { "beatId": "example", "narration": { "de": "Beispiel: f(x) gleich (x plus 1)(x minus 1)(x minus 3) hat drei Nullstellen: minus 1, 1 und 3. Zwischen je zwei Nullstellen liegt nach dem Satz von Rolle mindestens ein Extrempunkt – bei drei Nullstellen also genau zwei Extrempunkte. Und da f'' einer Funktion dritten Grades linear ist, gibt es genau einen Wendepunkt.", "fr": "Exemple : f(x) égal à (x plus 1)(x moins 1)(x moins 3) a trois zéros : moins 1, 1 et 3. Entre deux zéros quelconques, il existe, d'après le théorème de Rolle, au moins un extremum – pour trois zéros, donc exactement deux extremums. Et comme f'' d'une fonction de degré 3 est linéaire, il y a exactement un point d'inflexion." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Nullstellen, Extrempunkte über f', Wendepunkte über f'' – zusammen ergeben sie das vollständige Bild einer Kurvendiskussion.", "fr": "En résumé : les zéros, les extremums via f', les points d'inflexion via f'' – ensemble, ils donnent l'image complète d'une étude de fonction." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "LessonIntroViz", "props": {
       "phase": "why",
-      "heading": "Die Synthese: Kurvendiskussion",
-      "body": "Alle bisherigen Werkzeuge – Nullstellen, Ableitungsregeln, Monotonie, Extrempunkte, Krümmung, Wendepunkte – fließen hier in einem Gesamtbild zusammen.",
-      "items": ["Nullstellen", "Monotonie & Extrempunkte (f')", "Krümmung & Wendepunkte (f'')", "Verhalten im Unendlichen"]
+      "heading": { "de": "Die Synthese: Kurvendiskussion", "fr": "La synthèse : l'étude de fonction" },
+      "body": { "de": "Alle bisherigen Werkzeuge – Nullstellen, Ableitungsregeln, Monotonie, Extrempunkte, Krümmung, Wendepunkte – fließen hier in einem Gesamtbild zusammen.", "fr": "Tous les outils vus jusqu'à présent – zéros, règles de dérivation, monotonie, extremums, courbure, points d'inflexion – se rejoignent ici dans une vue d'ensemble." },
+      "items": { "de": ["Nullstellen", "Monotonie & Extrempunkte (f')", "Krümmung & Wendepunkte (f'')", "Verhalten im Unendlichen"], "fr": ["Zéros", "Monotonie et extremums (f')", "Courbure et points d'inflexion (f'')", "Comportement à l'infini"] }
     } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Ziel", "expression": "Graph vollständig beschreiben, ohne ihn vorher zu zeichnen" }
+      { "label": { "de": "Ziel", "fr": "Objectif" }, "expression": { "de": "Graph vollständig beschreiben, ohne ihn vorher zu zeichnen", "fr": "Décrire complètement le graphe, sans le tracer au préalable" } }
     ] } },
     { "beatId": "beat-checklist", "narrationRef": "checklist", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "1. Definitionsbereich & Verhalten im Unendlichen", "expression": "x → ±∞" },
-      { "label": "2. Nullstellen", "expression": "f(x) = 0" },
-      { "label": "3. Extrempunkte & Monotonie", "expression": "f'(x) = 0" },
-      { "label": "4. Wendepunkte & Krümmung", "expression": "f''(x) = 0" }
+      { "label": { "de": "1. Definitionsbereich & Verhalten im Unendlichen", "fr": "1. Domaine de définition et comportement à l'infini" }, "expression": "x → ±∞" },
+      { "label": { "de": "2. Nullstellen", "fr": "2. Zéros" }, "expression": "f(x) = 0" },
+      { "label": { "de": "3. Extrempunkte & Monotonie", "fr": "3. Extremums et monotonie" }, "expression": "f'(x) = 0" },
+      { "label": { "de": "4. Wendepunkte & Krümmung", "fr": "4. Points d'inflexion et courbure" }, "expression": "f''(x) = 0" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Funktion", "expression": "f(x) = (x + 1)(x - 1)(x - 3)" },
-      { "label": "Nullstellen", "expression": "x = -1, x = 1, x = 3" },
-      { "label": "Satz von Rolle", "expression": "3 Nullstellen ⇒ genau 2 Extrempunkte" },
-      { "label": "f'' linear (Grad 3)", "expression": "⇒ genau 1 Wendepunkt" }
+      { "label": { "de": "Funktion", "fr": "Fonction" }, "expression": "f(x) = (x + 1)(x - 1)(x - 3)" },
+      { "label": { "de": "Nullstellen", "fr": "Zéros" }, "expression": "x = -1, x = 1, x = 3" },
+      { "label": { "de": "Satz von Rolle", "fr": "Théorème de Rolle" }, "expression": { "de": "3 Nullstellen ⇒ genau 2 Extrempunkte", "fr": "3 zéros ⇒ exactement 2 extremums" } },
+      { "label": { "de": "f'' linear (Grad 3)", "fr": "f'' linéaire (degré 3)" }, "expression": { "de": "⇒ genau 1 Wendepunkt", "fr": "⇒ exactement 1 point d'inflexion" } }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Kurvendiskussion = Nullstellen + f'-Analyse + f''-Analyse" }
+      { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "Kurvendiskussion = Nullstellen + f'-Analyse + f''-Analyse", "fr": "Étude de fonction = zéros + analyse de f' + analyse de f''" } }
     ] } }
   ],
   "videoUrl": null

@@ -2,16 +2,16 @@
   "slug": "fos11-quadratische-ungleichungen-ep1",
   "topicSlug": "fos11-quadratische-ungleichungen",
   "topicRef": "FOS11 1.3.4",
-  "title": "Quadratische Ungleichungen",
+  "title": { "de": "Quadratische Ungleichungen", "fr": "Inéquations du second degré" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro_why", "narration": "Bei einer quadratischen Ungleichung fragst du nicht nach einem einzelnen x-Wert, sondern nach einem ganzen Bereich – zum Beispiel: Für welche x ist die Funktion negativ?" },
-    { "beatId": "method", "narration": "Zuerst berechnest du die Nullstellen mit der Mitternachtsformel. Eine nach oben geöffnete Parabel ist zwischen ihren Nullstellen negativ und außerhalb positiv." },
-    { "beatId": "example_roots", "narration": "Für x hoch 2 minus 2x minus 3 kleiner 0 berechnen wir zuerst die Nullstellen: x1 gleich minus 1 und x2 gleich 3." },
-    { "beatId": "example_sign", "narration": "Da die Parabel nach oben geöffnet ist, ist sie zwischen den Nullstellen negativ. Die Lösungsmenge ist also minus 1 kleiner x kleiner 3." },
-    { "beatId": "visual", "narration": "Im Graphen siehst du: Zwischen den beiden Nullstellen verläuft die Parabel unterhalb der x-Achse." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Nullstellen berechnen, dann anhand der Öffnungsrichtung entscheiden, wo die Funktion positiv oder negativ ist." }
+    { "beatId": "intro_why", "narration": { "de": "Bei einer quadratischen Ungleichung fragst du nicht nach einem einzelnen x-Wert, sondern nach einem ganzen Bereich – zum Beispiel: Für welche x ist die Funktion negativ?", "fr": "Dans une inéquation du second degré, tu ne cherches pas une seule valeur de x, mais tout un intervalle – par exemple : pour quelles valeurs de x la fonction est-elle négative ?" } },
+    { "beatId": "method", "narration": { "de": "Zuerst berechnest du die Nullstellen mit der Mitternachtsformel. Eine nach oben geöffnete Parabel ist zwischen ihren Nullstellen negativ und außerhalb positiv.", "fr": "Tu calcules d'abord les racines avec la formule quadratique. Une parabole ouverte vers le haut est négative entre ses racines et positive à l'extérieur." } },
+    { "beatId": "example_roots", "narration": { "de": "Für x hoch 2 minus 2x minus 3 kleiner 0 berechnen wir zuerst die Nullstellen: x1 gleich minus 1 und x2 gleich 3.", "fr": "Pour x au carré moins 2x moins 3 inférieur à 0, nous calculons d'abord les racines : x1 égal moins 1 et x2 égal 3." } },
+    { "beatId": "example_sign", "narration": { "de": "Da die Parabel nach oben geöffnet ist, ist sie zwischen den Nullstellen negativ. Die Lösungsmenge ist also minus 1 kleiner x kleiner 3.", "fr": "Comme la parabole est ouverte vers le haut, elle est négative entre les racines. L'ensemble de solutions est donc moins 1 inférieur à x inférieur à 3." } },
+    { "beatId": "visual", "narration": { "de": "Im Graphen siehst du: Zwischen den beiden Nullstellen verläuft die Parabel unterhalb der x-Achse.", "fr": "Sur le graphique, tu vois : entre les deux racines, la parabole se situe sous l'axe des x." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Nullstellen berechnen, dann anhand der Öffnungsrichtung entscheiden, wo die Funktion positiv oder negativ ist.", "fr": "En résumé : calculer les racines, puis déterminer selon le sens d'ouverture où la fonction est positive ou négative." } }
   ],
   "storyboard": [
     {
@@ -20,8 +20,8 @@
       "component": "LessonIntroViz",
       "props": {
         "phase": "why",
-        "heading": "Warum lernen wir das?",
-        "body": "Ungleichungen beantworten Fragen wie 'ab wann ist der Gewinn negativ?' oder 'in welchem Bereich ist die Höhe positiv?' – ohne jeden Punkt einzeln zu prüfen."
+        "heading": { "de": "Warum lernen wir das?", "fr": "Pourquoi apprend-on cela ?" },
+        "body": { "de": "Ungleichungen beantworten Fragen wie 'ab wann ist der Gewinn negativ?' oder 'in welchem Bereich ist die Höhe positiv?' – ohne jeden Punkt einzeln zu prüfen.", "fr": "Les inéquations répondent à des questions comme « à partir de quand le profit devient-il négatif ? » ou « dans quel intervalle la hauteur est-elle positive ? » – sans devoir vérifier chaque point individuellement." }
       }
     },
     {
@@ -30,8 +30,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Schritt 1", "expression": "Nullstellen mit der Mitternachtsformel berechnen" },
-          { "label": "Schritt 2", "expression": "Nach oben geöffnete Parabel: negativ zwischen, positiv außerhalb der Nullstellen" }
+          { "label": { "de": "Schritt 1", "fr": "Étape 1" }, "expression": { "de": "Nullstellen mit der Mitternachtsformel berechnen", "fr": "Calculer les racines avec la formule quadratique" } },
+          { "label": { "de": "Schritt 2", "fr": "Étape 2" }, "expression": { "de": "Nach oben geöffnete Parabel: negativ zwischen, positiv außerhalb der Nullstellen", "fr": "Parabole ouverte vers le haut : négative entre, positive à l'extérieur des racines" } }
         ]
       }
     },
@@ -41,9 +41,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Ungleichung", "expression": "x² - 2x - 3 < 0" },
-          { "label": "Mitternachtsformel", "expression": "x = (-p ± √(p² - 4q)) / 2" },
-          { "label": "Nullstellen", "expression": "x₁ = -1, x₂ = 3" }
+          { "label": { "de": "Ungleichung", "fr": "Inéquation" }, "expression": "x² - 2x - 3 < 0" },
+          { "label": { "de": "Mitternachtsformel", "fr": "Formule quadratique" }, "expression": "x = (-p ± √(p² - 4q)) / 2" },
+          { "label": { "de": "Nullstellen", "fr": "Racines" }, "expression": "x₁ = -1, x₂ = 3" }
         ]
       }
     },
@@ -53,8 +53,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Vorzeichen", "expression": "Negativ zwischen den Nullstellen" },
-          { "label": "Lösungsmenge", "expression": "-1 < x < 3" }
+          { "label": { "de": "Vorzeichen", "fr": "Signe" }, "expression": { "de": "Negativ zwischen den Nullstellen", "fr": "Négatif entre les racines" } },
+          { "label": { "de": "Lösungsmenge", "fr": "Ensemble de solutions" }, "expression": "-1 < x < 3" }
         ]
       }
     },
@@ -67,7 +67,7 @@
         "points": [
           { "x": -1, "y": 0, "label": "x₁" },
           { "x": 3, "y": 0, "label": "x₂" },
-          { "x": 1, "y": -4, "label": "negativ" }
+          { "x": 1, "y": -4, "label": { "de": "negativ", "fr": "négatif" } }
         ]
       }
     },
@@ -77,7 +77,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Merksatz", "expression": "Nullstellen berechnen → Vorzeichen anhand der Öffnung ablesen" }
+          { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Nullstellen berechnen → Vorzeichen anhand der Öffnung ablesen", "fr": "Calculer les racines → déterminer le signe selon l'ouverture" } }
         ]
       }
     }

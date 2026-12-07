@@ -2,31 +2,31 @@
   "slug": "fos11-bedingte-wahrscheinlichkeit-unabhaengigkeit-ep1",
   "topicSlug": "fos11-bedingte-wahrscheinlichkeit-unabhaengigkeit",
   "topicRef": "FOS11 3.2.5",
-  "title": "Bedingte Wahrscheinlichkeit & Unabhängigkeit",
+  "title": { "de": "Bedingte Wahrscheinlichkeit & Unabhängigkeit", "fr": "Probabilité conditionnelle et indépendance" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Bedingte Wahrscheinlichkeit beantwortet die Frage: Wie wahrscheinlich ist A, WENN wir schon wissen, dass B eingetreten ist?" },
-    { "beatId": "why", "narration": "Das ist entscheidend für medizinische Tests: Wie wahrscheinlich ist eine Krankheit, wenn der Test positiv ist?" },
-    { "beatId": "formula", "narration": "Die Formel: P(A gegeben B) gleich P(A geschnitten B) geteilt durch P(B)." },
-    { "beatId": "independence", "narration": "A und B heißen unabhängig, wenn P(A gegeben B) gleich P(A) ist – das Wissen über B ändert nichts an der Wahrscheinlichkeit von A." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Bedingte Wahrscheinlichkeit verengt den Blick auf ein bekanntes Ereignis B – bei Unabhängigkeit ändert sich dadurch nichts." }
+    { "beatId": "intro", "narration": { "de": "Bedingte Wahrscheinlichkeit beantwortet die Frage: Wie wahrscheinlich ist A, WENN wir schon wissen, dass B eingetreten ist?", "fr": "La probabilité conditionnelle répond à la question : quelle est la probabilité de A, SI l'on sait déjà que B s'est produit ?" } },
+    { "beatId": "why", "narration": { "de": "Das ist entscheidend für medizinische Tests: Wie wahrscheinlich ist eine Krankheit, wenn der Test positiv ist?", "fr": "C'est essentiel pour les tests médicaux : quelle est la probabilité d'une maladie si le test est positif ?" } },
+    { "beatId": "formula", "narration": { "de": "Die Formel: P(A gegeben B) gleich P(A geschnitten B) geteilt durch P(B).", "fr": "La formule : P(A sachant B) égale P(A inter B) divisé par P(B)." } },
+    { "beatId": "independence", "narration": { "de": "A und B heißen unabhängig, wenn P(A gegeben B) gleich P(A) ist – das Wissen über B ändert nichts an der Wahrscheinlichkeit von A.", "fr": "A et B sont dits indépendants si P(A sachant B) égale P(A) – le fait de savoir que B s'est produit ne change rien à la probabilité de A." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Bedingte Wahrscheinlichkeit verengt den Blick auf ein bekanntes Ereignis B – bei Unabhängigkeit ändert sich dadurch nichts.", "fr": "En résumé : la probabilité conditionnelle restreint l'observation à un événement connu B – en cas d'indépendance, cela ne change rien." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Frage", "expression": "P(A | B) = ?" }
+      { "label": { "de": "Frage", "fr": "Question" }, "expression": "P(A | B) = ?" }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Medizinische Tests, Diagnostik" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "Medizinische Tests, Diagnostik", "fr": "Tests médicaux, diagnostic" } }
     ] } },
     { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Formel", "expression": "P(A|B) = P(A ∩ B) / P(B)" }
+      { "label": { "de": "Formel", "fr": "Formule" }, "expression": "P(A|B) = P(A ∩ B) / P(B)" }
     ] } },
     { "beatId": "beat-independence", "narrationRef": "independence", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Unabhängigkeit", "expression": "P(A|B) = P(A)" }
+      { "label": { "de": "Unabhängigkeit", "fr": "Indépendance" }, "expression": "P(A|B) = P(A)" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "P(A|B) = |A ∩ B| / |B|" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": "P(A|B) = |A ∩ B| / |B|" }
     ] } }
   ],
   "videoUrl": null

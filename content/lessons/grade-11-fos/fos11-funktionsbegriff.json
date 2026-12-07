@@ -2,17 +2,17 @@
   "slug": "fos11-funktionsbegriff-ep1",
   "topicSlug": "fos11-funktionsbegriff",
   "topicRef": "FOS11 1.1",
-  "title": "Funktionsbegriff: Definition und Darstellung",
+  "title": { "de": "Funktionsbegriff: Definition und Darstellung", "fr": "Notion de fonction : définition et représentation" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro_why", "narration": "Eine Funktion beschreibt, wie sich eine Größe verändert, wenn eine andere sich ändert – zum Beispiel, wie der Preis eines Produkts von der verkauften Menge abhängt. Wer Funktionen versteht, kann solche Zusammenhänge vorhersagen, statt sie nur zu beobachten." },
-    { "beatId": "definition", "narration": "Eine Zuordnung ist genau dann eine Funktion, wenn jedem x-Wert aus dem Definitionsbereich genau ein y-Wert zugeordnet wird. Gibt es zu einem x-Wert zwei verschiedene y-Werte, liegt keine Funktion vor." },
-    { "beatId": "notation", "narration": "Wir schreiben f von x für den Funktionswert an der Stelle x. f(3) bedeutet: Setze x gleich 3 in die Funktionsgleichung ein und berechne das Ergebnis." },
-    { "beatId": "example_evaluate", "narration": "Für f(x) gleich 2x plus 1 berechnen wir f(3): Wir setzen x gleich 3 ein und erhalten 2 mal 3 plus 1, also 7." },
-    { "beatId": "example_check", "narration": "Ist die Zuordnung (1|4), (2|7), (3|2), (4|9) eine Funktion? Jeder x-Wert kommt genau einmal vor, also ja – es ist eine Funktion." },
-    { "beatId": "visual", "narration": "Im Graphen sieht man das deutlich: Zu jedem x-Wert auf der x-Achse gehört genau ein Punkt auf dem Graphen – also genau ein y-Wert." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Eine Funktion ordnet jedem x-Wert genau einen y-Wert zu. Zum Berechnen von f(x0) setzt du x0 einfach in die Funktionsgleichung ein." }
+    { "beatId": "intro_why", "narration": { "de": "Eine Funktion beschreibt, wie sich eine Größe verändert, wenn eine andere sich ändert – zum Beispiel, wie der Preis eines Produkts von der verkauften Menge abhängt. Wer Funktionen versteht, kann solche Zusammenhänge vorhersagen, statt sie nur zu beobachten.", "fr": "Une fonction décrit comment une grandeur varie lorsqu'une autre grandeur change – par exemple, comment le prix d'un produit dépend de la quantité vendue. Celui qui comprend les fonctions peut prévoir de tels liens, au lieu de simplement les observer." } },
+    { "beatId": "definition", "narration": { "de": "Eine Zuordnung ist genau dann eine Funktion, wenn jedem x-Wert aus dem Definitionsbereich genau ein y-Wert zugeordnet wird. Gibt es zu einem x-Wert zwei verschiedene y-Werte, liegt keine Funktion vor.", "fr": "Une correspondance est une fonction si et seulement si à chaque valeur de x de l'ensemble de définition correspond exactement une valeur de y. S'il existe deux valeurs de y différentes pour une même valeur de x, il ne s'agit pas d'une fonction." } },
+    { "beatId": "notation", "narration": { "de": "Wir schreiben f von x für den Funktionswert an der Stelle x. f(3) bedeutet: Setze x gleich 3 in die Funktionsgleichung ein und berechne das Ergebnis.", "fr": "On écrit f de x pour la valeur de la fonction au point x. f(3) signifie : remplace x par 3 dans l'équation de la fonction et calcule le résultat." } },
+    { "beatId": "example_evaluate", "narration": { "de": "Für f(x) gleich 2x plus 1 berechnen wir f(3): Wir setzen x gleich 3 ein und erhalten 2 mal 3 plus 1, also 7.", "fr": "Pour f(x) égal à 2x plus 1, calculons f(3) : on remplace x par 3 et on obtient 2 fois 3 plus 1, soit 7." } },
+    { "beatId": "example_check", "narration": { "de": "Ist die Zuordnung (1|4), (2|7), (3|2), (4|9) eine Funktion? Jeder x-Wert kommt genau einmal vor, also ja – es ist eine Funktion.", "fr": "La correspondance (1|4), (2|7), (3|2), (4|9) est-elle une fonction ? Chaque valeur de x apparaît exactement une fois, donc oui – c'est une fonction." } },
+    { "beatId": "visual", "narration": { "de": "Im Graphen sieht man das deutlich: Zu jedem x-Wert auf der x-Achse gehört genau ein Punkt auf dem Graphen – also genau ein y-Wert.", "fr": "Sur le graphique, on le voit clairement : à chaque valeur de x sur l'axe des abscisses correspond exactement un point sur le graphique – donc exactement une valeur de y." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Eine Funktion ordnet jedem x-Wert genau einen y-Wert zu. Zum Berechnen von f(x0) setzt du x0 einfach in die Funktionsgleichung ein.", "fr": "En résumé : une fonction associe à chaque valeur de x exactement une valeur de y. Pour calculer f(x0), il suffit de remplacer x par x0 dans l'équation de la fonction." } }
   ],
   "storyboard": [
     {
@@ -21,8 +21,8 @@
       "component": "LessonIntroViz",
       "props": {
         "phase": "why",
-        "heading": "Warum lernen wir das?",
-        "body": "Fast jede Veränderung lässt sich als Funktion beschreiben. Wer ihre Eigenschaften kennt, kann Entwicklungen vorhersagen, statt sie nur abzuwarten und zu beobachten."
+        "heading": { "de": "Warum lernen wir das?", "fr": "Pourquoi apprend-on cela ?" },
+        "body": { "de": "Fast jede Veränderung lässt sich als Funktion beschreiben. Wer ihre Eigenschaften kennt, kann Entwicklungen vorhersagen, statt sie nur abzuwarten und zu beobachten.", "fr": "Presque tout changement peut être décrit par une fonction. Celui qui connaît ses propriétés peut prévoir des évolutions, au lieu de simplement les attendre et les observer." }
       }
     },
     {
@@ -31,8 +31,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Definition", "expression": "Jedem x-Wert ist genau ein y-Wert zugeordnet" },
-          { "label": "Gegenbeispiel", "expression": "Zwei y-Werte zu einem x-Wert → keine Funktion" }
+          { "label": { "de": "Definition", "fr": "Définition" }, "expression": { "de": "Jedem x-Wert ist genau ein y-Wert zugeordnet", "fr": "À chaque valeur de x correspond exactement une valeur de y" } },
+          { "label": { "de": "Gegenbeispiel", "fr": "Contre-exemple" }, "expression": { "de": "Zwei y-Werte zu einem x-Wert → keine Funktion", "fr": "Deux valeurs de y pour une même valeur de x → pas une fonction" } }
         ]
       }
     },
@@ -42,8 +42,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Schreibweise", "expression": "f(x) = Funktionswert an der Stelle x" },
-          { "label": "Bedeutung", "expression": "f(3): x = 3 einsetzen und berechnen" }
+          { "label": { "de": "Schreibweise", "fr": "Notation" }, "expression": { "de": "f(x) = Funktionswert an der Stelle x", "fr": "f(x) = valeur de la fonction au point x" } },
+          { "label": { "de": "Bedeutung", "fr": "Signification" }, "expression": { "de": "f(3): x = 3 einsetzen und berechnen", "fr": "f(3) : remplacer x par 3 et calculer" } }
         ]
       }
     },
@@ -53,9 +53,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Funktionsgleichung", "expression": "f(x) = 2x + 1" },
-          { "label": "Einsetzen", "expression": "f(3) = 2 · 3 + 1" },
-          { "label": "Ergebnis", "expression": "f(3) = 7" }
+          { "label": { "de": "Funktionsgleichung", "fr": "Équation de la fonction" }, "expression": "f(x) = 2x + 1" },
+          { "label": { "de": "Einsetzen", "fr": "Remplacement" }, "expression": "f(3) = 2 · 3 + 1" },
+          { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "f(3) = 7" }
         ]
       }
     },
@@ -65,9 +65,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Zuordnung", "expression": "(1|4), (2|7), (3|2), (4|9)" },
-          { "label": "Prüfung", "expression": "x-Werte 1, 2, 3, 4 kommen je einmal vor" },
-          { "label": "Ergebnis", "expression": "Ja, es ist eine Funktion" }
+          { "label": { "de": "Zuordnung", "fr": "Correspondance" }, "expression": "(1|4), (2|7), (3|2), (4|9)" },
+          { "label": { "de": "Prüfung", "fr": "Vérification" }, "expression": { "de": "x-Werte 1, 2, 3, 4 kommen je einmal vor", "fr": "les valeurs de x 1, 2, 3, 4 apparaissent chacune une fois" } },
+          { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": { "de": "Ja, es ist eine Funktion", "fr": "Oui, c'est une fonction" } }
         ]
       }
     },
@@ -91,8 +91,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Merksatz", "expression": "Funktion: jedem x genau ein y" },
-          { "label": "Berechnung", "expression": "f(x0): x0 einsetzen und ausrechnen" }
+          { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "Funktion: jedem x genau ein y", "fr": "Fonction : à chaque x exactement un y" } },
+          { "label": { "de": "Berechnung", "fr": "Calcul" }, "expression": { "de": "f(x0): x0 einsetzen und ausrechnen", "fr": "f(x0) : remplacer par x0 et calculer" } }
         ]
       }
     }

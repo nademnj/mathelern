@@ -2,19 +2,19 @@
   "slug": "fos11-ableitung-erste-anwendungen-ep1",
   "topicSlug": "fos11-ableitung-erste-anwendungen",
   "topicRef": "FOS11 2.1.3",
-  "title": "Erste Anwendungen der Ableitung",
+  "title": { "de": "Erste Anwendungen der Ableitung", "fr": "Premières applications de la dérivée" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Die Ableitung f'(x) ist mehr als eine Rechenregel – sie beschreibt die momentane Änderungsrate einer Größe an einer bestimmten Stelle." },
-    { "beatId": "why", "narration": "In der Praxis heißt das zum Beispiel: Wenn s(t) die zurückgelegte Strecke ist, dann ist s'(t) die Momentangeschwindigkeit zum Zeitpunkt t." },
-    { "beatId": "method", "narration": "Du berechnest also einfach die Ableitung der gegebenen Funktion und setzt anschließend die gesuchte Stelle ein." },
-    { "beatId": "example", "narration": "Beispiel: Ein Fahrzeug legt nach t Sekunden die Strecke s(t) gleich t hoch 2 plus 2t Meter zurück. Die Ableitung ist s'(t) gleich 2t plus 2. Nach t gleich 3 Sekunden beträgt die Momentangeschwindigkeit s'(3) gleich 2 mal 3 plus 2 gleich 8 Meter pro Sekunde." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Die Ableitung an einer Stelle liefert dir die momentane Änderungsrate – etwa die Momentangeschwindigkeit in einem Weg-Zeit-Zusammenhang." }
+    { "beatId": "intro", "narration": { "de": "Die Ableitung f'(x) ist mehr als eine Rechenregel – sie beschreibt die momentane Änderungsrate einer Größe an einer bestimmten Stelle.", "fr": "La dérivée f'(x) est plus qu'une simple règle de calcul – elle décrit le taux de variation instantané d'une grandeur en un point donné." } },
+    { "beatId": "why", "narration": { "de": "In der Praxis heißt das zum Beispiel: Wenn s(t) die zurückgelegte Strecke ist, dann ist s'(t) die Momentangeschwindigkeit zum Zeitpunkt t.", "fr": "En pratique, cela signifie par exemple : si s(t) est la distance parcourue, alors s'(t) est la vitesse instantanée à l'instant t." } },
+    { "beatId": "method", "narration": { "de": "Du berechnest also einfach die Ableitung der gegebenen Funktion und setzt anschließend die gesuchte Stelle ein.", "fr": "Tu calcules donc simplement la dérivée de la fonction donnée, puis tu substitues le point recherché." } },
+    { "beatId": "example", "narration": { "de": "Beispiel: Ein Fahrzeug legt nach t Sekunden die Strecke s(t) gleich t hoch 2 plus 2t Meter zurück. Die Ableitung ist s'(t) gleich 2t plus 2. Nach t gleich 3 Sekunden beträgt die Momentangeschwindigkeit s'(3) gleich 2 mal 3 plus 2 gleich 8 Meter pro Sekunde.", "fr": "Exemple : un véhicule parcourt, après t secondes, la distance s(t) égale à t au carré plus 2t mètres. La dérivée est s'(t) égale à 2t plus 2. Après t égal à 3 secondes, la vitesse instantanée s'(3) est égale à 2 fois 3 plus 2, soit 8 mètres par seconde." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Die Ableitung an einer Stelle liefert dir die momentane Änderungsrate – etwa die Momentangeschwindigkeit in einem Weg-Zeit-Zusammenhang.", "fr": "En résumé : la dérivée en un point te donne le taux de variation instantané – par exemple la vitesse instantanée dans une relation position-temps." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Ableitung an einer Stelle", "expression": "f'(x₀) = momentane Änderungsrate bei x₀" }
+      { "label": { "de": "Ableitung an einer Stelle", "fr": "Dérivée en un point" }, "expression": { "de": "f'(x₀) = momentane Änderungsrate bei x₀", "fr": "f'(x₀) = taux de variation instantané en x₀" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "AnimatedCurveViz", "props": {
       "curveType": "quadratic",
@@ -23,18 +23,18 @@
       "xMin": 0,
       "xMax": 5,
       "mover": "🚗",
-      "label": "s(t) = Strecke, s'(t) = Momentangeschwindigkeit"
+      "label": { "de": "s(t) = Strecke, s'(t) = Momentangeschwindigkeit", "fr": "s(t) = distance, s'(t) = vitesse instantanée" }
     } },
     { "beatId": "beat-method", "narrationRef": "method", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Vorgehen", "expression": "1. Ableitung bilden   2. Stelle x₀ einsetzen" }
+      { "label": { "de": "Vorgehen", "fr": "Démarche" }, "expression": { "de": "1. Ableitung bilden   2. Stelle x₀ einsetzen", "fr": "1. Calculer la dérivée   2. Substituer le point x₀" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Funktion", "expression": "s(t) = t² + 2t" },
-      { "label": "Ableitung", "expression": "s'(t) = 2t + 2" },
-      { "label": "Einsetzen t = 3", "expression": "s'(3) = 2 · 3 + 2 = 8 m/s" }
+      { "label": { "de": "Funktion", "fr": "Fonction" }, "expression": "s(t) = t² + 2t" },
+      { "label": { "de": "Ableitung", "fr": "Dérivée" }, "expression": "s'(t) = 2t + 2" },
+      { "label": { "de": "Einsetzen t = 3", "fr": "Substitution t = 3" }, "expression": "s'(3) = 2 · 3 + 2 = 8 m/s" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "s'(t) = Momentangeschwindigkeit zum Zeitpunkt t" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "s'(t) = Momentangeschwindigkeit zum Zeitpunkt t", "fr": "s'(t) = vitesse instantanée à l'instant t" } }
     ] } }
   ],
   "videoUrl": null

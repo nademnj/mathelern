@@ -2,17 +2,17 @@
   "slug": "fos11-quadratische-funktionen-graphen-ep1",
   "topicSlug": "fos11-quadratische-funktionen-graphen",
   "topicRef": "FOS11 1.3.1",
-  "title": "Quadratische Funktionen: Gleichungen und Graphen",
+  "title": { "de": "Quadratische Funktionen: Gleichungen und Graphen", "fr": "Fonctions du second degré : équations et représentations graphiques" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro_realworld", "narration": "Die Flugbahn eines geworfenen Balls oder die Bremsstrecke eines Autos sind quadratisch – sie folgen einer Parabel." },
-    { "beatId": "properties", "narration": "Eine quadratische Funktion y gleich x hoch 2 plus p mal x plus q hat einen Scheitelpunkt – den höchsten oder tiefsten Punkt der Parabel. Seine x-Koordinate findest du mit x_s gleich minus p durch 2." },
-    { "beatId": "yintercept", "narration": "Der y-Achsenabschnitt q ist der Funktionswert an der Stelle x gleich 0 – er lässt sich direkt aus der Gleichung ablesen." },
-    { "beatId": "example_evaluate", "narration": "Für y gleich x hoch 2 minus 2x minus 3 berechnen wir y für x gleich 1: 1 minus 2 minus 3 ergibt minus 4." },
-    { "beatId": "example_vertex", "narration": "Der Scheitelpunkt dieser Funktion liegt bei x_s gleich minus (minus 2) durch 2, also x_s gleich 1. Eingesetzt ergibt sich y_s gleich minus 4." },
-    { "beatId": "visual", "narration": "Beim Ball ist der Scheitelpunkt der höchste Punkt der Flugbahn – danach fällt der Ball wieder." },
-    { "beatId": "recap", "narration": "Zusammengefasst: q ist der y-Achsenabschnitt, der Scheitelpunkt liegt bei x_s gleich minus p durch 2." }
+    { "beatId": "intro_realworld", "narration": { "de": "Die Flugbahn eines geworfenen Balls oder die Bremsstrecke eines Autos sind quadratisch – sie folgen einer Parabel.", "fr": "La trajectoire d'une balle lancée ou la distance de freinage d'une voiture sont de type quadratique – elles suivent une parabole." } },
+    { "beatId": "properties", "narration": { "de": "Eine quadratische Funktion y gleich x hoch 2 plus p mal x plus q hat einen Scheitelpunkt – den höchsten oder tiefsten Punkt der Parabel. Seine x-Koordinate findest du mit x_s gleich minus p durch 2.", "fr": "Une fonction du second degré y égal à x au carré plus p fois x plus q possède un sommet – le point le plus haut ou le plus bas de la parabole. Tu trouves sa coordonnée x avec x_s égal à moins p divisé par 2." } },
+    { "beatId": "yintercept", "narration": { "de": "Der y-Achsenabschnitt q ist der Funktionswert an der Stelle x gleich 0 – er lässt sich direkt aus der Gleichung ablesen.", "fr": "L'ordonnée à l'origine q est la valeur de la fonction au point x égal à 0 – elle se lit directement dans l'équation." } },
+    { "beatId": "example_evaluate", "narration": { "de": "Für y gleich x hoch 2 minus 2x minus 3 berechnen wir y für x gleich 1: 1 minus 2 minus 3 ergibt minus 4.", "fr": "Pour y égal à x au carré moins 2x moins 3, calculons y pour x égal à 1 : 1 moins 2 moins 3 donne moins 4." } },
+    { "beatId": "example_vertex", "narration": { "de": "Der Scheitelpunkt dieser Funktion liegt bei x_s gleich minus (minus 2) durch 2, also x_s gleich 1. Eingesetzt ergibt sich y_s gleich minus 4.", "fr": "Le sommet de cette fonction se trouve en x_s égal à moins (moins 2) divisé par 2, donc x_s égal à 1. En remplaçant, on obtient y_s égal à moins 4." } },
+    { "beatId": "visual", "narration": { "de": "Beim Ball ist der Scheitelpunkt der höchste Punkt der Flugbahn – danach fällt der Ball wieder.", "fr": "Pour la balle, le sommet est le point le plus haut de la trajectoire – ensuite, la balle redescend." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: q ist der y-Achsenabschnitt, der Scheitelpunkt liegt bei x_s gleich minus p durch 2.", "fr": "En résumé : q est l'ordonnée à l'origine, le sommet se trouve en x_s égal à moins p divisé par 2." } }
   ],
   "storyboard": [
     {
@@ -27,8 +27,8 @@
         "xMin": -2,
         "xMax": 2,
         "mover": "⚽",
-        "markVertex": "Scheitelpunkt (Höhepunkt)",
-        "label": "Flugbahn eines geworfenen Balls – der Scheitelpunkt ist der höchste Punkt"
+        "markVertex": { "de": "Scheitelpunkt (Höhepunkt)", "fr": "Sommet (point culminant)" },
+        "label": { "de": "Flugbahn eines geworfenen Balls – der Scheitelpunkt ist der höchste Punkt", "fr": "Trajectoire d'une balle lancée – le sommet est le point le plus haut" }
       }
     },
     {
@@ -37,8 +37,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Funktionsgleichung", "expression": "y = x² + px + q" },
-          { "label": "Scheitelpunktformel", "expression": "x_s = -p / 2" }
+          { "label": { "de": "Funktionsgleichung", "fr": "Équation de la fonction" }, "expression": "y = x² + px + q" },
+          { "label": { "de": "Scheitelpunktformel", "fr": "Formule du sommet" }, "expression": "x_s = -p / 2" }
         ]
       }
     },
@@ -48,7 +48,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Regel", "expression": "q = y-Achsenabschnitt = f(0)" }
+          { "label": { "de": "Regel", "fr": "Règle" }, "expression": { "de": "q = y-Achsenabschnitt = f(0)", "fr": "q = ordonnée à l'origine = f(0)" } }
         ]
       }
     },
@@ -58,9 +58,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Funktionsgleichung", "expression": "y = x² - 2x - 3" },
-          { "label": "Einsetzen", "expression": "y = 1² - 2 · 1 - 3" },
-          { "label": "Ergebnis", "expression": "y = -4" }
+          { "label": { "de": "Funktionsgleichung", "fr": "Équation de la fonction" }, "expression": "y = x² - 2x - 3" },
+          { "label": { "de": "Einsetzen", "fr": "Remplacement" }, "expression": "y = 1² - 2 · 1 - 3" },
+          { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "y = -4" }
         ]
       }
     },
@@ -70,9 +70,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "x-Koordinate", "expression": "x_s = -(-2) / 2 = 1" },
-          { "label": "y-Koordinate", "expression": "y_s = 1² - 2 · 1 - 3 = -4" },
-          { "label": "Scheitelpunkt", "expression": "S(1 | -4)" }
+          { "label": { "de": "x-Koordinate", "fr": "Coordonnée x" }, "expression": "x_s = -(-2) / 2 = 1" },
+          { "label": { "de": "y-Koordinate", "fr": "Coordonnée y" }, "expression": "y_s = 1² - 2 · 1 - 3 = -4" },
+          { "label": { "de": "Scheitelpunkt", "fr": "Sommet" }, "expression": "S(1 | -4)" }
         ]
       }
     },
@@ -83,7 +83,7 @@
       "props": {
         "range": 6,
         "points": [
-          { "x": 1, "y": -4, "label": "Scheitel" },
+          { "x": 1, "y": -4, "label": { "de": "Scheitel", "fr": "Sommet" } },
           { "x": 0, "y": -3, "label": "q" }
         ]
       }
@@ -94,7 +94,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Merksatz", "expression": "q = y-Achsenabschnitt, x_s = -p/2" }
+          { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "q = y-Achsenabschnitt, x_s = -p/2", "fr": "q = ordonnée à l'origine, x_s = -p/2" } }
         ]
       }
     }

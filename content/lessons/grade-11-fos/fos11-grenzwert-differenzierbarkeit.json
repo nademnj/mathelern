@@ -2,32 +2,32 @@
   "slug": "fos11-grenzwert-differenzierbarkeit-ep1",
   "topicSlug": "fos11-grenzwert-differenzierbarkeit",
   "topicRef": "FOS11 2.1.1",
-  "title": "Grenzwert & Differenzierbarkeit",
+  "title": { "de": "Grenzwert & Differenzierbarkeit", "fr": "Limite et dérivabilité" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Ein Grenzwert beschreibt, welchem Wert sich eine Funktion annähert, wenn sich x einem bestimmten Wert nähert." },
-    { "beatId": "why", "narration": "Grenzwerte sind die Grundlage der Differenzialrechnung – ohne sie gäbe es keine Ableitung." },
-    { "beatId": "continuity", "narration": "Bei stetigen Funktionen wie Polynomen ist der Grenzwert einfach der Funktionswert an der Stelle – du setzt einfach ein." },
-    { "beatId": "example", "narration": "Der Grenzwert von x hoch 2 plus 1 für x gegen 3 ist 3 hoch 2 plus 1 gleich 10." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Bei stetigen Funktionen berechnest du Grenzwerte durch einfaches Einsetzen." }
+    { "beatId": "intro", "narration": { "de": "Ein Grenzwert beschreibt, welchem Wert sich eine Funktion annähert, wenn sich x einem bestimmten Wert nähert.", "fr": "Une limite décrit la valeur dont une fonction s'approche lorsque x se rapproche d'une valeur donnée." } },
+    { "beatId": "why", "narration": { "de": "Grenzwerte sind die Grundlage der Differenzialrechnung – ohne sie gäbe es keine Ableitung.", "fr": "Les limites sont la base du calcul différentiel – sans elles, il n'y aurait pas de dérivée." } },
+    { "beatId": "continuity", "narration": { "de": "Bei stetigen Funktionen wie Polynomen ist der Grenzwert einfach der Funktionswert an der Stelle – du setzt einfach ein.", "fr": "Pour les fonctions continues comme les polynômes, la limite est simplement la valeur de la fonction en ce point – tu n'as qu'à substituer." } },
+    { "beatId": "example", "narration": { "de": "Der Grenzwert von x hoch 2 plus 1 für x gegen 3 ist 3 hoch 2 plus 1 gleich 10.", "fr": "La limite de x au carré plus 1 lorsque x tend vers 3 est 3 au carré plus 1, soit 10." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Bei stetigen Funktionen berechnest du Grenzwerte durch einfaches Einsetzen.", "fr": "En résumé : pour les fonctions continues, tu calcules les limites par simple substitution." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Schreibweise", "expression": "lim (x → a) f(x)" }
+      { "label": { "de": "Schreibweise", "fr": "Notation" }, "expression": "lim (x → a) f(x)" }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Grundlage für", "expression": "Differenzialrechnung" }
+      { "label": { "de": "Grundlage für", "fr": "Base de" }, "expression": { "de": "Differenzialrechnung", "fr": "Calcul différentiel" } }
     ] } },
     { "beatId": "beat-continuity", "narrationRef": "continuity", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Bei stetigen Funktionen", "expression": "Grenzwert = Funktionswert" }
+      { "label": { "de": "Bei stetigen Funktionen", "fr": "Pour les fonctions continues" }, "expression": { "de": "Grenzwert = Funktionswert", "fr": "Limite = valeur de la fonction" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Aufgabe", "expression": "lim (x → 3) von (x² + 1)" },
-      { "label": "Einsetzen", "expression": "3² + 1 = 10" }
+      { "label": { "de": "Aufgabe", "fr": "Exercice" }, "expression": { "de": "lim (x → 3) von (x² + 1)", "fr": "lim (x → 3) de (x² + 1)" } },
+      { "label": { "de": "Einsetzen", "fr": "Substitution" }, "expression": "3² + 1 = 10" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Stetig → einfach einsetzen" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Stetig → einfach einsetzen", "fr": "Continue → substitution directe" } }
     ] } }
   ],
   "videoUrl": null

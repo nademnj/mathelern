@@ -2,36 +2,36 @@
   "slug": "fos11-absolute-relative-haeufigkeit-ep1",
   "topicSlug": "fos11-absolute-relative-haeufigkeit",
   "topicRef": "FOS11 3.2.1",
-  "title": "Absolute und relative Häufigkeit",
+  "title": { "de": "Absolute und relative Häufigkeit", "fr": "Fréquence absolue et relative" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Wenn du ein Zufallsexperiment mehrmals durchführst, kannst du mitzählen, wie oft ein Ereignis eintritt – das ist die absolute Häufigkeit." },
-    { "beatId": "absolute", "narration": "Die absolute Häufigkeit k ist einfach die Anzahl der Treffer bei n Versuchen – eine ganze Zahl, zum Beispiel k gleich 12 Treffer." },
-    { "beatId": "relative", "narration": "Die relative Häufigkeit h setzt die Treffer ins Verhältnis zur Gesamtzahl: h ist gleich k durch n. So kannst du Ergebnisse verschiedener Versuchsreihen vergleichen." },
-    { "beatId": "example", "narration": "Bei n gleich 20 Versuchen traten k gleich 5 Treffer auf. Die relative Häufigkeit ist dann h gleich 5 durch 20 gleich 0,25." },
-    { "beatId": "law", "narration": "Empirisches Gesetz der großen Zahlen: Je mehr Versuche du durchführst, desto mehr nähert sich die relative Häufigkeit der tatsächlichen Wahrscheinlichkeit des Ereignisses an." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Absolute Häufigkeit zählt, relative Häufigkeit h gleich k durch n vergleicht – und bei vielen Versuchen nähert sich h der Wahrscheinlichkeit an." }
+    { "beatId": "intro", "narration": { "de": "Wenn du ein Zufallsexperiment mehrmals durchführst, kannst du mitzählen, wie oft ein Ereignis eintritt – das ist die absolute Häufigkeit.", "fr": "Si tu réalises plusieurs fois une expérience aléatoire, tu peux compter combien de fois un événement se produit – c'est la fréquence absolue." } },
+    { "beatId": "absolute", "narration": { "de": "Die absolute Häufigkeit k ist einfach die Anzahl der Treffer bei n Versuchen – eine ganze Zahl, zum Beispiel k gleich 12 Treffer.", "fr": "La fréquence absolue k est simplement le nombre de succès pour n essais – un nombre entier, par exemple k égal 12 succès." } },
+    { "beatId": "relative", "narration": { "de": "Die relative Häufigkeit h setzt die Treffer ins Verhältnis zur Gesamtzahl: h ist gleich k durch n. So kannst du Ergebnisse verschiedener Versuchsreihen vergleichen.", "fr": "La fréquence relative h met les succès en rapport avec le nombre total : h est égal à k divisé par n. Ainsi, tu peux comparer les résultats de différentes séries d'essais." } },
+    { "beatId": "example", "narration": { "de": "Bei n gleich 20 Versuchen traten k gleich 5 Treffer auf. Die relative Häufigkeit ist dann h gleich 5 durch 20 gleich 0,25.", "fr": "Pour n égal 20 essais, k égal 5 succès sont apparus. La fréquence relative est alors h égal 5 divisé par 20, soit 0,25." } },
+    { "beatId": "law", "narration": { "de": "Empirisches Gesetz der großen Zahlen: Je mehr Versuche du durchführst, desto mehr nähert sich die relative Häufigkeit der tatsächlichen Wahrscheinlichkeit des Ereignisses an.", "fr": "Loi empirique des grands nombres : plus tu réalises d'essais, plus la fréquence relative se rapproche de la probabilité réelle de l'événement." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Absolute Häufigkeit zählt, relative Häufigkeit h gleich k durch n vergleicht – und bei vielen Versuchen nähert sich h der Wahrscheinlichkeit an.", "fr": "En résumé : la fréquence absolue compte, la fréquence relative h égal k divisé par n permet de comparer – et avec de nombreux essais, h se rapproche de la probabilité." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Idee", "expression": "mehrmals testen → Treffer zählen" }
+      { "label": { "de": "Idee", "fr": "Idée" }, "expression": { "de": "mehrmals testen → Treffer zählen", "fr": "tester plusieurs fois → compter les succès" } }
     ] } },
     { "beatId": "beat-absolute", "narrationRef": "absolute", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Absolute Häufigkeit", "expression": "k = Anzahl der Treffer bei n Versuchen" }
+      { "label": { "de": "Absolute Häufigkeit", "fr": "Fréquence absolue" }, "expression": { "de": "k = Anzahl der Treffer bei n Versuchen", "fr": "k = nombre de succès pour n essais" } }
     ] } },
     { "beatId": "beat-relative", "narrationRef": "relative", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Formel", "expression": "h = k / n" }
+      { "label": { "de": "Formel", "fr": "Formule" }, "expression": "h = k / n" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
       { "label": "n = 20, k = 5", "expression": "h = 5 / 20" },
-      { "label": "Ergebnis", "expression": "h = 0,25" }
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "h = 0,25" }
     ] } },
     { "beatId": "beat-law", "narrationRef": "law", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gesetz der großen Zahlen", "expression": "n groß → h ≈ P(Ereignis)" }
+      { "label": { "de": "Gesetz der großen Zahlen", "fr": "Loi des grands nombres" }, "expression": { "de": "n groß → h ≈ P(Ereignis)", "fr": "n grand → h ≈ P(événement)" } }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "h = k / n" }
+      { "label": { "de": "Merksatz", "fr": "Résumé" }, "expression": "h = k / n" }
     ] } }
   ],
   "videoUrl": null

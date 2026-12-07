@@ -2,39 +2,39 @@
   "slug": "fos11-ableitungsregeln-ep1",
   "topicSlug": "fos11-ableitungsregeln",
   "topicRef": "FOS11 2.1.2",
-  "title": "Ableitungsregeln für ganzrationale Funktionen",
+  "title": { "de": "Ableitungsregeln für ganzrationale Funktionen", "fr": "Règles de dérivation pour les fonctions polynômes" },
   "episodeNumber": 1,
   "estimatedMinutes": 5,
   "script": [
-    { "beatId": "intro", "narration": "Um ganzrationale Funktionen wie Polynome dritten oder höheren Grades abzuleiten, brauchst du ein paar feste Regeln – dann geht die Ableitung ganz ohne Grenzwertbildung." },
-    { "beatId": "powerRule", "narration": "Die Potenzregel: Die Ableitung von x hoch n ist n mal x hoch (n minus 1). Du schreibst den Exponenten als Faktor vor die Variable und zählst ihn um eins herunter." },
-    { "beatId": "factorSumRule", "narration": "Die Faktorregel: Ein konstanter Vorfaktor bleibt beim Ableiten einfach stehen. Die Summenregel: Du leitest eine Summe ab, indem du jeden Summanden einzeln ableitest. Und: Die Ableitung einer Konstante ist immer 0, denn eine Konstante hat keine Steigung." },
-    { "beatId": "example", "narration": "Beispiel: Für f(x) gleich 2x hoch 3 plus 3x hoch 2 minus 4x plus 5 leitest du jeden Summanden einzeln ab: f'(x) gleich 6x hoch 2 plus 6x minus 4. Die Konstante 5 fällt weg." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Potenzregel, Faktorregel, Summenregel und Konstante ableiten gleich 0 – mit diesen vier Regeln leitest du jede ganzrationale Funktion gliedweise ab." }
+    { "beatId": "intro", "narration": { "de": "Um ganzrationale Funktionen wie Polynome dritten oder höheren Grades abzuleiten, brauchst du ein paar feste Regeln – dann geht die Ableitung ganz ohne Grenzwertbildung.", "fr": "Pour dériver des fonctions polynômes de degré trois ou plus, tu as besoin de quelques règles fixes – la dérivation se fait alors sans passer par le calcul d'une limite." } },
+    { "beatId": "powerRule", "narration": { "de": "Die Potenzregel: Die Ableitung von x hoch n ist n mal x hoch (n minus 1). Du schreibst den Exponenten als Faktor vor die Variable und zählst ihn um eins herunter.", "fr": "La règle de la puissance : la dérivée de x puissance n est n fois x puissance (n moins 1). Tu écris l'exposant comme facteur devant la variable et tu le diminues de un." } },
+    { "beatId": "factorSumRule", "narration": { "de": "Die Faktorregel: Ein konstanter Vorfaktor bleibt beim Ableiten einfach stehen. Die Summenregel: Du leitest eine Summe ab, indem du jeden Summanden einzeln ableitest. Und: Die Ableitung einer Konstante ist immer 0, denn eine Konstante hat keine Steigung.", "fr": "La règle du facteur : un facteur constant reste simplement inchangé lors de la dérivation. La règle de la somme : tu dérives une somme en dérivant chaque terme séparément. Et : la dérivée d'une constante est toujours 0, car une constante n'a pas de pente." } },
+    { "beatId": "example", "narration": { "de": "Beispiel: Für f(x) gleich 2x hoch 3 plus 3x hoch 2 minus 4x plus 5 leitest du jeden Summanden einzeln ab: f'(x) gleich 6x hoch 2 plus 6x minus 4. Die Konstante 5 fällt weg.", "fr": "Exemple : pour f(x) égal à 2x au cube plus 3x au carré moins 4x plus 5, tu dérives chaque terme séparément : f'(x) égal à 6x au carré plus 6x moins 4. La constante 5 disparaît." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Potenzregel, Faktorregel, Summenregel und Konstante ableiten gleich 0 – mit diesen vier Regeln leitest du jede ganzrationale Funktion gliedweise ab.", "fr": "En résumé : règle de la puissance, règle du facteur, règle de la somme et dérivée d'une constante égale à 0 – avec ces quatre règles, tu dérives terme par terme toute fonction polynôme." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "LessonIntroViz", "props": {
       "phase": "why",
-      "heading": "Warum feste Ableitungsregeln?",
-      "body": "Statt jedes Mal den Grenzwert des Differenzenquotienten zu bilden, leitest du ganzrationale Funktionen mit festen Regeln direkt und schnell ab.",
-      "items": ["Potenzregel", "Faktorregel", "Summenregel", "Ableitung einer Konstante = 0"]
+      "heading": { "de": "Warum feste Ableitungsregeln?", "fr": "Pourquoi des règles de dérivation fixes ?" },
+      "body": { "de": "Statt jedes Mal den Grenzwert des Differenzenquotienten zu bilden, leitest du ganzrationale Funktionen mit festen Regeln direkt und schnell ab.", "fr": "Au lieu de calculer chaque fois la limite du taux de variation, tu dérives les fonctions polynômes directement et rapidement grâce à des règles fixes." },
+      "items": { "de": ["Potenzregel", "Faktorregel", "Summenregel", "Ableitung einer Konstante = 0"], "fr": ["Règle de la puissance", "Règle du facteur", "Règle de la somme", "Dérivée d'une constante = 0"] }
     } },
     { "beatId": "beat-powerRule", "narrationRef": "powerRule", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Potenzregel", "expression": "d/dx(xⁿ) = n·xⁿ⁻¹" },
-      { "label": "Beispiel", "expression": "d/dx(x³) = 3x²" }
+      { "label": { "de": "Potenzregel", "fr": "Règle de la puissance" }, "expression": "d/dx(xⁿ) = n·xⁿ⁻¹" },
+      { "label": { "de": "Beispiel", "fr": "Exemple" }, "expression": "d/dx(x³) = 3x²" }
     ] } },
     { "beatId": "beat-factorSumRule", "narrationRef": "factorSumRule", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Faktorregel", "expression": "d/dx(a·xⁿ) = a·n·xⁿ⁻¹" },
-      { "label": "Summenregel", "expression": "(u(x) + v(x))' = u'(x) + v'(x)" },
-      { "label": "Konstante", "expression": "(konstant)' = 0" }
+      { "label": { "de": "Faktorregel", "fr": "Règle du facteur" }, "expression": "d/dx(a·xⁿ) = a·n·xⁿ⁻¹" },
+      { "label": { "de": "Summenregel", "fr": "Règle de la somme" }, "expression": "(u(x) + v(x))' = u'(x) + v'(x)" },
+      { "label": { "de": "Konstante", "fr": "Constante" }, "expression": { "de": "(konstant)' = 0", "fr": "(constante)' = 0" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Funktion", "expression": "f(x) = 2x³ + 3x² - 4x + 5" },
-      { "label": "Gliedweise ableiten", "expression": "f'(x) = 6x² + 6x - 4 + 0" },
-      { "label": "Ergebnis", "expression": "f'(x) = 6x² + 6x - 4" }
+      { "label": { "de": "Funktion", "fr": "Fonction" }, "expression": "f(x) = 2x³ + 3x² - 4x + 5" },
+      { "label": { "de": "Gliedweise ableiten", "fr": "Dérivation terme par terme" }, "expression": "f'(x) = 6x² + 6x - 4 + 0" },
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "f'(x) = 6x² + 6x - 4" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Potenzregel + Faktorregel + Summenregel, Konstante → 0" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Potenzregel + Faktorregel + Summenregel, Konstante → 0", "fr": "Règle de la puissance + règle du facteur + règle de la somme, constante → 0" } }
     ] } }
   ],
   "videoUrl": null

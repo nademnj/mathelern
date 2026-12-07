@@ -2,16 +2,16 @@
   "slug": "fos11-lineare-funktionen-schnittpunkte-ep1",
   "topicSlug": "fos11-lineare-funktionen-schnittpunkte",
   "topicRef": "FOS11 1.2.2",
-  "title": "Lineare Funktionen: Schnittpunkte",
+  "title": { "de": "Lineare Funktionen: Schnittpunkte", "fr": "Fonctions affines : points d'intersection" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro_why", "narration": "Zwei Geraden schneiden sich in genau einem Punkt, wenn sie unterschiedliche Steigungen haben. Diesen Schnittpunkt zu berechnen, brauchst du zum Beispiel, um zu bestimmen, wann zwei Angebote gleich teuer sind." },
-    { "beatId": "method", "narration": "Um den Schnittpunkt zu finden, setzt du die beiden Funktionsgleichungen gleich und löst nach x auf. Danach setzt du das Ergebnis in eine der beiden Gleichungen ein, um y zu berechnen." },
-    { "beatId": "example_setup", "narration": "Gegeben sind die Geraden y gleich 2x plus 1 und y gleich minus 1x plus 7. Wir setzen beide Terme gleich." },
-    { "beatId": "example_solve", "narration": "2x plus 1 gleich minus x plus 7 ergibt 3x gleich 6, also x gleich 2. Eingesetzt in die erste Gleichung ergibt y gleich 2 mal 2 plus 1, also y gleich 5." },
-    { "beatId": "example_point", "narration": "Der Schnittpunkt der beiden Geraden liegt also bei S(2|5)." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Gleichsetzen, nach x auflösen, dann y berechnen – fertig ist der Schnittpunkt." }
+    { "beatId": "intro_why", "narration": { "de": "Zwei Geraden schneiden sich in genau einem Punkt, wenn sie unterschiedliche Steigungen haben. Diesen Schnittpunkt zu berechnen, brauchst du zum Beispiel, um zu bestimmen, wann zwei Angebote gleich teuer sind.", "fr": "Deux droites se coupent en exactement un point si elles ont des pentes différentes. Calculer ce point d'intersection te sert par exemple à déterminer quand deux offres coûtent le même prix." } },
+    { "beatId": "method", "narration": { "de": "Um den Schnittpunkt zu finden, setzt du die beiden Funktionsgleichungen gleich und löst nach x auf. Danach setzt du das Ergebnis in eine der beiden Gleichungen ein, um y zu berechnen.", "fr": "Pour trouver le point d'intersection, tu égalises les deux équations de fonction et tu résous pour x. Ensuite, tu remplaces x par ce résultat dans l'une des deux équations pour calculer y." } },
+    { "beatId": "example_setup", "narration": { "de": "Gegeben sind die Geraden y gleich 2x plus 1 und y gleich minus 1x plus 7. Wir setzen beide Terme gleich.", "fr": "On donne les droites y égal à 2x plus 1 et y égal à moins 1x plus 7. On égalise les deux expressions." } },
+    { "beatId": "example_solve", "narration": { "de": "2x plus 1 gleich minus x plus 7 ergibt 3x gleich 6, also x gleich 2. Eingesetzt in die erste Gleichung ergibt y gleich 2 mal 2 plus 1, also y gleich 5.", "fr": "2x plus 1 égal à moins x plus 7 donne 3x égal à 6, donc x égal à 2. En remplaçant dans la première équation, on obtient y égal à 2 fois 2 plus 1, soit y égal à 5." } },
+    { "beatId": "example_point", "narration": { "de": "Der Schnittpunkt der beiden Geraden liegt also bei S(2|5).", "fr": "Le point d'intersection des deux droites se trouve donc en S(2|5)." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Gleichsetzen, nach x auflösen, dann y berechnen – fertig ist der Schnittpunkt.", "fr": "En résumé : égaliser, résoudre pour x, puis calculer y – le point d'intersection est trouvé." } }
   ],
   "storyboard": [
     {
@@ -20,8 +20,8 @@
       "component": "LessonIntroViz",
       "props": {
         "phase": "why",
-        "heading": "Warum lernen wir das?",
-        "body": "Der Schnittpunkt zweier Geraden zeigt, wann zwei linear wachsende Größen – etwa zwei Tarife oder Angebote – gleich groß sind."
+        "heading": { "de": "Warum lernen wir das?", "fr": "Pourquoi apprend-on cela ?" },
+        "body": { "de": "Der Schnittpunkt zweier Geraden zeigt, wann zwei linear wachsende Größen – etwa zwei Tarife oder Angebote – gleich groß sind.", "fr": "Le point d'intersection de deux droites montre à quel moment deux grandeurs qui croissent de façon linéaire – par exemple deux tarifs ou offres – sont égales." }
       }
     },
     {
@@ -30,9 +30,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Schritt 1", "expression": "Geraden gleichsetzen: m₁x + t₁ = m₂x + t₂" },
-          { "label": "Schritt 2", "expression": "Nach x auflösen" },
-          { "label": "Schritt 3", "expression": "x in eine Gleichung einsetzen, um y zu erhalten" }
+          { "label": { "de": "Schritt 1", "fr": "Étape 1" }, "expression": { "de": "Geraden gleichsetzen: m₁x + t₁ = m₂x + t₂", "fr": "Égaliser les droites : m₁x + t₁ = m₂x + t₂" } },
+          { "label": { "de": "Schritt 2", "fr": "Étape 2" }, "expression": { "de": "Nach x auflösen", "fr": "Résoudre pour x" } },
+          { "label": { "de": "Schritt 3", "fr": "Étape 3" }, "expression": { "de": "x in eine Gleichung einsetzen, um y zu erhalten", "fr": "Remplacer x dans une équation pour obtenir y" } }
         ]
       }
     },
@@ -42,8 +42,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Geraden", "expression": "y = 2x + 1 und y = -1x + 7" },
-          { "label": "Gleichsetzen", "expression": "2x + 1 = -x + 7" }
+          { "label": { "de": "Geraden", "fr": "Droites" }, "expression": { "de": "y = 2x + 1 und y = -1x + 7", "fr": "y = 2x + 1 et y = -1x + 7" } },
+          { "label": { "de": "Gleichsetzen", "fr": "Égalisation" }, "expression": "2x + 1 = -x + 7" }
         ]
       }
     },
@@ -53,9 +53,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Zusammenfassen", "expression": "3x = 6" },
-          { "label": "x-Koordinate", "expression": "x = 2" },
-          { "label": "y-Koordinate", "expression": "y = 2 · 2 + 1 = 5" }
+          { "label": { "de": "Zusammenfassen", "fr": "Simplification" }, "expression": "3x = 6" },
+          { "label": { "de": "x-Koordinate", "fr": "Coordonnée x" }, "expression": "x = 2" },
+          { "label": { "de": "y-Koordinate", "fr": "Coordonnée y" }, "expression": "y = 2 · 2 + 1 = 5" }
         ]
       }
     },
@@ -76,7 +76,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Merksatz", "expression": "Gleichsetzen → x berechnen → y berechnen" }
+          { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "Gleichsetzen → x berechnen → y berechnen", "fr": "Égaliser → calculer x → calculer y" } }
         ]
       }
     }

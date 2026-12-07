@@ -2,17 +2,17 @@
   "slug": "fos11-lineare-funktionen-graphen-ep1",
   "topicSlug": "fos11-lineare-funktionen-graphen",
   "topicRef": "FOS11 1.2.1",
-  "title": "Lineare Funktionen: Gleichungen und Graphen",
+  "title": { "de": "Lineare Funktionen: Gleichungen und Graphen", "fr": "Fonctions affines : équations et représentations graphiques" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro_realworld", "narration": "Lineare Funktionen begegnen dir ständig: Ein Taxitarif mit Grundgebühr plus Preis pro Kilometer ist linear – jeder zusätzliche Kilometer kostet gleich viel." },
-    { "beatId": "properties", "narration": "Eine lineare Funktion y gleich m mal x plus t hat zwei Kennzahlen: die Steigung m, also wie steil die Gerade ist, und den y-Achsenabschnitt t, also wo sie die y-Achse schneidet." },
-    { "beatId": "evaluate", "narration": "Um einen y-Wert zu berechnen, setzt du den x-Wert einfach in die Funktionsgleichung ein." },
-    { "beatId": "example", "narration": "Für y gleich 2x plus 1 berechnen wir y für x gleich 3: 2 mal 3 plus 1 ergibt 7." },
-    { "beatId": "xaxis", "narration": "Die Gerade schneidet die x-Achse dort, wo y gleich 0 ist. Das nennt man die Nullstelle der linearen Funktion." },
-    { "beatId": "visual", "narration": "Im Koordinatensystem erkennst du die Steigung daran, wie steil die Gerade verläuft, und den y-Achsenabschnitt am Schnittpunkt mit der y-Achse." },
-    { "beatId": "recap", "narration": "Zusammengefasst: y gleich m mal x plus t – m ist die Steigung, t der y-Achsenabschnitt. Werte berechnest du durch Einsetzen." }
+    { "beatId": "intro_realworld", "narration": { "de": "Lineare Funktionen begegnen dir ständig: Ein Taxitarif mit Grundgebühr plus Preis pro Kilometer ist linear – jeder zusätzliche Kilometer kostet gleich viel.", "fr": "Les fonctions affines sont partout autour de toi : un tarif de taxi avec une prise en charge fixe plus un prix par kilomètre est affine – chaque kilomètre supplémentaire coûte le même prix." } },
+    { "beatId": "properties", "narration": { "de": "Eine lineare Funktion y gleich m mal x plus t hat zwei Kennzahlen: die Steigung m, also wie steil die Gerade ist, und den y-Achsenabschnitt t, also wo sie die y-Achse schneidet.", "fr": "Une fonction affine y égal à m fois x plus t possède deux caractéristiques : la pente m, c'est-à-dire la raideur de la droite, et l'ordonnée à l'origine t, c'est-à-dire le point où elle coupe l'axe des ordonnées." } },
+    { "beatId": "evaluate", "narration": { "de": "Um einen y-Wert zu berechnen, setzt du den x-Wert einfach in die Funktionsgleichung ein.", "fr": "Pour calculer une valeur de y, il suffit de remplacer x par sa valeur dans l'équation de la fonction." } },
+    { "beatId": "example", "narration": { "de": "Für y gleich 2x plus 1 berechnen wir y für x gleich 3: 2 mal 3 plus 1 ergibt 7.", "fr": "Pour y égal à 2x plus 1, calculons y pour x égal à 3 : 2 fois 3 plus 1 donne 7." } },
+    { "beatId": "xaxis", "narration": { "de": "Die Gerade schneidet die x-Achse dort, wo y gleich 0 ist. Das nennt man die Nullstelle der linearen Funktion.", "fr": "La droite coupe l'axe des abscisses là où y est égal à 0. On appelle cela le zéro de la fonction affine." } },
+    { "beatId": "visual", "narration": { "de": "Im Koordinatensystem erkennst du die Steigung daran, wie steil die Gerade verläuft, und den y-Achsenabschnitt am Schnittpunkt mit der y-Achse.", "fr": "Dans le repère, tu reconnais la pente à la raideur de la droite, et l'ordonnée à l'origine au point où elle coupe l'axe des ordonnées." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: y gleich m mal x plus t – m ist die Steigung, t der y-Achsenabschnitt. Werte berechnest du durch Einsetzen.", "fr": "En résumé : y égal à m fois x plus t – m est la pente, t l'ordonnée à l'origine. Tu calcules les valeurs en remplaçant x." } }
   ],
   "storyboard": [
     {
@@ -21,12 +21,19 @@
       "component": "LessonIntroViz",
       "props": {
         "phase": "realWorld",
-        "heading": "Wo begegnet dir das im echten Leben?",
-        "items": [
-          "🚕 Taxitarif: Grundgebühr + Preis pro Kilometer",
-          "📱 Handyvertrag: Grundgebühr + Preis pro Minute",
-          "💧 Wasserrechnung: Grundpreis + Preis pro Kubikmeter"
-        ]
+        "heading": { "de": "Wo begegnet dir das im echten Leben?", "fr": "Où rencontres-tu cela dans la vie réelle ?" },
+        "items": {
+          "de": [
+            "🚕 Taxitarif: Grundgebühr + Preis pro Kilometer",
+            "📱 Handyvertrag: Grundgebühr + Preis pro Minute",
+            "💧 Wasserrechnung: Grundpreis + Preis pro Kubikmeter"
+          ],
+          "fr": [
+            "🚕 Tarif de taxi : prise en charge + prix par kilomètre",
+            "📱 Forfait téléphonique : abonnement de base + prix par minute",
+            "💧 Facture d'eau : prix de base + prix par mètre cube"
+          ]
+        }
       }
     },
     {
@@ -35,9 +42,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Funktionsgleichung", "expression": "y = m · x + t" },
-          { "label": "Steigung", "expression": "m: wie steil die Gerade ist" },
-          { "label": "y-Achsenabschnitt", "expression": "t: Schnittpunkt mit der y-Achse" }
+          { "label": { "de": "Funktionsgleichung", "fr": "Équation de la fonction" }, "expression": "y = m · x + t" },
+          { "label": { "de": "Steigung", "fr": "Pente" }, "expression": { "de": "m: wie steil die Gerade ist", "fr": "m : la raideur de la droite" } },
+          { "label": { "de": "y-Achsenabschnitt", "fr": "Ordonnée à l'origine" }, "expression": { "de": "t: Schnittpunkt mit der y-Achse", "fr": "t : point d'intersection avec l'axe des ordonnées" } }
         ]
       }
     },
@@ -47,7 +54,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Regel", "expression": "y berechnen: x-Wert einsetzen" }
+          { "label": { "de": "Regel", "fr": "Règle" }, "expression": { "de": "y berechnen: x-Wert einsetzen", "fr": "Calculer y : remplacer par la valeur de x" } }
         ]
       }
     },
@@ -57,9 +64,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Funktionsgleichung", "expression": "y = 2x + 1" },
-          { "label": "Einsetzen", "expression": "y = 2 · 3 + 1" },
-          { "label": "Ergebnis", "expression": "y = 7" }
+          { "label": { "de": "Funktionsgleichung", "fr": "Équation de la fonction" }, "expression": "y = 2x + 1" },
+          { "label": { "de": "Einsetzen", "fr": "Remplacement" }, "expression": "y = 2 · 3 + 1" },
+          { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "y = 7" }
         ]
       }
     },
@@ -69,8 +76,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Bedingung", "expression": "y = 0" },
-          { "label": "Beispiel", "expression": "0 = 2x - 4 → x = 2" }
+          { "label": { "de": "Bedingung", "fr": "Condition" }, "expression": "y = 0" },
+          { "label": { "de": "Beispiel", "fr": "Exemple" }, "expression": "0 = 2x - 4 → x = 2" }
         ]
       }
     },
@@ -92,7 +99,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Merksatz", "expression": "y = m·x + t: m = Steigung, t = y-Achsenabschnitt" }
+          { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "y = m·x + t: m = Steigung, t = y-Achsenabschnitt", "fr": "y = m·x + t : m = pente, t = ordonnée à l'origine" } }
         ]
       }
     }

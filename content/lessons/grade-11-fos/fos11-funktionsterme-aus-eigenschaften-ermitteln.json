@@ -2,33 +2,33 @@
   "slug": "fos11-funktionsterme-aus-eigenschaften-ermitteln-ep1",
   "topicSlug": "fos11-funktionsterme-aus-eigenschaften-ermitteln",
   "topicRef": "FOS11 1.3.5",
-  "title": "Funktionsterm aus Eigenschaften ermitteln",
+  "title": { "de": "Funktionsterm aus Eigenschaften ermitteln", "fr": "Déterminer un terme de fonction à partir de propriétés" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Kennst du die Nullstellen einer quadratischen Funktion, kannst du daraus die komplette Funktionsgleichung rekonstruieren." },
-    { "beatId": "why", "narration": "Das ist nützlich, wenn du aus einer Beschreibung – zum Beispiel 'die Funktion hat Nullstellen bei 2 und 5' – die konkrete Formel bauen musst." },
-    { "beatId": "method", "narration": "Der Ansatz: y gleich (x minus x1) mal (x minus x2), dann ausmultiplizieren, um Normalform zu erhalten." },
-    { "beatId": "example", "narration": "Bei Nullstellen x1 gleich -2 und x2 gleich 3: y gleich (x+2)(x-3) gleich x hoch 2 minus x minus 6." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Aus den Nullstellen baust du den Funktionsterm als Produktform und multiplizierst aus." }
+    { "beatId": "intro", "narration": { "de": "Kennst du die Nullstellen einer quadratischen Funktion, kannst du daraus die komplette Funktionsgleichung rekonstruieren.", "fr": "Si tu connais les racines d'une fonction du second degré, tu peux en reconstruire l'équation complète." } },
+    { "beatId": "why", "narration": { "de": "Das ist nützlich, wenn du aus einer Beschreibung – zum Beispiel 'die Funktion hat Nullstellen bei 2 und 5' – die konkrete Formel bauen musst.", "fr": "C'est utile lorsque tu dois construire la formule concrète à partir d'une description – par exemple « la fonction a des racines en 2 et 5 »." } },
+    { "beatId": "method", "narration": { "de": "Der Ansatz: y gleich (x minus x1) mal (x minus x2), dann ausmultiplizieren, um Normalform zu erhalten.", "fr": "La démarche : y égal (x moins x1) fois (x moins x2), puis développer pour obtenir la forme normale." } },
+    { "beatId": "example", "narration": { "de": "Bei Nullstellen x1 gleich -2 und x2 gleich 3: y gleich (x+2)(x-3) gleich x hoch 2 minus x minus 6.", "fr": "Pour des racines x1 égal -2 et x2 égal 3 : y égal (x+2)(x-3) égal x au carré moins x moins 6." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Aus den Nullstellen baust du den Funktionsterm als Produktform und multiplizierst aus.", "fr": "En résumé : à partir des racines, tu construis le terme de la fonction sous forme de produit, puis tu développes." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gegeben", "expression": "Nullstellen x₁, x₂" }
+      { "label": { "de": "Gegeben", "fr": "Donné" }, "expression": { "de": "Nullstellen x₁, x₂", "fr": "Racines x₁, x₂" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Aus Beschreibung die Formel rekonstruieren" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "Aus Beschreibung die Formel rekonstruieren", "fr": "Reconstruire la formule à partir d'une description" } }
     ] } },
     { "beatId": "beat-method", "narrationRef": "method", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Ansatz", "expression": "y = (x - x₁)(x - x₂)" }
+      { "label": { "de": "Ansatz", "fr": "Démarche" }, "expression": "y = (x - x₁)(x - x₂)" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Nullstellen", "expression": "x₁ = -2, x₂ = 3" },
-      { "label": "Ansatz", "expression": "y = (x + 2)(x - 3)" },
-      { "label": "Ausmultipliziert", "expression": "y = x² - x - 6" }
+      { "label": { "de": "Nullstellen", "fr": "Racines" }, "expression": "x₁ = -2, x₂ = 3" },
+      { "label": { "de": "Ansatz", "fr": "Démarche" }, "expression": "y = (x + 2)(x - 3)" },
+      { "label": { "de": "Ausmultipliziert", "fr": "Développé" }, "expression": "y = x² - x - 6" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "y = (x - x₁)(x - x₂) ausmultiplizieren" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "y = (x - x₁)(x - x₂) ausmultiplizieren", "fr": "y = (x - x₁)(x - x₂) développer" } }
     ] } }
   ],
   "videoUrl": null

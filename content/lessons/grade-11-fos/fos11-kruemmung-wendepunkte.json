@@ -2,36 +2,36 @@
   "slug": "fos11-kruemmung-wendepunkte-ep1",
   "topicSlug": "fos11-kruemmung-wendepunkte",
   "topicRef": "FOS11 2.2.2",
-  "title": "Krümmungsverhalten und Wendepunkte",
+  "title": { "de": "Krümmungsverhalten und Wendepunkte", "fr": "Comportement de courbure et points d'inflexion" },
   "episodeNumber": 1,
   "estimatedMinutes": 5,
   "script": [
-    { "beatId": "intro", "narration": "Die zweite Ableitung f''(x) beschreibt die Krümmung des Graphen: Ist f''(x) größer als 0, ist der Graph linksgekrümmt (konvex). Ist f''(x) kleiner als 0, ist er rechtsgekrümmt (konkav)." },
-    { "beatId": "why", "narration": "Genau dort, wo sich die Krümmung ändert – also das Vorzeichen von f'' wechselt – liegt ein Wendepunkt. Der Graph wechselt von einer Linkskurve in eine Rechtskurve oder umgekehrt." },
-    { "beatId": "method", "narration": "Notwendige Bedingung für einen Wendepunkt: f''(x) gleich 0. Anschließend prüfst du, ob sich das Vorzeichen von f'' tatsächlich ändert." },
-    { "beatId": "example", "narration": "Beispiel: f''(x) gleich 6x minus 12. Nullsetzen ergibt 6x minus 12 gleich 0, also x gleich 2. Für x kleiner 2 ist f'' negativ – rechtsgekrümmt. Für x größer 2 ist f'' positiv – linksgekrümmt. Bei x gleich 2 liegt also ein Wendepunkt." },
-    { "beatId": "recap", "narration": "Zusammengefasst: f''(x) gleich 0 liefert die Wendestelle, der Vorzeichenwechsel von f'' bestätigt den Wendepunkt und zeigt, wie sich die Krümmung ändert." }
+    { "beatId": "intro", "narration": { "de": "Die zweite Ableitung f''(x) beschreibt die Krümmung des Graphen: Ist f''(x) größer als 0, ist der Graph linksgekrümmt (konvex). Ist f''(x) kleiner als 0, ist er rechtsgekrümmt (konkav).", "fr": "La dérivée seconde f''(x) décrit la courbure de la courbe : si f''(x) est supérieure à 0, la courbe est convexe (courbée vers la gauche). Si f''(x) est inférieure à 0, elle est concave (courbée vers la droite)." } },
+    { "beatId": "why", "narration": { "de": "Genau dort, wo sich die Krümmung ändert – also das Vorzeichen von f'' wechselt – liegt ein Wendepunkt. Der Graph wechselt von einer Linkskurve in eine Rechtskurve oder umgekehrt.", "fr": "C'est précisément là où la courbure change – c'est-à-dire là où le signe de f'' change – que se trouve un point d'inflexion. La courbe passe d'une courbure vers la gauche à une courbure vers la droite, ou inversement." } },
+    { "beatId": "method", "narration": { "de": "Notwendige Bedingung für einen Wendepunkt: f''(x) gleich 0. Anschließend prüfst du, ob sich das Vorzeichen von f'' tatsächlich ändert.", "fr": "Condition nécessaire pour un point d'inflexion : f''(x) égal à 0. Tu vérifies ensuite si le signe de f'' change réellement." } },
+    { "beatId": "example", "narration": { "de": "Beispiel: f''(x) gleich 6x minus 12. Nullsetzen ergibt 6x minus 12 gleich 0, also x gleich 2. Für x kleiner 2 ist f'' negativ – rechtsgekrümmt. Für x größer 2 ist f'' positiv – linksgekrümmt. Bei x gleich 2 liegt also ein Wendepunkt.", "fr": "Exemple : f''(x) égal à 6x moins 12. En posant l'expression égale à zéro, on obtient 6x moins 12 égal à 0, donc x égal à 2. Pour x inférieur à 2, f'' est négative – la courbe est concave. Pour x supérieur à 2, f'' est positive – la courbe est convexe. En x égal à 2 se trouve donc un point d'inflexion." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: f''(x) gleich 0 liefert die Wendestelle, der Vorzeichenwechsel von f'' bestätigt den Wendepunkt und zeigt, wie sich die Krümmung ändert.", "fr": "En résumé : f''(x) égal à 0 donne l'abscisse du point d'inflexion potentiel, et le changement de signe de f'' confirme le point d'inflexion et montre comment la courbure change." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "f''(x) > 0", "expression": "linksgekrümmt (konvex)" },
-      { "label": "f''(x) < 0", "expression": "rechtsgekrümmt (konkav)" }
+      { "label": "f''(x) > 0", "expression": { "de": "linksgekrümmt (konvex)", "fr": "convexe (courbée vers la gauche)" } },
+      { "label": "f''(x) < 0", "expression": { "de": "rechtsgekrümmt (konkav)", "fr": "concave (courbée vers la droite)" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Wendepunkt", "expression": "Vorzeichenwechsel von f'' → Krümmungswechsel" }
+      { "label": { "de": "Wendepunkt", "fr": "Point d'inflexion" }, "expression": { "de": "Vorzeichenwechsel von f'' → Krümmungswechsel", "fr": "Changement de signe de f'' → changement de courbure" } }
     ] } },
     { "beatId": "beat-method", "narrationRef": "method", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Notwendige Bedingung", "expression": "f''(x) = 0" },
-      { "label": "Hinreichend", "expression": "Vorzeichenwechsel von f'' an dieser Stelle prüfen" }
+      { "label": { "de": "Notwendige Bedingung", "fr": "Condition nécessaire" }, "expression": "f''(x) = 0" },
+      { "label": { "de": "Hinreichend", "fr": "Condition suffisante" }, "expression": { "de": "Vorzeichenwechsel von f'' an dieser Stelle prüfen", "fr": "Vérifier le changement de signe de f'' à cet endroit" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Zweite Ableitung", "expression": "f''(x) = 6x - 12" },
-      { "label": "Nullsetzen", "expression": "6x - 12 = 0 → x = 2" },
-      { "label": "x < 2", "expression": "f''(x) < 0 → rechtsgekrümmt" },
-      { "label": "x > 2", "expression": "f''(x) > 0 → linksgekrümmt" }
+      { "label": { "de": "Zweite Ableitung", "fr": "Dérivée seconde" }, "expression": "f''(x) = 6x - 12" },
+      { "label": { "de": "Nullsetzen", "fr": "Mise à zéro" }, "expression": "6x - 12 = 0 → x = 2" },
+      { "label": "x < 2", "expression": { "de": "f''(x) < 0 → rechtsgekrümmt", "fr": "f''(x) < 0 → concave" } },
+      { "label": "x > 2", "expression": { "de": "f''(x) > 0 → linksgekrümmt", "fr": "f''(x) > 0 → convexe" } }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "f''(x) = 0 und Vorzeichenwechsel → Wendepunkt" }
+      { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "f''(x) = 0 und Vorzeichenwechsel → Wendepunkt", "fr": "f''(x) = 0 et changement de signe → point d'inflexion" } }
     ] } }
   ],
   "videoUrl": null

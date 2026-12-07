@@ -2,42 +2,42 @@
   "slug": "fos11-scheitelpunktform-allgemeine-form-ep1",
   "topicSlug": "fos11-scheitelpunktform-allgemeine-form",
   "topicRef": "FOS11 1.3.2",
-  "title": "Scheitelpunktform und allgemeine Form",
+  "title": { "de": "Scheitelpunktform und allgemeine Form", "fr": "Forme canonique et forme générale" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Eine quadratische Funktion lässt sich auf zwei Arten aufschreiben: in der allgemeinen Form y = x² + px + q, oder in der Scheitelpunktform y = (x - d)² + e." },
-    { "beatId": "why", "narration": "Die Scheitelpunktform verrät dir sofort den Scheitelpunkt S(d|e), ohne dass du erst eine Formel anwenden musst – das macht sie besonders praktisch beim Skizzieren." },
-    { "beatId": "formula", "narration": "Um von der allgemeinen Form in die Scheitelpunktform zu wechseln, berechnest du d = -p/2 und e, indem du d in die Funktionsgleichung einsetzt." },
-    { "beatId": "example", "narration": "Bei y = x² - 4x + 1 ist d = -(-4)/2 = 2. Eingesetzt: e = 2² - 4·2 + 1 = 4 - 8 + 1 = -3. Die Scheitelpunktform lautet also y = (x - 2)² - 3." },
-    { "beatId": "backward", "narration": "Den umgekehrten Weg gehst du genauso: Eine Scheitelpunktform (x - d)² + e multiplizierst du einfach aus (binomische Formel), um wieder die allgemeine Form zu erhalten." },
-    { "beatId": "recap", "narration": "Zusammengefasst: d = -p/2, e ist der Funktionswert an der Stelle d, und der Scheitelpunkt steht direkt als S(d|e) in der Scheitelpunktform." }
+    { "beatId": "intro", "narration": { "de": "Eine quadratische Funktion lässt sich auf zwei Arten aufschreiben: in der allgemeinen Form y = x² + px + q, oder in der Scheitelpunktform y = (x - d)² + e.", "fr": "Une fonction quadratique peut s'écrire de deux façons : sous forme générale y = x² + px + q, ou sous forme canonique y = (x - d)² + e." } },
+    { "beatId": "why", "narration": { "de": "Die Scheitelpunktform verrät dir sofort den Scheitelpunkt S(d|e), ohne dass du erst eine Formel anwenden musst – das macht sie besonders praktisch beim Skizzieren.", "fr": "La forme canonique te révèle immédiatement le sommet S(d|e), sans avoir à appliquer une formule au préalable – ce qui la rend particulièrement pratique pour tracer le graphique." } },
+    { "beatId": "formula", "narration": { "de": "Um von der allgemeinen Form in die Scheitelpunktform zu wechseln, berechnest du d = -p/2 und e, indem du d in die Funktionsgleichung einsetzt.", "fr": "Pour passer de la forme générale à la forme canonique, tu calcules d = -p/2 puis e, en substituant d dans l'équation de la fonction." } },
+    { "beatId": "example", "narration": { "de": "Bei y = x² - 4x + 1 ist d = -(-4)/2 = 2. Eingesetzt: e = 2² - 4·2 + 1 = 4 - 8 + 1 = -3. Die Scheitelpunktform lautet also y = (x - 2)² - 3.", "fr": "Pour y = x² - 4x + 1, on a d = -(-4)/2 = 2. En substituant : e = 2² - 4·2 + 1 = 4 - 8 + 1 = -3. La forme canonique est donc y = (x - 2)² - 3." } },
+    { "beatId": "backward", "narration": { "de": "Den umgekehrten Weg gehst du genauso: Eine Scheitelpunktform (x - d)² + e multiplizierst du einfach aus (binomische Formel), um wieder die allgemeine Form zu erhalten.", "fr": "Le chemin inverse fonctionne de la même manière : tu développes simplement une forme canonique (x - d)² + e (identité remarquable) pour retrouver la forme générale." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: d = -p/2, e ist der Funktionswert an der Stelle d, und der Scheitelpunkt steht direkt als S(d|e) in der Scheitelpunktform.", "fr": "En résumé : d = -p/2, e est la valeur de la fonction en d, et le sommet apparaît directement comme S(d|e) dans la forme canonique." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Allgemeine Form", "expression": "y = x² + px + q" },
-      { "label": "Scheitelpunktform", "expression": "y = (x - d)² + e" }
+      { "label": { "de": "Allgemeine Form", "fr": "Forme générale" }, "expression": "y = x² + px + q" },
+      { "label": { "de": "Scheitelpunktform", "fr": "Forme canonique" }, "expression": "y = (x - d)² + e" }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "CoordinatePlaneViz", "props": { "range": 6, "points": [
       { "x": 2, "y": -3, "label": "S(d|e)" }
     ] } },
     { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "x-Koordinate", "expression": "d = -p / 2" },
-      { "label": "y-Koordinate", "expression": "e = f(d)" }
+      { "label": { "de": "x-Koordinate", "fr": "Coordonnée x" }, "expression": "d = -p / 2" },
+      { "label": { "de": "y-Koordinate", "fr": "Coordonnée y" }, "expression": "e = f(d)" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Funktionsgleichung", "expression": "y = x² - 4x + 1" },
-      { "label": "d berechnen", "expression": "d = -(-4) / 2 = 2" },
-      { "label": "e berechnen", "expression": "e = 2² - 4·2 + 1 = -3" },
-      { "label": "Scheitelpunktform", "expression": "y = (x - 2)² - 3" }
+      { "label": { "de": "Funktionsgleichung", "fr": "Équation de la fonction" }, "expression": "y = x² - 4x + 1" },
+      { "label": { "de": "d berechnen", "fr": "Calculer d" }, "expression": "d = -(-4) / 2 = 2" },
+      { "label": { "de": "e berechnen", "fr": "Calculer e" }, "expression": "e = 2² - 4·2 + 1 = -3" },
+      { "label": { "de": "Scheitelpunktform", "fr": "Forme canonique" }, "expression": "y = (x - 2)² - 3" }
     ] } },
     { "beatId": "beat-backward", "narrationRef": "backward", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Scheitelpunktform", "expression": "y = (x - 2)² - 3" },
-      { "label": "Ausmultiplizieren", "expression": "y = x² - 4x + 4 - 3" },
-      { "label": "Allgemeine Form", "expression": "y = x² - 4x + 1" }
+      { "label": { "de": "Scheitelpunktform", "fr": "Forme canonique" }, "expression": "y = (x - 2)² - 3" },
+      { "label": { "de": "Ausmultiplizieren", "fr": "Développer" }, "expression": "y = x² - 4x + 4 - 3" },
+      { "label": { "de": "Allgemeine Form", "fr": "Forme générale" }, "expression": "y = x² - 4x + 1" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "d = -p/2, e = f(d), S(d|e)" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": "d = -p/2, e = f(d), S(d|e)" }
     ] } }
   ],
   "videoUrl": null

@@ -2,35 +2,35 @@
   "slug": "fos11-mehrstufige-zufallsexperimente-baumdiagramme-ep1",
   "topicSlug": "fos11-mehrstufige-zufallsexperimente-baumdiagramme",
   "topicRef": "FOS11 3.2.4",
-  "title": "Mehrstufige Zufallsexperimente & Baumdiagramme",
+  "title": { "de": "Mehrstufige Zufallsexperimente & Baumdiagramme", "fr": "Expériences aléatoires à plusieurs étapes et arbres de probabilité" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Besteht ein Zufallsexperiment aus mehreren Schritten, hilft dir ein Baumdiagramm, den Überblick über alle möglichen Pfade zu behalten." },
-    { "beatId": "why", "narration": "Von Qualitätskontrolle bis Genetik – überall, wo mehrere Zufallsschritte hintereinander passieren, brauchst du diese Methode." },
-    { "beatId": "path_rule", "narration": "Erste Pfadregel: Entlang eines Pfades multiplizierst du die Wahrscheinlichkeiten. Zweite Pfadregel: Für mehrere passende Pfade addierst du deren Wahrscheinlichkeiten." },
-    { "beatId": "example", "narration": "Eine Urne mit 3 roten und 2 blauen Kugeln, zweimal gezogen mit Zurücklegen: P('rot dann blau') gleich 3/5 mal 2/5 gleich 6/25." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Entlang eines Pfades multiplizieren, über mehrere Pfade addieren – das sind die beiden Pfadregeln." }
+    { "beatId": "intro", "narration": { "de": "Besteht ein Zufallsexperiment aus mehreren Schritten, hilft dir ein Baumdiagramm, den Überblick über alle möglichen Pfade zu behalten.", "fr": "Si une expérience aléatoire se compose de plusieurs étapes, un arbre de probabilité t'aide à garder une vue d'ensemble de tous les chemins possibles." } },
+    { "beatId": "why", "narration": { "de": "Von Qualitätskontrolle bis Genetik – überall, wo mehrere Zufallsschritte hintereinander passieren, brauchst du diese Methode.", "fr": "Du contrôle qualité à la génétique – partout où plusieurs étapes aléatoires se succèdent, tu as besoin de cette méthode." } },
+    { "beatId": "path_rule", "narration": { "de": "Erste Pfadregel: Entlang eines Pfades multiplizierst du die Wahrscheinlichkeiten. Zweite Pfadregel: Für mehrere passende Pfade addierst du deren Wahrscheinlichkeiten.", "fr": "Première règle des chemins : le long d'un chemin, tu multiplies les probabilités. Deuxième règle des chemins : pour plusieurs chemins correspondants, tu additionnes leurs probabilités." } },
+    { "beatId": "example", "narration": { "de": "Eine Urne mit 3 roten und 2 blauen Kugeln, zweimal gezogen mit Zurücklegen: P('rot dann blau') gleich 3/5 mal 2/5 gleich 6/25.", "fr": "Une urne avec 3 boules rouges et 2 boules bleues, tirée deux fois avec remise : P(« rouge puis bleu ») est égal à 3/5 fois 2/5, soit 6/25." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Entlang eines Pfades multiplizieren, über mehrere Pfade addieren – das sind die beiden Pfadregeln.", "fr": "En résumé : multiplier le long d'un chemin, additionner sur plusieurs chemins – ce sont les deux règles des chemins." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "TreeDiagramViz", "props": {
-      "branches": [ { "label": "rot", "probability": "3/5" }, { "label": "blau", "probability": "2/5" } ],
-      "secondBranches": [ { "label": "rot", "probability": "3/5" }, { "label": "blau", "probability": "2/5" } ]
+      "branches": [ { "label": { "de": "rot", "fr": "rouge" }, "probability": "3/5" }, { "label": { "de": "blau", "fr": "bleu" }, "probability": "2/5" } ],
+      "secondBranches": [ { "label": { "de": "rot", "fr": "rouge" }, "probability": "3/5" }, { "label": { "de": "blau", "fr": "bleu" }, "probability": "2/5" } ]
     } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Qualitätskontrolle, Genetik" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "Qualitätskontrolle, Genetik", "fr": "Contrôle qualité, génétique" } }
     ] } },
     { "beatId": "beat-path-rule", "narrationRef": "path_rule", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "1. Pfadregel", "expression": "Entlang eines Pfades: multiplizieren" },
-      { "label": "2. Pfadregel", "expression": "Mehrere Pfade: addieren" }
+      { "label": { "de": "1. Pfadregel", "fr": "1ère règle des chemins" }, "expression": { "de": "Entlang eines Pfades: multiplizieren", "fr": "Le long d'un chemin : multiplier" } },
+      { "label": { "de": "2. Pfadregel", "fr": "2ème règle des chemins" }, "expression": { "de": "Mehrere Pfade: addieren", "fr": "Plusieurs chemins : additionner" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "TreeDiagramViz", "props": {
-      "branches": [ { "label": "rot", "probability": "3/5" }, { "label": "blau", "probability": "2/5" } ],
-      "secondBranches": [ { "label": "rot", "probability": "3/5" }, { "label": "blau", "probability": "2/5" } ],
+      "branches": [ { "label": { "de": "rot", "fr": "rouge" }, "probability": "3/5" }, { "label": { "de": "blau", "fr": "bleu" }, "probability": "2/5" } ],
+      "secondBranches": [ { "label": { "de": "rot", "fr": "rouge" }, "probability": "3/5" }, { "label": { "de": "blau", "fr": "bleu" }, "probability": "2/5" } ],
       "highlightPath": ["rot", "blau"]
     } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "entlang: ·  /  mehrere Pfade: +" }
+      { "label": { "de": "Merksatz", "fr": "Résumé" }, "expression": { "de": "entlang: ·  /  mehrere Pfade: +", "fr": "le long : ·  /  plusieurs chemins : +" } }
     ] } }
   ],
   "videoUrl": null

@@ -2,31 +2,31 @@
   "slug": "fos11-zufallsexperiment-ergebnisraum-ep1",
   "topicSlug": "fos11-zufallsexperiment-ergebnisraum",
   "topicRef": "FOS11 3.1.1",
-  "title": "Zufallsexperiment & Ergebnisraum",
+  "title": { "de": "Zufallsexperiment & Ergebnisraum", "fr": "Expérience aléatoire et univers des possibles" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Ein Zufallsexperiment hat einen ungewissen Ausgang – wie Würfeln oder Münzwurf. Alle möglichen Ergebnisse zusammen bilden den Ergebnisraum Ω." },
-    { "beatId": "why", "narration": "Den Ergebnisraum zu kennen ist die Grundlage für jede Wahrscheinlichkeitsberechnung – du musst wissen, was überhaupt passieren kann." },
-    { "beatId": "counting", "narration": "Bei mehreren Durchgängen multiplizierst du die Anzahl der Möglichkeiten pro Durchgang – das Zählprinzip." },
-    { "beatId": "example", "narration": "Beim zweimaligen Würfeln hat der Ergebnisraum 6 mal 6 gleich 36 Elemente." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Der Ergebnisraum Ω enthält alle möglichen Ausgänge – seine Größe berechnest du oft über das Zählprinzip." }
+    { "beatId": "intro", "narration": { "de": "Ein Zufallsexperiment hat einen ungewissen Ausgang – wie Würfeln oder Münzwurf. Alle möglichen Ergebnisse zusammen bilden den Ergebnisraum Ω.", "fr": "Une expérience aléatoire a un résultat incertain – comme lancer un dé ou une pièce. L'ensemble de tous les résultats possibles forme l'univers des possibles Ω." } },
+    { "beatId": "why", "narration": { "de": "Den Ergebnisraum zu kennen ist die Grundlage für jede Wahrscheinlichkeitsberechnung – du musst wissen, was überhaupt passieren kann.", "fr": "Connaître l'univers des possibles est la base de tout calcul de probabilité – tu dois savoir ce qui peut se produire." } },
+    { "beatId": "counting", "narration": { "de": "Bei mehreren Durchgängen multiplizierst du die Anzahl der Möglichkeiten pro Durchgang – das Zählprinzip.", "fr": "Pour plusieurs épreuves, tu multiplies le nombre de possibilités par épreuve – le principe de multiplication." } },
+    { "beatId": "example", "narration": { "de": "Beim zweimaligen Würfeln hat der Ergebnisraum 6 mal 6 gleich 36 Elemente.", "fr": "Pour deux lancers de dé, l'univers des possibles a 6 fois 6 égal 36 éléments." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Der Ergebnisraum Ω enthält alle möglichen Ausgänge – seine Größe berechnest du oft über das Zählprinzip.", "fr": "En résumé : l'univers des possibles Ω contient tous les résultats possibles – tu calcules souvent sa taille à l'aide du principe de multiplication." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Würfel", "expression": "Ω = {1, 2, 3, 4, 5, 6}" }
+      { "label": { "de": "Würfel", "fr": "Dé" }, "expression": "Ω = {1, 2, 3, 4, 5, 6}" }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Grundlage für", "expression": "Jede Wahrscheinlichkeitsberechnung" }
+      { "label": { "de": "Grundlage für", "fr": "Base pour" }, "expression": { "de": "Jede Wahrscheinlichkeitsberechnung", "fr": "Tout calcul de probabilité" } }
     ] } },
     { "beatId": "beat-counting", "narrationRef": "counting", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Zählprinzip", "expression": "|Ω| = Möglichkeiten pro Durchgang^Anzahl Durchgänge" }
+      { "label": { "de": "Zählprinzip", "fr": "Principe de multiplication" }, "expression": { "de": "|Ω| = Möglichkeiten pro Durchgang^Anzahl Durchgänge", "fr": "|Ω| = possibilités par épreuve^nombre d'épreuves" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Zweimal würfeln", "expression": "6 · 6 = 36" }
+      { "label": { "de": "Zweimal würfeln", "fr": "Lancer le dé deux fois" }, "expression": "6 · 6 = 36" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Ω = Menge aller möglichen Ergebnisse" }
+      { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "Ω = Menge aller möglichen Ergebnisse", "fr": "Ω = ensemble de tous les résultats possibles" } }
     ] } }
   ],
   "videoUrl": null

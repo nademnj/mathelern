@@ -2,33 +2,33 @@
   "slug": "fos11-alternative-kriterien-extrem-wendepunkte-ep1",
   "topicSlug": "fos11-alternative-kriterien-extrem-wendepunkte",
   "topicRef": "FOS11 2.2.3",
-  "title": "Alternative Kriterien zur Bestimmung von Extrem- und Wendepunkten",
+  "title": { "de": "Alternative Kriterien zur Bestimmung von Extrem- und Wendepunkten", "fr": "Critères alternatifs pour déterminer les extremums et les points d'inflexion" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Statt jedes Mal den Vorzeichenwechsel von f' oder f'' zu untersuchen, gibt es schnellere Kriterien über die höheren Ableitungen an einer einzigen Stelle." },
-    { "beatId": "extremumCriterion", "narration": "Hinreichendes Kriterium für Extrempunkte: Gilt f'(x0) gleich 0 und f''(x0) kleiner 0, liegt ein Hochpunkt vor. Gilt f'(x0) gleich 0 und f''(x0) größer 0, liegt ein Tiefpunkt vor." },
-    { "beatId": "inflectionCriterion", "narration": "Hinreichendes Kriterium für Wendepunkte: Gilt f''(x0) gleich 0 und f'''(x0) ungleich 0, liegt bei x0 ein Wendepunkt vor." },
-    { "beatId": "example", "narration": "Beispiel: f'(x0) gleich 0 und f''(x0) gleich minus 4. Da f''(x0) kleiner 0 ist, liegt bei x0 ein Hochpunkt vor – ganz ohne Vorzeichentabelle." },
-    { "beatId": "recap", "narration": "Zusammengefasst: f''(x0) entscheidet direkt über Hoch- oder Tiefpunkt, f'''(x0) ungleich 0 bei f''(x0) gleich 0 bestätigt einen Wendepunkt." }
+    { "beatId": "intro", "narration": { "de": "Statt jedes Mal den Vorzeichenwechsel von f' oder f'' zu untersuchen, gibt es schnellere Kriterien über die höheren Ableitungen an einer einzigen Stelle.", "fr": "Au lieu d'étudier chaque fois le changement de signe de f' ou de f'', il existe des critères plus rapides basés sur les dérivées supérieures en un seul point." } },
+    { "beatId": "extremumCriterion", "narration": { "de": "Hinreichendes Kriterium für Extrempunkte: Gilt f'(x0) gleich 0 und f''(x0) kleiner 0, liegt ein Hochpunkt vor. Gilt f'(x0) gleich 0 und f''(x0) größer 0, liegt ein Tiefpunkt vor.", "fr": "Condition suffisante pour les extremums : si f'(x0) égal à 0 et f''(x0) inférieure à 0, il y a un maximum local. Si f'(x0) égal à 0 et f''(x0) supérieure à 0, il y a un minimum local." } },
+    { "beatId": "inflectionCriterion", "narration": { "de": "Hinreichendes Kriterium für Wendepunkte: Gilt f''(x0) gleich 0 und f'''(x0) ungleich 0, liegt bei x0 ein Wendepunkt vor.", "fr": "Condition suffisante pour les points d'inflexion : si f''(x0) égal à 0 et f'''(x0) différent de 0, il y a un point d'inflexion en x0." } },
+    { "beatId": "example", "narration": { "de": "Beispiel: f'(x0) gleich 0 und f''(x0) gleich minus 4. Da f''(x0) kleiner 0 ist, liegt bei x0 ein Hochpunkt vor – ganz ohne Vorzeichentabelle.", "fr": "Exemple : f'(x0) égal à 0 et f''(x0) égal à moins 4. Puisque f''(x0) est inférieure à 0, il y a un maximum local en x0 – sans aucun tableau de signes." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: f''(x0) entscheidet direkt über Hoch- oder Tiefpunkt, f'''(x0) ungleich 0 bei f''(x0) gleich 0 bestätigt einen Wendepunkt.", "fr": "En résumé : f''(x0) détermine directement s'il s'agit d'un maximum ou d'un minimum local, et f'''(x0) différent de 0 avec f''(x0) égal à 0 confirme un point d'inflexion." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Idee", "expression": "Höhere Ableitungen an EINER Stelle statt Vorzeichentabelle" }
+      { "label": { "de": "Idee", "fr": "Idée" }, "expression": { "de": "Höhere Ableitungen an EINER Stelle statt Vorzeichentabelle", "fr": "Dérivées supérieures en UN seul point au lieu d'un tableau de signes" } }
     ] } },
     { "beatId": "beat-extremumCriterion", "narrationRef": "extremumCriterion", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Kriterium Hochpunkt", "expression": "f'(x₀) = 0 und f''(x₀) < 0 ⇒ Hochpunkt" },
-      { "label": "Kriterium Tiefpunkt", "expression": "f'(x₀) = 0 und f''(x₀) > 0 ⇒ Tiefpunkt" }
+      { "label": { "de": "Kriterium Hochpunkt", "fr": "Critère du maximum local" }, "expression": { "de": "f'(x₀) = 0 und f''(x₀) < 0 ⇒ Hochpunkt", "fr": "f'(x₀) = 0 et f''(x₀) < 0 ⇒ maximum local" } },
+      { "label": { "de": "Kriterium Tiefpunkt", "fr": "Critère du minimum local" }, "expression": { "de": "f'(x₀) = 0 und f''(x₀) > 0 ⇒ Tiefpunkt", "fr": "f'(x₀) = 0 et f''(x₀) > 0 ⇒ minimum local" } }
     ] } },
     { "beatId": "beat-inflectionCriterion", "narrationRef": "inflectionCriterion", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Kriterium Wendepunkt", "expression": "f''(x₀) = 0 und f'''(x₀) ≠ 0 ⇒ Wendepunkt" }
+      { "label": { "de": "Kriterium Wendepunkt", "fr": "Critère du point d'inflexion" }, "expression": { "de": "f''(x₀) = 0 und f'''(x₀) ≠ 0 ⇒ Wendepunkt", "fr": "f''(x₀) = 0 et f'''(x₀) ≠ 0 ⇒ point d'inflexion" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gegeben", "expression": "f'(x₀) = 0, f''(x₀) = -4" },
-      { "label": "Anwendung", "expression": "f''(x₀) = -4 < 0 ⇒ Hochpunkt" }
+      { "label": { "de": "Gegeben", "fr": "Données" }, "expression": "f'(x₀) = 0, f''(x₀) = -4" },
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "f''(x₀) = -4 < 0 ⇒ Hochpunkt", "fr": "f''(x₀) = -4 < 0 ⇒ maximum local" } }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "f'' entscheidet Hoch-/Tiefpunkt, f''' ≠ 0 bestätigt Wendepunkt" }
+      { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "f'' entscheidet Hoch-/Tiefpunkt, f''' ≠ 0 bestätigt Wendepunkt", "fr": "f'' détermine maximum/minimum local, f''' ≠ 0 confirme un point d'inflexion" } }
     ] } }
   ],
   "videoUrl": null

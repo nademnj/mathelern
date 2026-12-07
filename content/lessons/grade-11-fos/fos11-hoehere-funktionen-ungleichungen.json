@@ -2,16 +2,16 @@
   "slug": "fos11-hoehere-funktionen-ungleichungen-ep1",
   "topicSlug": "fos11-hoehere-funktionen-ungleichungen",
   "topicRef": "FOS11 1.4.4",
-  "title": "Ungleichungen bei Funktionen höheren Grades",
+  "title": { "de": "Ungleichungen bei Funktionen höheren Grades", "fr": "Inéquations pour les fonctions de degré supérieur" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro_why", "narration": "Bei Funktionen höheren Grades hilft dir das Verhalten im Unendlichen, Ungleichungen schnell zu lösen – ohne die Funktion an vielen Stellen auszurechnen." },
-    { "beatId": "endbehavior", "narration": "Eine ganzrationale Funktion ungeraden Grades mit positivem Leitkoeffizienten geht für x gegen minus unendlich gegen minus unendlich, und für x gegen plus unendlich gegen plus unendlich." },
-    { "beatId": "method", "narration": "Daraus folgt: Rechts von der größten Nullstelle bleibt die Funktion für immer positiv. Links von der kleinsten Nullstelle bleibt sie für immer negativ." },
-    { "beatId": "example_setup", "narration": "Gegeben ist die faktorisierte Funktion (x plus 2) mal (x minus 1) mal (x minus 3) mit den Nullstellen minus 2, 1 und 3." },
-    { "beatId": "example_solve", "narration": "Die größte Nullstelle ist 3. Da die Funktion für x gegen plus unendlich gegen plus unendlich geht, ist sie für alle x größer als 3 positiv." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Nullstellen bestimmen, dann mit dem Verhalten im Unendlichen entscheiden, ob die Funktion außerhalb der äußersten Nullstellen positiv oder negativ bleibt." }
+    { "beatId": "intro_why", "narration": { "de": "Bei Funktionen höheren Grades hilft dir das Verhalten im Unendlichen, Ungleichungen schnell zu lösen – ohne die Funktion an vielen Stellen auszurechnen.", "fr": "Pour les fonctions de degré supérieur, le comportement à l'infini t'aide à résoudre rapidement des inéquations – sans calculer la fonction en de nombreux points." } },
+    { "beatId": "endbehavior", "narration": { "de": "Eine ganzrationale Funktion ungeraden Grades mit positivem Leitkoeffizienten geht für x gegen minus unendlich gegen minus unendlich, und für x gegen plus unendlich gegen plus unendlich.", "fr": "Une fonction polynomiale de degré impair avec un coefficient dominant positif tend vers moins l'infini quand x tend vers moins l'infini, et vers plus l'infini quand x tend vers plus l'infini." } },
+    { "beatId": "method", "narration": { "de": "Daraus folgt: Rechts von der größten Nullstelle bleibt die Funktion für immer positiv. Links von der kleinsten Nullstelle bleibt sie für immer negativ.", "fr": "On en déduit : à droite de la plus grande racine, la fonction reste toujours positive. À gauche de la plus petite racine, elle reste toujours négative." } },
+    { "beatId": "example_setup", "narration": { "de": "Gegeben ist die faktorisierte Funktion (x plus 2) mal (x minus 1) mal (x minus 3) mit den Nullstellen minus 2, 1 und 3.", "fr": "On donne la fonction factorisée (x plus 2) fois (x moins 1) fois (x moins 3) avec les racines moins 2, 1 et 3." } },
+    { "beatId": "example_solve", "narration": { "de": "Die größte Nullstelle ist 3. Da die Funktion für x gegen plus unendlich gegen plus unendlich geht, ist sie für alle x größer als 3 positiv.", "fr": "La plus grande racine est 3. Comme la fonction tend vers plus l'infini quand x tend vers plus l'infini, elle est positive pour tout x supérieur à 3." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Nullstellen bestimmen, dann mit dem Verhalten im Unendlichen entscheiden, ob die Funktion außerhalb der äußersten Nullstellen positiv oder negativ bleibt.", "fr": "En résumé : déterminer les racines, puis utiliser le comportement à l'infini pour décider si la fonction reste positive ou négative au-delà des racines extrêmes." } }
   ],
   "storyboard": [
     {
@@ -20,8 +20,8 @@
       "component": "LessonIntroViz",
       "props": {
         "phase": "why",
-        "heading": "Warum lernen wir das?",
-        "body": "Statt viele einzelne Punkte zu berechnen, nutzt du das Verhalten im Unendlichen, um sofort zu sagen, wo die Funktion dauerhaft positiv oder negativ ist."
+        "heading": { "de": "Warum lernen wir das?", "fr": "Pourquoi apprend-on cela ?" },
+        "body": { "de": "Statt viele einzelne Punkte zu berechnen, nutzt du das Verhalten im Unendlichen, um sofort zu sagen, wo die Funktion dauerhaft positiv oder negativ ist.", "fr": "Au lieu de calculer de nombreux points individuels, tu utilises le comportement à l'infini pour dire immédiatement où la fonction reste durablement positive ou négative." }
       }
     },
     {
@@ -30,8 +30,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Ungerader Grad, Leitkoeffizient +1", "expression": "x → -∞: y → -∞" },
-          { "label": "Ungerader Grad, Leitkoeffizient +1", "expression": "x → +∞: y → +∞" }
+          { "label": { "de": "Ungerader Grad, Leitkoeffizient +1", "fr": "Degré impair, coefficient dominant +1" }, "expression": "x → -∞: y → -∞" },
+          { "label": { "de": "Ungerader Grad, Leitkoeffizient +1", "fr": "Degré impair, coefficient dominant +1" }, "expression": "x → +∞: y → +∞" }
         ]
       }
     },
@@ -41,8 +41,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Rechts außen", "expression": "x > größte Nullstelle → y bleibt positiv" },
-          { "label": "Links außen", "expression": "x < kleinste Nullstelle → y bleibt negativ" }
+          { "label": { "de": "Rechts außen", "fr": "À l'extrême droite" }, "expression": { "de": "x > größte Nullstelle → y bleibt positiv", "fr": "x > plus grande racine → y reste positif" } },
+          { "label": { "de": "Links außen", "fr": "À l'extrême gauche" }, "expression": { "de": "x < kleinste Nullstelle → y bleibt negativ", "fr": "x < plus petite racine → y reste négatif" } }
         ]
       }
     },
@@ -52,8 +52,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Funktion", "expression": "y = (x + 2)(x - 1)(x - 3)" },
-          { "label": "Nullstellen", "expression": "x₁ = -2, x₂ = 1, x₃ = 3" }
+          { "label": { "de": "Funktion", "fr": "Fonction" }, "expression": "y = (x + 2)(x - 1)(x - 3)" },
+          { "label": { "de": "Nullstellen", "fr": "Racines" }, "expression": "x₁ = -2, x₂ = 1, x₃ = 3" }
         ]
       }
     },
@@ -63,9 +63,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Größte Nullstelle", "expression": "x₃ = 3" },
-          { "label": "Verhalten im Unendlichen", "expression": "x → +∞ ⟹ y → +∞" },
-          { "label": "Ergebnis", "expression": "y > 0 für alle x > 3" }
+          { "label": { "de": "Größte Nullstelle", "fr": "Plus grande racine" }, "expression": "x₃ = 3" },
+          { "label": { "de": "Verhalten im Unendlichen", "fr": "Comportement à l'infini" }, "expression": "x → +∞ ⟹ y → +∞" },
+          { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": { "de": "y > 0 für alle x > 3", "fr": "y > 0 pour tout x > 3" } }
         ]
       }
     },
@@ -75,7 +75,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Merksatz", "expression": "Außerhalb der äußersten Nullstellen entscheidet das Verhalten im Unendlichen" }
+          { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Außerhalb der äußersten Nullstellen entscheidet das Verhalten im Unendlichen", "fr": "Au-delà des racines extrêmes, c'est le comportement à l'infini qui décide" } }
         ]
       }
     }

@@ -2,33 +2,33 @@
   "slug": "fos11-verhalten-im-unendlichen-symmetrie-ep1",
   "topicSlug": "fos11-verhalten-im-unendlichen-symmetrie",
   "topicRef": "FOS11 1.4.2",
-  "title": "Verhalten im Unendlichen & Symmetrie",
+  "title": { "de": "Verhalten im Unendlichen & Symmetrie", "fr": "Comportement à l'infini et symétrie" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Was passiert mit einer Funktion, wenn x sehr groß oder sehr klein wird? Das Verhalten im Unendlichen hängt vom höchsten Exponenten und seinem Vorzeichen ab." },
-    { "beatId": "why", "narration": "Damit kannst du vorhersagen, ob ein Graph nach oben oder unten wegläuft – ohne jeden Punkt einzeln zu berechnen." },
-    { "beatId": "symmetry", "narration": "Enthält die Funktion nur gerade Exponenten, ist sie achsensymmetrisch zur y-Achse. Nur ungerade Exponenten bedeuten punktsymmetrisch zum Ursprung." },
-    { "beatId": "example", "narration": "y gleich x hoch 4 hat nur den geraden Exponenten 4 – der Graph ist also achsensymmetrisch." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Gerade Exponenten → achsensymmetrisch. Ungerade Exponenten → punktsymmetrisch." }
+    { "beatId": "intro", "narration": { "de": "Was passiert mit einer Funktion, wenn x sehr groß oder sehr klein wird? Das Verhalten im Unendlichen hängt vom höchsten Exponenten und seinem Vorzeichen ab.", "fr": "Que se passe-t-il pour une fonction quand x devient très grand ou très petit ? Le comportement à l'infini dépend de l'exposant le plus élevé et de son signe." } },
+    { "beatId": "why", "narration": { "de": "Damit kannst du vorhersagen, ob ein Graph nach oben oder unten wegläuft – ohne jeden Punkt einzeln zu berechnen.", "fr": "Cela te permet de prédire si un graphique part vers le haut ou vers le bas – sans calculer chaque point individuellement." } },
+    { "beatId": "symmetry", "narration": { "de": "Enthält die Funktion nur gerade Exponenten, ist sie achsensymmetrisch zur y-Achse. Nur ungerade Exponenten bedeuten punktsymmetrisch zum Ursprung.", "fr": "Si la fonction ne contient que des exposants pairs, elle est symétrique par rapport à l'axe des y. Des exposants uniquement impairs signifient une symétrie par rapport à l'origine." } },
+    { "beatId": "example", "narration": { "de": "y gleich x hoch 4 hat nur den geraden Exponenten 4 – der Graph ist also achsensymmetrisch.", "fr": "y égal x puissance 4 n'a que l'exposant pair 4 – le graphique est donc symétrique par rapport à l'axe des y." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Gerade Exponenten → achsensymmetrisch. Ungerade Exponenten → punktsymmetrisch.", "fr": "En résumé : exposants pairs → symétrique par rapport à l'axe des y. Exposants impairs → symétrique par rapport à l'origine." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Frage", "expression": "Was passiert für x → ±∞?" }
+      { "label": { "de": "Frage", "fr": "Question" }, "expression": { "de": "Was passiert für x → ±∞?", "fr": "Que se passe-t-il pour x → ±∞ ?" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Grobe Vorhersage des Graphenverlaufs" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "Grobe Vorhersage des Graphenverlaufs", "fr": "Prédiction approximative de l'allure du graphique" } }
     ] } },
     { "beatId": "beat-symmetry", "narrationRef": "symmetry", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gerade Exponenten", "expression": "achsensymmetrisch (y-Achse)" },
-      { "label": "Ungerade Exponenten", "expression": "punktsymmetrisch (Ursprung)" }
+      { "label": { "de": "Gerade Exponenten", "fr": "Exposants pairs" }, "expression": { "de": "achsensymmetrisch (y-Achse)", "fr": "symétrique par rapport à l'axe des y" } },
+      { "label": { "de": "Ungerade Exponenten", "fr": "Exposants impairs" }, "expression": { "de": "punktsymmetrisch (Ursprung)", "fr": "symétrique par rapport à l'origine" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Funktion", "expression": "y = x⁴" },
-      { "label": "Ergebnis", "expression": "achsensymmetrisch" }
+      { "label": { "de": "Funktion", "fr": "Fonction" }, "expression": "y = x⁴" },
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": { "de": "achsensymmetrisch", "fr": "symétrique par rapport à l'axe des y" } }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "gerade → Achse, ungerade → Ursprung" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "gerade → Achse, ungerade → Ursprung", "fr": "pair → axe, impair → origine" } }
     ] } }
   ],
   "videoUrl": null

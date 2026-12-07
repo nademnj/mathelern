@@ -2,32 +2,32 @@
   "slug": "fos11-kombinatorik-zaehlprinzip-ep1",
   "topicSlug": "fos11-kombinatorik-zaehlprinzip",
   "topicRef": "FOS11 3.3.1",
-  "title": "Kombinatorik: Zählprinzip",
+  "title": { "de": "Kombinatorik: Zählprinzip", "fr": "Combinatoire : principe de dénombrement" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Das Zählprinzip sagt: Triffst du mehrere unabhängige Entscheidungen nacheinander, multiplizierst du die Anzahl der Möglichkeiten." },
-    { "beatId": "why", "narration": "Damit zählst du schnell riesige Mengen an Kombinationen – von Outfits bis Passwörtern – ohne sie einzeln aufzuschreiben." },
-    { "beatId": "formula", "narration": "Bei k unabhängigen Entscheidungen mit n1, n2, ..., nk Möglichkeiten ist die Gesamtzahl n1 mal n2 mal ... mal nk." },
-    { "beatId": "example", "narration": "3 Hemden und 4 Hosen ergeben 3 mal 4 gleich 12 mögliche Kombinationen." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Unabhängige Entscheidungen hintereinander – die Anzahl der Möglichkeiten multiplizierst du." }
+    { "beatId": "intro", "narration": { "de": "Das Zählprinzip sagt: Triffst du mehrere unabhängige Entscheidungen nacheinander, multiplizierst du die Anzahl der Möglichkeiten.", "fr": "Le principe de dénombrement dit : si tu prends plusieurs décisions indépendantes les unes après les autres, tu multiplies le nombre de possibilités." } },
+    { "beatId": "why", "narration": { "de": "Damit zählst du schnell riesige Mengen an Kombinationen – von Outfits bis Passwörtern – ohne sie einzeln aufzuschreiben.", "fr": "Cela permet de compter rapidement d'énormes quantités de combinaisons – des tenues aux mots de passe – sans les énumérer une par une." } },
+    { "beatId": "formula", "narration": { "de": "Bei k unabhängigen Entscheidungen mit n1, n2, ..., nk Möglichkeiten ist die Gesamtzahl n1 mal n2 mal ... mal nk.", "fr": "Pour k décisions indépendantes avec n1, n2, ..., nk possibilités, le nombre total est n1 fois n2 fois ... fois nk." } },
+    { "beatId": "example", "narration": { "de": "3 Hemden und 4 Hosen ergeben 3 mal 4 gleich 12 mögliche Kombinationen.", "fr": "3 chemises et 4 pantalons donnent 3 fois 4 égale 12 combinaisons possibles." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Unabhängige Entscheidungen hintereinander – die Anzahl der Möglichkeiten multiplizierst du.", "fr": "En résumé : des décisions indépendantes les unes après les autres – tu multiplies le nombre de possibilités." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Prinzip", "expression": "unabhängige Entscheidungen → multiplizieren" }
+      { "label": { "de": "Prinzip", "fr": "Principe" }, "expression": { "de": "unabhängige Entscheidungen → multiplizieren", "fr": "décisions indépendantes → multiplier" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Beispiele", "expression": "Outfits, Passwörter, Menüs" }
+      { "label": { "de": "Beispiele", "fr": "Exemples" }, "expression": { "de": "Outfits, Passwörter, Menüs", "fr": "tenues, mots de passe, menus" } }
     ] } },
     { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Formel", "expression": "Anzahl = n₁ · n₂ · ... · nₖ" }
+      { "label": { "de": "Formel", "fr": "Formule" }, "expression": { "de": "Anzahl = n₁ · n₂ · ... · nₖ", "fr": "Nombre = n₁ · n₂ · ... · nₖ" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "3 Hemden, 4 Hosen", "expression": "3 · 4" },
-      { "label": "Ergebnis", "expression": "12" }
+      { "label": { "de": "3 Hemden, 4 Hosen", "fr": "3 chemises, 4 pantalons" }, "expression": "3 · 4" },
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "12" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Anzahl = n₁ · n₂ · ..." }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Anzahl = n₁ · n₂ · ...", "fr": "Nombre = n₁ · n₂ · ..." } }
     ] } }
   ],
   "videoUrl": null
