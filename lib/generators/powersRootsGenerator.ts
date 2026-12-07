@@ -6,8 +6,9 @@ import type { GeneratedExercise, GeneratorArgs } from "./types";
 // the dedicated generator for M10 1.2, so the two topics no longer share a
 // mixed question pool). Every exponent/base combination below is capped so
 // the computed power never exceeds roughly 100 000.
-export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
+export function generate({ difficultyTier, seed, locale }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
+  const fr = locale === "fr";
 
   if (difficultyTier === 1) {
     // a^m · a^n, same base -> a^(m+n)
@@ -18,12 +19,20 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     const base = rng.int(2, Math.max(2, maxBase));
     const result = base ** sum;
     return {
-      question: { format: "numeric", prompt: `Vereinfache und berechne: ${base}^${m} · ${base}^${n}` },
+      question: {
+        format: "numeric",
+        prompt: fr
+          ? `Simplifie et calcule : ${base}^${m} · ${base}^${n}`
+          : `Vereinfache und berechne: ${base}^${m} · ${base}^${n}`,
+      },
       answer: { value: result },
       solutionSteps: [
-        { label: "Potenzgesetz", expression: "a^m · a^n = a^(m+n)" },
-        { label: "Exponenten addieren", expression: `${base}^${m} · ${base}^${n} = ${base}^${sum}` },
-        { label: "Ergebnis", expression: `${base}^${sum} = ${result}` },
+        { label: fr ? "Règle des puissances" : "Potenzgesetz", expression: "a^m · a^n = a^(m+n)" },
+        {
+          label: fr ? "Additionner les exposants" : "Exponenten addieren",
+          expression: `${base}^${m} · ${base}^${n} = ${base}^${sum}`,
+        },
+        { label: fr ? "Résultat" : "Ergebnis", expression: `${base}^${sum} = ${result}` },
       ],
     };
   }
@@ -36,12 +45,20 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     const diff = m - n;
     const result = base ** diff;
     return {
-      question: { format: "numeric", prompt: `Vereinfache und berechne: ${base}^${m} ÷ ${base}^${n}` },
+      question: {
+        format: "numeric",
+        prompt: fr
+          ? `Simplifie et calcule : ${base}^${m} ÷ ${base}^${n}`
+          : `Vereinfache und berechne: ${base}^${m} ÷ ${base}^${n}`,
+      },
       answer: { value: result },
       solutionSteps: [
-        { label: "Potenzgesetz", expression: "a^m ÷ a^n = a^(m-n)" },
-        { label: "Exponenten subtrahieren", expression: `${base}^${m} ÷ ${base}^${n} = ${base}^${diff}` },
-        { label: "Ergebnis", expression: `${base}^${diff} = ${result}` },
+        { label: fr ? "Règle des puissances" : "Potenzgesetz", expression: "a^m ÷ a^n = a^(m-n)" },
+        {
+          label: fr ? "Soustraire les exposants" : "Exponenten subtrahieren",
+          expression: `${base}^${m} ÷ ${base}^${n} = ${base}^${diff}`,
+        },
+        { label: fr ? "Résultat" : "Ergebnis", expression: `${base}^${diff} = ${result}` },
       ],
     };
   }
@@ -55,12 +72,20 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     const base = rng.int(2, Math.max(2, maxBase));
     const result = base ** product;
     return {
-      question: { format: "numeric", prompt: `Vereinfache und berechne: (${base}^${m})^${n}` },
+      question: {
+        format: "numeric",
+        prompt: fr
+          ? `Simplifie et calcule : (${base}^${m})^${n}`
+          : `Vereinfache und berechne: (${base}^${m})^${n}`,
+      },
       answer: { value: result },
       solutionSteps: [
-        { label: "Potenzgesetz", expression: "(a^m)^n = a^(m·n)" },
-        { label: "Exponenten multiplizieren", expression: `(${base}^${m})^${n} = ${base}^${product}` },
-        { label: "Ergebnis", expression: `${base}^${product} = ${result}` },
+        { label: fr ? "Règle des puissances" : "Potenzgesetz", expression: "(a^m)^n = a^(m·n)" },
+        {
+          label: fr ? "Multiplier les exposants" : "Exponenten multiplizieren",
+          expression: `(${base}^${m})^${n} = ${base}^${product}`,
+        },
+        { label: fr ? "Résultat" : "Ergebnis", expression: `${base}^${product} = ${result}` },
       ],
     };
   }
@@ -73,12 +98,20 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     const product = a * b;
     const result = product ** m;
     return {
-      question: { format: "numeric", prompt: `Vereinfache und berechne: ${a}^${m} · ${b}^${m}` },
+      question: {
+        format: "numeric",
+        prompt: fr
+          ? `Simplifie et calcule : ${a}^${m} · ${b}^${m}`
+          : `Vereinfache und berechne: ${a}^${m} · ${b}^${m}`,
+      },
       answer: { value: result },
       solutionSteps: [
-        { label: "Potenzgesetz", expression: "a^m · b^m = (a·b)^m" },
-        { label: "Basen multiplizieren", expression: `${a}^${m} · ${b}^${m} = (${a}·${b})^${m} = ${product}^${m}` },
-        { label: "Ergebnis", expression: `${product}^${m} = ${result}` },
+        { label: fr ? "Règle des puissances" : "Potenzgesetz", expression: "a^m · b^m = (a·b)^m" },
+        {
+          label: fr ? "Multiplier les bases" : "Basen multiplizieren",
+          expression: `${a}^${m} · ${b}^${m} = (${a}·${b})^${m} = ${product}^${m}`,
+        },
+        { label: fr ? "Résultat" : "Ergebnis", expression: `${product}^${m} = ${result}` },
       ],
     };
   }
@@ -88,12 +121,15 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   const base = rng.int(2, 9);
   const denominator = base ** n;
   return {
-    question: { format: "fraction", prompt: `Vereinfache als Bruch: ${base}^(-${n})` },
+    question: {
+      format: "fraction",
+      prompt: fr ? `Simplifie sous forme de fraction : ${base}^(-${n})` : `Vereinfache als Bruch: ${base}^(-${n})`,
+    },
     answer: { numerator: 1, denominator },
     solutionSteps: [
-      { label: "Potenzgesetz", expression: "a^(-n) = 1/a^n" },
-      { label: "Einsetzen", expression: `${base}^(-${n}) = 1/${base}^${n}` },
-      { label: "Ergebnis", expression: `1/${base}^${n} = 1/${denominator}` },
+      { label: fr ? "Règle des puissances" : "Potenzgesetz", expression: "a^(-n) = 1/a^n" },
+      { label: fr ? "Substitution" : "Einsetzen", expression: `${base}^(-${n}) = 1/${base}^${n}` },
+      { label: fr ? "Résultat" : "Ergebnis", expression: `1/${base}^${n} = 1/${denominator}` },
     ],
   };
 }

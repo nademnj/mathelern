@@ -24,31 +24,50 @@ const TEMPLATES = [
   {
     knownLabel: "Abstand der Leiterfüße zur Wand",
     unknownLabel: "Höhe an der Wand",
+    knownLabelFr: "distance entre le pied de l'échelle et le mur",
+    unknownLabelFr: "hauteur atteinte sur le mur",
     lengthPrompt: (angle: number, known: number) =>
       `Eine Leiter lehnt im Winkel von ${angle}° an einer Wand. Der Abstand der Leiterfüße zur Wand beträgt ${known} m. Wie hoch reicht die Leiter an der Wand? (Runde auf zwei Nachkommastellen.)`,
+    lengthPromptFr: (angle: number, known: number) =>
+      `Une échelle est appuyée contre un mur avec un angle de ${angle}°. La distance entre le pied de l'échelle et le mur est de ${known} m. À quelle hauteur l'échelle touche-t-elle le mur ? (Arrondis à deux décimales.)`,
     anglePrompt: (known: number, unknown: number) =>
       `Eine Leiter lehnt an einer Wand. Der Abstand der Leiterfüße zur Wand beträgt ${known} m, die Leiter reicht ${unknown} m hoch an der Wand. In welchem Winkel α (in Grad) lehnt die Leiter an der Wand?`,
+    anglePromptFr: (known: number, unknown: number) =>
+      `Une échelle est appuyée contre un mur. La distance entre le pied de l'échelle et le mur est de ${known} m, et l'échelle touche le mur à ${unknown} m de hauteur. Quel angle α (en degrés) l'échelle forme-t-elle avec le mur ?`,
   },
   {
     knownLabel: "Schattenlänge",
     unknownLabel: "Baumhöhe",
+    knownLabelFr: "longueur de l'ombre",
+    unknownLabelFr: "hauteur de l'arbre",
     lengthPrompt: (angle: number, known: number) =>
       `Die Sonne steht im Winkel von ${angle}° über dem Horizont. Ein Baum wirft einen Schatten von ${known} m Länge. Wie hoch ist der Baum? (Runde auf zwei Nachkommastellen.)`,
+    lengthPromptFr: (angle: number, known: number) =>
+      `Le soleil est à ${angle}° au-dessus de l'horizon. Un arbre projette une ombre de ${known} m de long. Quelle est la hauteur de l'arbre ? (Arrondis à deux décimales.)`,
     anglePrompt: (known: number, unknown: number) =>
       `Ein Baum ist ${unknown} m hoch und wirft einen Schatten von ${known} m Länge. In welchem Winkel α (in Grad) steht die Sonne über dem Horizont?`,
+    anglePromptFr: (known: number, unknown: number) =>
+      `Un arbre mesure ${unknown} m de haut et projette une ombre de ${known} m de long. À quel angle α (en degrés) le soleil est-il au-dessus de l'horizon ?`,
   },
   {
     knownLabel: "waagrechte Grundlinie der Rampe",
     unknownLabel: "Höhe der Rampe",
+    knownLabelFr: "base horizontale de la rampe",
+    unknownLabelFr: "hauteur de la rampe",
     lengthPrompt: (angle: number, known: number) =>
       `Eine Rampe steigt im Winkel von ${angle}° an. Die waagrechte Grundlinie der Rampe ist ${known} m lang. Wie hoch ist das obere Ende der Rampe? (Runde auf zwei Nachkommastellen.)`,
+    lengthPromptFr: (angle: number, known: number) =>
+      `Une rampe monte avec un angle de ${angle}°. Sa base horizontale mesure ${known} m. Quelle est la hauteur de l'extrémité supérieure de la rampe ? (Arrondis à deux décimales.)`,
     anglePrompt: (known: number, unknown: number) =>
       `Eine Rampe hat eine waagrechte Grundlinie von ${known} m und eine Höhe von ${unknown} m. In welchem Winkel α (in Grad) steigt die Rampe an?`,
+    anglePromptFr: (known: number, unknown: number) =>
+      `Une rampe a une base horizontale de ${known} m et une hauteur de ${unknown} m. Avec quel angle α (en degrés) la rampe monte-t-elle ?`,
   },
 ] as const;
 
-export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
+export function generate({ difficultyTier, seed, locale }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
+  const fr = locale === "fr";
   const template = rng.pick(TEMPLATES);
   const angle = rng.pick([30, 45, 60] as const);
   const known = rng.int(3, 12);
@@ -56,23 +75,41 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
 
   if (difficultyTier <= 3) {
     return {
-      question: { format: "numeric", prompt: template.lengthPrompt(angle, known) },
+      question: {
+        format: "numeric",
+        prompt: fr ? template.lengthPromptFr(angle, known) : template.lengthPrompt(angle, known),
+      },
       answer: { value: unknown },
-      solutionSteps: [
-        { label: "Ansatz", expression: "tan(Winkel) = Gegenkathete / Ankathete" },
-        { label: "Umstellen", expression: `${template.unknownLabel} = ${template.knownLabel} · tan(Winkel)` },
-        { label: "Einsetzen", expression: `${known} · tan(${angle}°) ≈ ${unknown}` },
-      ],
+      solutionSteps: fr
+        ? [
+            { label: "Approche", expression: "tan(angle) = côté opposé / côté adjacent" },
+            { label: "Réarrangement", expression: `${template.unknownLabelFr} = ${template.knownLabelFr} · tan(angle)` },
+            { label: "Substitution", expression: `${known} · tan(${angle}°) ≈ ${unknown}` },
+          ]
+        : [
+            { label: "Ansatz", expression: "tan(Winkel) = Gegenkathete / Ankathete" },
+            { label: "Umstellen", expression: `${template.unknownLabel} = ${template.knownLabel} · tan(Winkel)` },
+            { label: "Einsetzen", expression: `${known} · tan(${angle}°) ≈ ${unknown}` },
+          ],
     };
   }
 
   return {
-    question: { format: "numeric", prompt: template.anglePrompt(known, unknown) },
+    question: {
+      format: "numeric",
+      prompt: fr ? template.anglePromptFr(known, unknown) : template.anglePrompt(known, unknown),
+    },
     answer: { value: angle },
-    solutionSteps: [
-      { label: "Ansatz", expression: "tan(Winkel) = Gegenkathete / Ankathete" },
-      { label: "Einsetzen", expression: `tan(Winkel) ≈ ${unknown} / ${known}` },
-      { label: "Ergebnis", expression: `Winkel = ${angle}°` },
-    ],
+    solutionSteps: fr
+      ? [
+          { label: "Approche", expression: "tan(angle) = côté opposé / côté adjacent" },
+          { label: "Substitution", expression: `tan(angle) ≈ ${unknown} / ${known}` },
+          { label: "Résultat", expression: `angle = ${angle}°` },
+        ]
+      : [
+          { label: "Ansatz", expression: "tan(Winkel) = Gegenkathete / Ankathete" },
+          { label: "Einsetzen", expression: `tan(Winkel) ≈ ${unknown} / ${known}` },
+          { label: "Ergebnis", expression: `Winkel = ${angle}°` },
+        ],
   };
 }

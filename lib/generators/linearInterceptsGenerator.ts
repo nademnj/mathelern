@@ -6,8 +6,9 @@ import type { GeneratedExercise, GeneratorArgs } from "./types";
 // Tiers 3-4: Nullstelle / x-Achsenabschnitt (y = 0 einsetzen); b is built as
 // a multiple of m so x = -b/m is always a clean integer.
 // Tier 5: reverse direction -- given the x-intercept and m, find b.
-export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
+export function generate({ difficultyTier, seed, locale }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
+  const fr = locale === "fr";
   const slopes = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5] as const;
   const m = rng.pick(slopes);
 
@@ -18,14 +19,22 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `Gegeben ist die lineare Funktion ${line}. Bestimme den y-Achsenabschnitt (den Punkt, an dem die Gerade die y-Achse schneidet).`,
+        prompt: fr
+          ? `Soit la fonction affine ${line}. Détermine l'ordonnée à l'origine (le point où la droite coupe l'axe des ordonnées).`
+          : `Gegeben ist die lineare Funktion ${line}. Bestimme den y-Achsenabschnitt (den Punkt, an dem die Gerade die y-Achse schneidet).`,
       },
       answer: { value: b },
-      solutionSteps: [
-        { label: "Bedingung", expression: "x = 0 einsetzen" },
-        { label: "Einsetzen", expression: `y = ${m} · 0 ${b >= 0 ? "+" : "-"} ${Math.abs(b)}` },
-        { label: "y-Achsenabschnitt", expression: `y = ${b}` },
-      ],
+      solutionSteps: fr
+        ? [
+            { label: "Condition", expression: "poser x = 0" },
+            { label: "Substitution", expression: `y = ${m} · 0 ${b >= 0 ? "+" : "-"} ${Math.abs(b)}` },
+            { label: "Ordonnée à l'origine", expression: `y = ${b}` },
+          ]
+        : [
+            { label: "Bedingung", expression: "x = 0 einsetzen" },
+            { label: "Einsetzen", expression: `y = ${m} · 0 ${b >= 0 ? "+" : "-"} ${Math.abs(b)}` },
+            { label: "y-Achsenabschnitt", expression: `y = ${b}` },
+          ],
     };
   }
 
@@ -38,14 +47,22 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `Gegeben ist die lineare Funktion ${line}. Bestimme die Nullstelle (den x-Achsenabschnitt).`,
+        prompt: fr
+          ? `Soit la fonction affine ${line}. Détermine le zéro de la fonction (l'abscisse à l'origine).`
+          : `Gegeben ist die lineare Funktion ${line}. Bestimme die Nullstelle (den x-Achsenabschnitt).`,
       },
       answer: { value: xIntercept },
-      solutionSteps: [
-        { label: "Bedingung", expression: "y = 0 setzen" },
-        { label: "Einsetzen", expression: `0 = ${m}x ${b >= 0 ? "+" : "-"} ${Math.abs(b)}` },
-        { label: "Nach x auflösen", expression: `x = ${xIntercept}` },
-      ],
+      solutionSteps: fr
+        ? [
+            { label: "Condition", expression: "poser y = 0" },
+            { label: "Substitution", expression: `0 = ${m}x ${b >= 0 ? "+" : "-"} ${Math.abs(b)}` },
+            { label: "Résolution en x", expression: `x = ${xIntercept}` },
+          ]
+        : [
+            { label: "Bedingung", expression: "y = 0 setzen" },
+            { label: "Einsetzen", expression: `0 = ${m}x ${b >= 0 ? "+" : "-"} ${Math.abs(b)}` },
+            { label: "Nach x auflösen", expression: `x = ${xIntercept}` },
+          ],
     };
   }
 
@@ -56,13 +73,21 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   return {
     question: {
       format: "numeric",
-      prompt: `Eine lineare Funktion y = ${m}x + b hat die Nullstelle x = ${xIntercept}. Bestimme b.`,
+      prompt: fr
+        ? `Une fonction affine y = ${m}x + b a pour zéro x = ${xIntercept}. Détermine b.`
+        : `Eine lineare Funktion y = ${m}x + b hat die Nullstelle x = ${xIntercept}. Bestimme b.`,
     },
     answer: { value: b },
-    solutionSteps: [
-      { label: "Bedingung", expression: `y = 0 bei x = ${xIntercept}` },
-      { label: "Einsetzen", expression: `0 = ${m} · ${xIntercept} + b` },
-      { label: "Nach b auflösen", expression: `b = ${b}` },
-    ],
+    solutionSteps: fr
+      ? [
+          { label: "Condition", expression: `y = 0 pour x = ${xIntercept}` },
+          { label: "Substitution", expression: `0 = ${m} · ${xIntercept} + b` },
+          { label: "Résolution en b", expression: `b = ${b}` },
+        ]
+      : [
+          { label: "Bedingung", expression: `y = 0 bei x = ${xIntercept}` },
+          { label: "Einsetzen", expression: `0 = ${m} · ${xIntercept} + b` },
+          { label: "Nach b auflösen", expression: `b = ${b}` },
+        ],
   };
 }

@@ -5,8 +5,9 @@ import type { GeneratedExercise, GeneratorArgs } from "./types";
 // 2 decimals -- within the generic 0.05 answer tolerance, which absorbs a
 // student's own calculator rounding. Tiers 1-3 ask for surface area, 4-5
 // for volume (the more error-prone formula).
-export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
+export function generate({ difficultyTier, seed, locale }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
+  const fr = locale === "fr";
   const r = rng.int(2, 4 + difficultyTier);
 
   if (difficultyTier >= 4) {
@@ -14,13 +15,15 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     return {
       question: {
         format: "numeric",
-        prompt: `Eine Kugel hat den Radius r = ${r} cm. Wie groß ist ihr Volumen? (Runde auf zwei Nachkommastellen, π ≈ 3,14159)`,
+        prompt: fr
+          ? `Une sphère a pour rayon r = ${r} cm. Quel est son volume ? (Arrondis à deux décimales, π ≈ 3,14159)`
+          : `Eine Kugel hat den Radius r = ${r} cm. Wie groß ist ihr Volumen? (Runde auf zwei Nachkommastellen, π ≈ 3,14159)`,
       },
       answer: { value: volume },
       solutionSteps: [
-        { label: "Formel", expression: "V = (4/3) · π · r³" },
-        { label: "Einsetzen", expression: `V = (4/3) · π · ${r}³` },
-        { label: "Ergebnis", expression: `V ≈ ${volume} cm³` },
+        { label: fr ? "Formule" : "Formel", expression: "V = (4/3) · π · r³" },
+        { label: fr ? "Substitution" : "Einsetzen", expression: `V = (4/3) · π · ${r}³` },
+        { label: fr ? "Résultat" : "Ergebnis", expression: `V ≈ ${volume} cm³` },
       ],
     };
   }
@@ -29,13 +32,15 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   return {
     question: {
       format: "numeric",
-      prompt: `Eine Kugel hat den Radius r = ${r} cm. Wie groß ist ihre Oberfläche? (Runde auf zwei Nachkommastellen, π ≈ 3,14159)`,
+      prompt: fr
+        ? `Une sphère a pour rayon r = ${r} cm. Quelle est son aire de surface ? (Arrondis à deux décimales, π ≈ 3,14159)`
+        : `Eine Kugel hat den Radius r = ${r} cm. Wie groß ist ihre Oberfläche? (Runde auf zwei Nachkommastellen, π ≈ 3,14159)`,
     },
     answer: { value: surface },
     solutionSteps: [
-      { label: "Formel", expression: "O = 4 · π · r²" },
-      { label: "Einsetzen", expression: `O = 4 · π · ${r}²` },
-      { label: "Ergebnis", expression: `O ≈ ${surface} cm²` },
+      { label: fr ? "Formule" : "Formel", expression: "O = 4 · π · r²" },
+      { label: fr ? "Substitution" : "Einsetzen", expression: `O = 4 · π · ${r}²` },
+      { label: fr ? "Résultat" : "Ergebnis", expression: `O ≈ ${surface} cm²` },
     ],
   };
 }

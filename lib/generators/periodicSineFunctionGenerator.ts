@@ -15,8 +15,9 @@ const AMPLITUDES = [5, 10, 15, 20] as const;
 const PERIODS = [12, 24, 30, 60] as const;
 const SIN_AT_FRACTION: Record<number, number> = { 0: 0, 0.25: 1, 0.5: 0, 0.75: -1 };
 
-export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
+export function generate({ difficultyTier, seed, locale }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
+  const fr = locale === "fr";
   const A = rng.pick(AMPLITUDES);
   const T = rng.pick(PERIODS);
   const M = A;
@@ -27,8 +28,15 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   const sinValue = SIN_AT_FRACTION[fraction];
   const h = A * sinValue + M;
 
-  const phaseLabel =
-    difficultyTier <= 2
+  const phaseLabel = fr
+    ? difficultyTier <= 2
+      ? "au début du tour (t = 0)"
+      : difficultyTier === 3
+        ? "après un quart de tour, au point le plus haut"
+        : difficultyTier === 4
+          ? "après un demi-tour, de nouveau à hauteur moyenne"
+          : "après trois quarts de tour, au point le plus bas"
+    : difficultyTier <= 2
       ? "zum Start der Fahrt (t = 0)"
       : difficultyTier === 3
         ? "nach einem Viertel der Umdrehung, am höchsten Punkt"
@@ -39,13 +47,21 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   return {
     question: {
       format: "numeric",
-      prompt: `Ein Riesenrad hat den Radius A = ${A} m und braucht T = ${T} Minuten für eine volle Umdrehung. Die Höhe über dem Boden wird durch h(t) = ${A} · sin(2π·t / ${T}) + ${M} beschrieben (t in Minuten). Wie hoch befindet sich eine Gondel bei t = ${t} Minuten (${phaseLabel})?`,
+      prompt: fr
+        ? `Une grande roue a un rayon A = ${A} m et met T = ${T} minutes pour faire un tour complet. La hauteur au-dessus du sol est donnée par h(t) = ${A} · sin(2π·t / ${T}) + ${M} (t en minutes). À quelle hauteur se trouve une nacelle à t = ${t} minutes (${phaseLabel}) ?`
+        : `Ein Riesenrad hat den Radius A = ${A} m und braucht T = ${T} Minuten für eine volle Umdrehung. Die Höhe über dem Boden wird durch h(t) = ${A} · sin(2π·t / ${T}) + ${M} beschrieben (t in Minuten). Wie hoch befindet sich eine Gondel bei t = ${t} Minuten (${phaseLabel})?`,
     },
     answer: { value: h },
-    solutionSteps: [
-      { label: "Funktion", expression: `h(t) = ${A} · sin(2π·t / ${T}) + ${M}` },
-      { label: "Einsetzen", expression: `h(${t}) = ${A} · sin(${degree}°) + ${M}` },
-      { label: "Ergebnis", expression: `h(${t}) = ${A} · ${sinValue} + ${M} = ${h} m` },
-    ],
+    solutionSteps: fr
+      ? [
+          { label: "Fonction", expression: `h(t) = ${A} · sin(2π·t / ${T}) + ${M}` },
+          { label: "Substitution", expression: `h(${t}) = ${A} · sin(${degree}°) + ${M}` },
+          { label: "Résultat", expression: `h(${t}) = ${A} · ${sinValue} + ${M} = ${h} m` },
+        ]
+      : [
+          { label: "Funktion", expression: `h(t) = ${A} · sin(2π·t / ${T}) + ${M}` },
+          { label: "Einsetzen", expression: `h(${t}) = ${A} · sin(${degree}°) + ${M}` },
+          { label: "Ergebnis", expression: `h(${t}) = ${A} · ${sinValue} + ${M} = ${h} m` },
+        ],
   };
 }

@@ -21,8 +21,9 @@ const EXACT: Record<number, { sin: number; cos: number; tan: number }> = {
   60: { sin: Math.sqrt(3) / 2, cos: 0.5, tan: Math.sqrt(3) },
 };
 
-export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
+export function generate({ difficultyTier, seed, locale }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
+  const fr = locale === "fr";
 
   if (difficultyTier <= 2) {
     const ratioFn = rng.pick(["sin", "cos", "tan"] as const);
@@ -34,32 +35,49 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
       return {
         question: {
           format: "numeric",
-          prompt: `Ein rechtwinkliges Dreieck hat die Gegenkathete a = ${opposite} cm und die Ankathete b = ${adjacent} cm. Berechne tan(α). (Runde auf zwei Nachkommastellen.)`,
+          prompt: fr
+            ? `Un triangle rectangle a un côté opposé a = ${opposite} cm et un côté adjacent b = ${adjacent} cm. Calcule tan(α). (Arrondis à deux décimales.)`
+            : `Ein rechtwinkliges Dreieck hat die Gegenkathete a = ${opposite} cm und die Ankathete b = ${adjacent} cm. Berechne tan(α). (Runde auf zwei Nachkommastellen.)`,
         },
         answer: { value },
-        solutionSteps: [
-          { label: "Definition", expression: "tan(α) = Gegenkathete / Ankathete" },
-          { label: "Einsetzen", expression: `tan(α) = ${opposite} / ${adjacent}` },
-          { label: "Ergebnis", expression: `tan(α) ≈ ${value}` },
-        ],
+        solutionSteps: fr
+          ? [
+              { label: "Définition", expression: "tan(α) = côté opposé / côté adjacent" },
+              { label: "Substitution", expression: `tan(α) = ${opposite} / ${adjacent}` },
+              { label: "Résultat", expression: `tan(α) ≈ ${value}` },
+            ]
+          : [
+              { label: "Definition", expression: "tan(α) = Gegenkathete / Ankathete" },
+              { label: "Einsetzen", expression: `tan(α) = ${opposite} / ${adjacent}` },
+              { label: "Ergebnis", expression: `tan(α) ≈ ${value}` },
+            ],
       };
     }
 
     const hypotenuse = rng.int(8, 15);
     const otherLeg = rng.int(3, hypotenuse - 1);
     const sideLabel = ratioFn === "sin" ? "Gegenkathete" : "Ankathete";
+    const sideLabelFr = ratioFn === "sin" ? "côté opposé" : "côté adjacent";
     const value = Math.round((otherLeg / hypotenuse) * 100) / 100;
     return {
       question: {
         format: "numeric",
-        prompt: `Ein rechtwinkliges Dreieck hat die Hypotenuse c = ${hypotenuse} cm und die ${sideLabel} = ${otherLeg} cm. Berechne ${ratioFn}(α). (Runde auf zwei Nachkommastellen.)`,
+        prompt: fr
+          ? `Un triangle rectangle a une hypoténuse c = ${hypotenuse} cm et un ${sideLabelFr} = ${otherLeg} cm. Calcule ${ratioFn}(α). (Arrondis à deux décimales.)`
+          : `Ein rechtwinkliges Dreieck hat die Hypotenuse c = ${hypotenuse} cm und die ${sideLabel} = ${otherLeg} cm. Berechne ${ratioFn}(α). (Runde auf zwei Nachkommastellen.)`,
       },
       answer: { value },
-      solutionSteps: [
-        { label: "Definition", expression: `${ratioFn}(α) = ${sideLabel} / Hypotenuse` },
-        { label: "Einsetzen", expression: `${ratioFn}(α) = ${otherLeg} / ${hypotenuse}` },
-        { label: "Ergebnis", expression: `${ratioFn}(α) ≈ ${value}` },
-      ],
+      solutionSteps: fr
+        ? [
+            { label: "Définition", expression: `${ratioFn}(α) = ${sideLabelFr} / hypoténuse` },
+            { label: "Substitution", expression: `${ratioFn}(α) = ${otherLeg} / ${hypotenuse}` },
+            { label: "Résultat", expression: `${ratioFn}(α) ≈ ${value}` },
+          ]
+        : [
+            { label: "Definition", expression: `${ratioFn}(α) = ${sideLabel} / Hypotenuse` },
+            { label: "Einsetzen", expression: `${ratioFn}(α) = ${otherLeg} / ${hypotenuse}` },
+            { label: "Ergebnis", expression: `${ratioFn}(α) ≈ ${value}` },
+          ],
     };
   }
 
@@ -71,33 +89,49 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
     const known = rng.int(5, 20);
     let missing: number;
     let ansatz: string;
+    let ansatzFr: string;
     let given: string;
+    let givenFr: string;
 
     if (ratioFn === "tan") {
       missing = Math.round(known * ratios.tan * 100) / 100;
       ansatz = "tan(α) = Gegenkathete / Ankathete";
+      ansatzFr = "tan(α) = côté opposé / côté adjacent";
       given = `Ankathete b = ${known} cm, gesucht: Gegenkathete a`;
+      givenFr = `côté adjacent b = ${known} cm, cherché : côté opposé a`;
     } else if (ratioFn === "sin") {
       missing = Math.round(known * ratios.sin * 100) / 100;
       ansatz = "sin(α) = Gegenkathete / Hypotenuse";
+      ansatzFr = "sin(α) = côté opposé / hypoténuse";
       given = `Hypotenuse c = ${known} cm, gesucht: Gegenkathete a`;
+      givenFr = `hypoténuse c = ${known} cm, cherché : côté opposé a`;
     } else {
       missing = Math.round(known * ratios.cos * 100) / 100;
       ansatz = "cos(α) = Ankathete / Hypotenuse";
+      ansatzFr = "cos(α) = côté adjacent / hypoténuse";
       given = `Hypotenuse c = ${known} cm, gesucht: Ankathete b`;
+      givenFr = `hypoténuse c = ${known} cm, cherché : côté adjacent b`;
     }
 
     return {
       question: {
         format: "numeric",
-        prompt: `Ein rechtwinkliges Dreieck hat einen Winkel α = ${angle}°. ${given}. Wie lang ist die gesuchte Seite? (Runde auf zwei Nachkommastellen.)`,
+        prompt: fr
+          ? `Un triangle rectangle a un angle α = ${angle}°. ${givenFr}. Quelle est la longueur du côté cherché ? (Arrondis à deux décimales.)`
+          : `Ein rechtwinkliges Dreieck hat einen Winkel α = ${angle}°. ${given}. Wie lang ist die gesuchte Seite? (Runde auf zwei Nachkommastellen.)`,
       },
       answer: { value: missing },
-      solutionSteps: [
-        { label: "Ansatz", expression: ansatz },
-        { label: "Einsetzen", expression: `${known} · ${ratioFn}(${angle}°)` },
-        { label: "Ergebnis", expression: `≈ ${missing} cm` },
-      ],
+      solutionSteps: fr
+        ? [
+            { label: "Approche", expression: ansatzFr },
+            { label: "Substitution", expression: `${known} · ${ratioFn}(${angle}°)` },
+            { label: "Résultat", expression: `≈ ${missing} cm` },
+          ]
+        : [
+            { label: "Ansatz", expression: ansatz },
+            { label: "Einsetzen", expression: `${known} · ${ratioFn}(${angle}°)` },
+            { label: "Ergebnis", expression: `≈ ${missing} cm` },
+          ],
     };
   }
 
@@ -108,13 +142,21 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   return {
     question: {
       format: "numeric",
-      prompt: `Ein rechtwinkliges Dreieck hat die Ankathete b = ${adjacent} cm und die Gegenkathete a ≈ ${opposite} cm. Welchen Winkel α (in Grad) schließt die Hypotenuse mit der Ankathete ein?`,
+      prompt: fr
+        ? `Un triangle rectangle a un côté adjacent b = ${adjacent} cm et un côté opposé a ≈ ${opposite} cm. Quel angle α (en degrés) l'hypoténuse forme-t-elle avec le côté adjacent ?`
+        : `Ein rechtwinkliges Dreieck hat die Ankathete b = ${adjacent} cm und die Gegenkathete a ≈ ${opposite} cm. Welchen Winkel α (in Grad) schließt die Hypotenuse mit der Ankathete ein?`,
     },
     answer: { value: angle },
-    solutionSteps: [
-      { label: "Ansatz", expression: "tan(α) = Gegenkathete / Ankathete" },
-      { label: "Einsetzen", expression: `tan(α) ≈ ${opposite} / ${adjacent}` },
-      { label: "Ergebnis", expression: `α = ${angle}°` },
-    ],
+    solutionSteps: fr
+      ? [
+          { label: "Approche", expression: "tan(α) = côté opposé / côté adjacent" },
+          { label: "Substitution", expression: `tan(α) ≈ ${opposite} / ${adjacent}` },
+          { label: "Résultat", expression: `α = ${angle}°` },
+        ]
+      : [
+          { label: "Ansatz", expression: "tan(α) = Gegenkathete / Ankathete" },
+          { label: "Einsetzen", expression: `tan(α) ≈ ${opposite} / ${adjacent}` },
+          { label: "Ergebnis", expression: `α = ${angle}°` },
+        ],
   };
 }

@@ -5,8 +5,9 @@ import type { GeneratedExercise, GeneratorArgs } from "./types";
 // the same construction -- a linear step (+L per step) against an
 // exponential step (×f per step) -- and only vary the number of steps n, so
 // higher tiers simply let the exponential curve pull further ahead.
-export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExercise {
+export function generate({ difficultyTier, seed, locale }: GeneratorArgs): GeneratedExercise {
   const rng = makeRng(seed);
+  const fr = locale === "fr";
   const start = rng.int(2, 10);
   const L = rng.int(1, 10);
   const f = rng.pick([2, 3] as const);
@@ -26,17 +27,26 @@ export function generate({ difficultyTier, seed }: GeneratorArgs): GeneratedExer
   const result = exponentialValue - linearValue;
 
   const faktorWort = f === 2 ? "verdoppelt" : "verdreifacht";
+  const facteurMot = f === 2 ? "double" : "triple";
 
   return {
     question: {
       format: "numeric",
-      prompt: `Ein Wert startet bei ${start}. Linear wächst er um ${L} pro Schritt, exponentiell ${faktorWort} er sich pro Schritt (Faktor ${f}). Um wie viel ist der exponentielle Wert nach ${n} Schritten größer als der lineare Wert?`,
+      prompt: fr
+        ? `Une valeur démarre à ${start}. De façon linéaire, elle augmente de ${L} par étape ; de façon exponentielle, elle ${facteurMot} à chaque étape (facteur ${f}). De combien la valeur exponentielle est-elle plus grande que la valeur linéaire après ${n} étapes ?`
+        : `Ein Wert startet bei ${start}. Linear wächst er um ${L} pro Schritt, exponentiell ${faktorWort} er sich pro Schritt (Faktor ${f}). Um wie viel ist der exponentielle Wert nach ${n} Schritten größer als der lineare Wert?`,
     },
     answer: { value: result },
     solutionSteps: [
-      { label: "Linearer Wert", expression: `${start} + ${L}·${n} = ${linearValue}` },
-      { label: "Exponentieller Wert", expression: `${start} · ${f}^${n} = ${exponentialValue}` },
-      { label: "Differenz", expression: `${exponentialValue} - ${linearValue} = ${result}` },
+      {
+        label: fr ? "Valeur linéaire" : "Linearer Wert",
+        expression: `${start} + ${L}·${n} = ${linearValue}`,
+      },
+      {
+        label: fr ? "Valeur exponentielle" : "Exponentieller Wert",
+        expression: `${start} · ${f}^${n} = ${exponentialValue}`,
+      },
+      { label: fr ? "Différence" : "Differenz", expression: `${exponentialValue} - ${linearValue} = ${result}` },
     ],
   };
 }
