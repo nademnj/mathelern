@@ -2,35 +2,35 @@
   "slug": "ms10-aehnlichkeit-zentrische-streckung-ep1",
   "topicSlug": "ms10-aehnlichkeit-zentrische-streckung",
   "topicRef": "M10 3.3",
-  "title": "Ähnliche Figuren & zentrische Streckung",
+  "title": { "de": "Ähnliche Figuren & zentrische Streckung", "fr": "Figures semblables et homothétie" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Zwei Figuren sind ähnlich, wenn sie die gleiche Form, aber unterschiedliche Größe haben – wie ein Foto, das du vergrößerst oder verkleinerst." },
-    { "beatId": "why", "narration": "Architekten nutzen ähnliche Figuren für Baupläne im Maßstab, und Kartografen für Landkarten – alles bleibt proportional." },
-    { "beatId": "scale_factor", "narration": "Der Streckungsfaktor k sagt dir, wie stark vergrößert oder verkleinert wird: k größer als 1 vergrößert, k zwischen 0 und 1 verkleinert." },
-    { "beatId": "example", "narration": "Eine Strecke von 4 cm wird mit dem Faktor 3 gestreckt: 4 mal 3 ergibt 12 cm." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Bei einer zentrischen Streckung werden alle Längen mit demselben Faktor multipliziert – die Form bleibt gleich." }
+    { "beatId": "intro", "narration": { "de": "Zwei Figuren sind ähnlich, wenn sie die gleiche Form, aber unterschiedliche Größe haben – wie ein Foto, das du vergrößerst oder verkleinerst.", "fr": "Deux figures sont semblables si elles ont la même forme mais une taille différente – comme une photo que tu agrandis ou que tu réduis." } },
+    { "beatId": "why", "narration": { "de": "Architekten nutzen ähnliche Figuren für Baupläne im Maßstab, und Kartografen für Landkarten – alles bleibt proportional.", "fr": "Les architectes utilisent des figures semblables pour les plans de construction à l'échelle, et les cartographes pour les cartes – tout reste proportionnel." } },
+    { "beatId": "scale_factor", "narration": { "de": "Der Streckungsfaktor k sagt dir, wie stark vergrößert oder verkleinert wird: k größer als 1 vergrößert, k zwischen 0 und 1 verkleinert.", "fr": "Le facteur d'homothétie k t'indique à quel point l'agrandissement ou la réduction est important : k supérieur à 1 agrandit, k entre 0 et 1 réduit." } },
+    { "beatId": "example", "narration": { "de": "Eine Strecke von 4 cm wird mit dem Faktor 3 gestreckt: 4 mal 3 ergibt 12 cm.", "fr": "Un segment de 4 cm est multiplié par le facteur 3 : 4 fois 3 donne 12 cm." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Bei einer zentrischen Streckung werden alle Längen mit demselben Faktor multipliziert – die Form bleibt gleich.", "fr": "En résumé : lors d'une homothétie, toutes les longueurs sont multipliées par le même facteur – la forme reste la même." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Original", "expression": "Dreieck ABC" },
-      { "label": "Ähnlich", "expression": "Dreieck A'B'C' (gleiche Form, andere Größe)" }
+      { "label": { "de": "Original", "fr": "Original" }, "expression": { "de": "Dreieck ABC", "fr": "Triangle ABC" } },
+      { "label": { "de": "Ähnlich", "fr": "Semblable" }, "expression": { "de": "Dreieck A'B'C' (gleiche Form, andere Größe)", "fr": "Triangle A'B'C' (même forme, taille différente)" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Beispiele", "expression": "Bauplan 1:100, Landkarte 1:25000" }
+      { "label": { "de": "Beispiele", "fr": "Exemples" }, "expression": { "de": "Bauplan 1:100, Landkarte 1:25000", "fr": "Plan de construction 1:100, carte 1:25000" } }
     ] } },
     { "beatId": "beat-scale-factor", "narrationRef": "scale_factor", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Vergrößerung", "expression": "k > 1" },
-      { "label": "Verkleinerung", "expression": "0 < k < 1" }
+      { "label": { "de": "Vergrößerung", "fr": "Agrandissement" }, "expression": "k > 1" },
+      { "label": { "de": "Verkleinerung", "fr": "Réduction" }, "expression": "0 < k < 1" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Original", "expression": "4 cm" },
-      { "label": "Streckungsfaktor", "expression": "k = 3" },
-      { "label": "Neue Länge", "expression": "4 · 3 = 12 cm" }
+      { "label": { "de": "Original", "fr": "Original" }, "expression": "4 cm" },
+      { "label": { "de": "Streckungsfaktor", "fr": "Facteur d'homothétie" }, "expression": "k = 3" },
+      { "label": { "de": "Neue Länge", "fr": "Nouvelle longueur" }, "expression": "4 · 3 = 12 cm" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "neue Länge = alte Länge · k" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "neue Länge = alte Länge · k", "fr": "nouvelle longueur = ancienne longueur · k" } }
     ] } }
   ],
   "videoUrl": null

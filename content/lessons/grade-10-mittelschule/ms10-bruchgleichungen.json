@@ -2,34 +2,34 @@
   "slug": "ms10-bruchgleichungen-ep1",
   "topicSlug": "ms10-bruchgleichungen",
   "topicRef": "M10 7.4",
-  "title": "Bruchgleichungen",
+  "title": { "de": "Bruchgleichungen", "fr": "Équations-quotients" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Eine Bruchgleichung hat die Unbekannte x im Nenner oder im Zähler eines Bruchs, zum Beispiel 6 durch x gleich 3." },
-    { "beatId": "why", "narration": "Bruchgleichungen tauchen auf, wenn du Verhältnisse, Geschwindigkeiten oder Mischungsverhältnisse berechnest." },
-    { "beatId": "method", "narration": "Du multiplizierst beide Seiten mit dem Nenner, um x aus dem Nenner zu befreien, und löst dann wie gewohnt auf." },
-    { "beatId": "example", "narration": "6 durch x gleich 3: Multipliziere beide Seiten mit x, das ergibt 6 gleich 3x. Teile durch 3: x gleich 2." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Nenner wegmultiplizieren, dann ganz normal nach x auflösen – und am Ende prüfen, dass x nicht 0 ergibt." }
+    { "beatId": "intro", "narration": { "de": "Eine Bruchgleichung hat die Unbekannte x im Nenner oder im Zähler eines Bruchs, zum Beispiel 6 durch x gleich 3.", "fr": "Une équation-quotient a l'inconnue x au dénominateur ou au numérateur d'une fraction, par exemple 6 divisé par x égale 3." } },
+    { "beatId": "why", "narration": { "de": "Bruchgleichungen tauchen auf, wenn du Verhältnisse, Geschwindigkeiten oder Mischungsverhältnisse berechnest.", "fr": "Les équations-quotients apparaissent quand tu calcules des rapports, des vitesses ou des proportions de mélange." } },
+    { "beatId": "method", "narration": { "de": "Du multiplizierst beide Seiten mit dem Nenner, um x aus dem Nenner zu befreien, und löst dann wie gewohnt auf.", "fr": "Tu multiplies les deux côtés par le dénominateur pour libérer x du dénominateur, puis tu résous comme d'habitude." } },
+    { "beatId": "example", "narration": { "de": "6 durch x gleich 3: Multipliziere beide Seiten mit x, das ergibt 6 gleich 3x. Teile durch 3: x gleich 2.", "fr": "6 divisé par x égale 3 : multiplie les deux côtés par x, ce qui donne 6 égale 3x. Divise par 3 : x égale 2." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Nenner wegmultiplizieren, dann ganz normal nach x auflösen – und am Ende prüfen, dass x nicht 0 ergibt.", "fr": "En résumé : élimine le dénominateur en multipliant, puis résous normalement pour x – et vérifie à la fin que x n'est pas égal à 0." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Beispiel", "expression": "6 / x = 3" }
+      { "label": { "de": "Beispiel", "fr": "Exemple" }, "expression": "6 / x = 3" }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Beispiele", "expression": "Verhältnisse, Geschwindigkeiten, Mischungen" }
+      { "label": { "de": "Beispiele", "fr": "Exemples" }, "expression": { "de": "Verhältnisse, Geschwindigkeiten, Mischungen", "fr": "Rapports, vitesses, mélanges" } }
     ] } },
     { "beatId": "beat-method", "narrationRef": "method", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Schritt 1", "expression": "Mit dem Nenner multiplizieren" },
-      { "label": "Schritt 2", "expression": "Normal nach x auflösen" }
+      { "label": { "de": "Schritt 1", "fr": "Étape 1" }, "expression": { "de": "Mit dem Nenner multiplizieren", "fr": "Multiplier par le dénominateur" } },
+      { "label": { "de": "Schritt 2", "fr": "Étape 2" }, "expression": { "de": "Normal nach x auflösen", "fr": "Résoudre normalement pour x" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gleichung", "expression": "6 / x = 3" },
-      { "label": "Mit x multiplizieren", "expression": "6 = 3x" },
-      { "label": "Ergebnis", "expression": "x = 2" }
+      { "label": { "de": "Gleichung", "fr": "Équation" }, "expression": "6 / x = 3" },
+      { "label": { "de": "Mit x multiplizieren", "fr": "Multiplier par x" }, "expression": "6 = 3x" },
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "x = 2" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Nenner wegmultiplizieren, x ≠ 0 prüfen" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Nenner wegmultiplizieren, x ≠ 0 prüfen", "fr": "Éliminer le dénominateur, vérifier x ≠ 0" } }
     ] } }
   ],
   "videoUrl": null

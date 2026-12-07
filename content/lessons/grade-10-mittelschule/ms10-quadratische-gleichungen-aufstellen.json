@@ -2,37 +2,37 @@
   "slug": "ms10-quadratische-gleichungen-aufstellen-ep1",
   "topicSlug": "ms10-quadratische-gleichungen-aufstellen",
   "topicRef": "M10 7.5",
-  "title": "Quadratische Gleichungen aufstellen und lösen",
+  "title": { "de": "Quadratische Gleichungen aufstellen und lösen", "fr": "Mise en équation et résolution d'équations du second degré" },
   "episodeNumber": 1,
   "estimatedMinutes": 5,
   "script": [
-    { "beatId": "intro", "narration": "Manche Sachaufgaben führen auf eine quadratische Gleichung – du musst den Text erst in eine Gleichung übersetzen, bevor du rechnen kannst." },
-    { "beatId": "why", "narration": "Das brauchst du zum Beispiel bei Flächenaufgaben oder bei Zahlenrätseln, bei denen ein Produkt gegeben ist." },
-    { "beatId": "numbers", "narration": "Bei aufeinanderfolgenden Zahlen x und x+1 mit gegebenem Produkt stellst du auf: x · (x + 1) = Produkt, also x² + x - Produkt = 0." },
-    { "beatId": "rectangle", "narration": "Bei einem Rechteck, das um d länger als breit ist, mit gegebener Fläche, stellst du auf: x · (x + d) = Fläche, also x² + dx - Fläche = 0." },
-    { "beatId": "example", "narration": "Ist das Produkt zweier aufeinanderfolgender Zahlen 30, dann löst x² + x - 30 = 0 mit der Mitternachtsformel zu x = 5. Die größere Zahl ist also 6." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Text in eine Gleichung übersetzen, mit der Mitternachtsformel lösen, negative Lösung verwerfen." }
+    { "beatId": "intro", "narration": { "de": "Manche Sachaufgaben führen auf eine quadratische Gleichung – du musst den Text erst in eine Gleichung übersetzen, bevor du rechnen kannst.", "fr": "Certains problèmes concrets conduisent à une équation du second degré – tu dois d'abord traduire le texte en équation avant de pouvoir calculer." } },
+    { "beatId": "why", "narration": { "de": "Das brauchst du zum Beispiel bei Flächenaufgaben oder bei Zahlenrätseln, bei denen ein Produkt gegeben ist.", "fr": "Tu en as besoin par exemple pour des problèmes d'aires ou des énigmes numériques où un produit est donné." } },
+    { "beatId": "numbers", "narration": { "de": "Bei aufeinanderfolgenden Zahlen x und x+1 mit gegebenem Produkt stellst du auf: x · (x + 1) = Produkt, also x² + x - Produkt = 0.", "fr": "Pour deux nombres consécutifs x et x+1 dont le produit est donné, tu poses : x · (x + 1) = produit, donc x² + x - produit = 0." } },
+    { "beatId": "rectangle", "narration": { "de": "Bei einem Rechteck, das um d länger als breit ist, mit gegebener Fläche, stellst du auf: x · (x + d) = Fläche, also x² + dx - Fläche = 0.", "fr": "Pour un rectangle plus long de d que large, avec une aire donnée, tu poses : x · (x + d) = aire, donc x² + dx - aire = 0." } },
+    { "beatId": "example", "narration": { "de": "Ist das Produkt zweier aufeinanderfolgender Zahlen 30, dann löst x² + x - 30 = 0 mit der Mitternachtsformel zu x = 5. Die größere Zahl ist also 6.", "fr": "Si le produit de deux nombres consécutifs est 30, alors x² + x - 30 = 0 se résout avec la formule quadratique en x = 5. Le plus grand nombre est donc 6." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Text in eine Gleichung übersetzen, mit der Mitternachtsformel lösen, negative Lösung verwerfen.", "fr": "En résumé : traduire le texte en équation, résoudre avec la formule quadratique, rejeter la solution négative." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Text → Gleichung", "expression": "Sachaufgabe → x² + px + q = 0" }
+      { "label": { "de": "Text → Gleichung", "fr": "Texte → Équation" }, "expression": { "de": "Sachaufgabe → x² + px + q = 0", "fr": "Problème concret → x² + px + q = 0" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Beispiele", "expression": "Flächenaufgaben, Zahlenrätsel" }
+      { "label": { "de": "Beispiele", "fr": "Exemples" }, "expression": { "de": "Flächenaufgaben, Zahlenrätsel", "fr": "Problèmes d'aires, énigmes numériques" } }
     ] } },
     { "beatId": "beat-numbers", "narrationRef": "numbers", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Ansatz", "expression": "x · (x + 1) = Produkt" },
-      { "label": "Umgeformt", "expression": "x² + x - Produkt = 0" }
+      { "label": { "de": "Ansatz", "fr": "Mise en équation" }, "expression": { "de": "x · (x + 1) = Produkt", "fr": "x · (x + 1) = produit" } },
+      { "label": { "de": "Umgeformt", "fr": "Transformé" }, "expression": { "de": "x² + x - Produkt = 0", "fr": "x² + x - produit = 0" } }
     ] } },
     { "beatId": "beat-rectangle", "narrationRef": "rectangle", "component": "AreaGridViz", "props": { "width": 5, "height": 7, "unit": "cm", "highlightArea": true } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gleichung", "expression": "x² + x - 30 = 0" },
-      { "label": "Mitternachtsformel", "expression": "x = (-1 ± √(1 + 120)) / 2" },
-      { "label": "Positive Lösung", "expression": "x = 5" },
-      { "label": "Größere Zahl", "expression": "5 + 1 = 6" }
+      { "label": { "de": "Gleichung", "fr": "Équation" }, "expression": "x² + x - 30 = 0" },
+      { "label": { "de": "Mitternachtsformel", "fr": "Formule quadratique" }, "expression": "x = (-1 ± √(1 + 120)) / 2" },
+      { "label": { "de": "Positive Lösung", "fr": "Solution positive" }, "expression": "x = 5" },
+      { "label": { "de": "Größere Zahl", "fr": "Plus grand nombre" }, "expression": "5 + 1 = 6" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Aufstellen → Mitternachtsformel → negative Lösung verwerfen" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Aufstellen → Mitternachtsformel → negative Lösung verwerfen", "fr": "Mise en équation → formule quadratique → rejeter la solution négative" } }
     ] } }
   ],
   "videoUrl": null

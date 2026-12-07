@@ -2,20 +2,20 @@
   "slug": "ms10-einheitskreis-periodische-funktionen-ep1",
   "topicSlug": "ms10-einheitskreis-periodische-funktionen",
   "topicRef": "M10 4.3",
-  "title": "Einheitskreis & periodische Vorgänge",
+  "title": { "de": "Einheitskreis & periodische Vorgänge", "fr": "Cercle trigonométrique et phénomènes périodiques" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Der Einheitskreis hat den Radius 1. Jeder Punkt auf ihm hat die Koordinaten (cos(Winkel) | sin(Winkel)) – so erweiterst du Sinus und Kosinus über 90 Grad hinaus." },
-    { "beatId": "why", "narration": "Viele Vorgänge wiederholen sich periodisch: Ebbe und Flut, Tageszeiten, Schwingungen – der Einheitskreis macht diese Wiederholung sichtbar." },
-    { "beatId": "coordinates", "narration": "Bei 0 Grad bist du am Punkt (1|0), bei 90 Grad am Punkt (0|1) – der Punkt wandert gegen den Uhrzeigersinn um den Kreis." },
-    { "beatId": "example", "narration": "Bei 180 Grad ist der Punkt (-1|0): cos(180°) ist -1, sin(180°) ist 0." },
-    { "beatId": "recap", "narration": "Zusammengefasst: y = sin(x) beschreibt periodische Vorgänge – die Kurve wiederholt sich alle 360 Grad, genau wie der Punkt auf dem Einheitskreis." }
+    { "beatId": "intro", "narration": { "de": "Der Einheitskreis hat den Radius 1. Jeder Punkt auf ihm hat die Koordinaten (cos(Winkel) | sin(Winkel)) – so erweiterst du Sinus und Kosinus über 90 Grad hinaus.", "fr": "Le cercle trigonométrique a un rayon de 1. Chaque point sur ce cercle a pour coordonnées (cos(angle) | sin(angle)) – cela permet d'étendre le sinus et le cosinus au-delà de 90 degrés." } },
+    { "beatId": "why", "narration": { "de": "Viele Vorgänge wiederholen sich periodisch: Ebbe und Flut, Tageszeiten, Schwingungen – der Einheitskreis macht diese Wiederholung sichtbar.", "fr": "Beaucoup de phénomènes se répètent périodiquement : les marées, les heures du jour, les oscillations – le cercle trigonométrique rend cette répétition visible." } },
+    { "beatId": "coordinates", "narration": { "de": "Bei 0 Grad bist du am Punkt (1|0), bei 90 Grad am Punkt (0|1) – der Punkt wandert gegen den Uhrzeigersinn um den Kreis.", "fr": "À 0 degré, tu es au point (1|0), à 90 degrés au point (0|1) – le point se déplace dans le sens inverse des aiguilles d'une montre autour du cercle." } },
+    { "beatId": "example", "narration": { "de": "Bei 180 Grad ist der Punkt (-1|0): cos(180°) ist -1, sin(180°) ist 0.", "fr": "À 180 degrés, le point est (-1|0) : cos(180°) est égal à -1, sin(180°) est égal à 0." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: y = sin(x) beschreibt periodische Vorgänge – die Kurve wiederholt sich alle 360 Grad, genau wie der Punkt auf dem Einheitskreis.", "fr": "En résumé : y = sin(x) décrit des phénomènes périodiques – la courbe se répète tous les 360 degrés, tout comme le point sur le cercle trigonométrique." } }
   ],
   "storyboard": [
-    { "beatId": "beat-intro", "narrationRef": "intro", "component": "CoordinatePlaneViz", "props": { "range": 2, "points": [ { "x": 1, "y": 0, "label": "0°" } ] } },
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "CoordinatePlaneViz", "props": { "range": 2, "points": [ { "x": 1, "y": 0, "label": { "de": "0°", "fr": "0°" } } ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Beispiele", "expression": "Gezeiten, Tageszeiten, Schwingungen" }
+      { "label": { "de": "Beispiele", "fr": "Exemples" }, "expression": { "de": "Gezeiten, Tageszeiten, Schwingungen", "fr": "Marées, heures du jour, oscillations" } }
     ] } },
     { "beatId": "beat-coordinates", "narrationRef": "coordinates", "component": "AnimatedCurveViz", "props": {
       "curveType": "circular",
@@ -23,13 +23,13 @@
       "startAngleDeg": 0,
       "sweepDeg": 360,
       "mover": "🔴",
-      "label": "Der Punkt wandert einmal gegen den Uhrzeigersinn um den Einheitskreis"
+      "label": { "de": "Der Punkt wandert einmal gegen den Uhrzeigersinn um den Einheitskreis", "fr": "Le point se déplace une fois dans le sens inverse des aiguilles d'une montre autour du cercle trigonométrique" }
     } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "CoordinatePlaneViz", "props": { "range": 2, "points": [
-      { "x": -1, "y": 0, "label": "180°" }
+      { "x": -1, "y": 0, "label": { "de": "180°", "fr": "180°" } }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Punkt bei Winkel α: (cos α | sin α)" }
+      { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "Punkt bei Winkel α: (cos α | sin α)", "fr": "Point à l'angle α : (cos α | sin α)" } }
     ] } }
   ],
   "videoUrl": null

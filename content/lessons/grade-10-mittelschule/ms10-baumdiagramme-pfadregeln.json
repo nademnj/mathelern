@@ -2,34 +2,34 @@
   "slug": "ms10-baumdiagramme-pfadregeln-ep1",
   "topicSlug": "ms10-baumdiagramme-pfadregeln",
   "topicRef": "M10 5.1",
-  "title": "Baumdiagramme & Pfadregeln",
+  "title": { "de": "Baumdiagramme & Pfadregeln", "fr": "Arbres de probabilité et règles des chemins" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Ein Baumdiagramm zeigt alle möglichen Ausgänge eines mehrstufigen Zufallsexperiments als Äste – jeder Ast trägt eine Wahrscheinlichkeit." },
-    { "beatId": "why", "narration": "Mit Baumdiagrammen behältst du bei mehreren Zufallsschritten den Überblick – zum Beispiel beim zweimaligen Ziehen aus einer Urne." },
-    { "beatId": "path_rule", "narration": "Die Pfadregel: Um die Wahrscheinlichkeit eines Pfades zu berechnen, multiplizierst du die Wahrscheinlichkeiten entlang des Weges." },
-    { "beatId": "example", "narration": "Eine Urne hat 3 rote und 2 blaue Kugeln. Du ziehst zweimal mit Zurücklegen. Die Wahrscheinlichkeit für 'rot dann blau' ist 3/5 mal 2/5, also 6/25." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Äste multiplizieren für einen Pfad, mehrere passende Pfade addierst du am Ende." }
+    { "beatId": "intro", "narration": { "de": "Ein Baumdiagramm zeigt alle möglichen Ausgänge eines mehrstufigen Zufallsexperiments als Äste – jeder Ast trägt eine Wahrscheinlichkeit.", "fr": "Un arbre de probabilité montre tous les résultats possibles d'une expérience aléatoire à plusieurs étapes sous forme de branches – chaque branche porte une probabilité." } },
+    { "beatId": "why", "narration": { "de": "Mit Baumdiagrammen behältst du bei mehreren Zufallsschritten den Überblick – zum Beispiel beim zweimaligen Ziehen aus einer Urne.", "fr": "Les arbres de probabilité t'aident à garder une vue d'ensemble lors de plusieurs étapes aléatoires – par exemple lors de deux tirages successifs dans une urne." } },
+    { "beatId": "path_rule", "narration": { "de": "Die Pfadregel: Um die Wahrscheinlichkeit eines Pfades zu berechnen, multiplizierst du die Wahrscheinlichkeiten entlang des Weges.", "fr": "La règle des chemins : pour calculer la probabilité d'un chemin, tu multiplies les probabilités le long du trajet." } },
+    { "beatId": "example", "narration": { "de": "Eine Urne hat 3 rote und 2 blaue Kugeln. Du ziehst zweimal mit Zurücklegen. Die Wahrscheinlichkeit für 'rot dann blau' ist 3/5 mal 2/5, also 6/25.", "fr": "Une urne contient 3 boules rouges et 2 boules bleues. Tu tires deux fois avec remise. La probabilité de « rouge puis bleu » est 3/5 fois 2/5, soit 6/25." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Äste multiplizieren für einen Pfad, mehrere passende Pfade addierst du am Ende.", "fr": "En résumé : on multiplie les branches pour un chemin, et on additionne à la fin les différents chemins qui correspondent." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "TreeDiagramViz", "props": {
-      "branches": [ { "label": "rot", "probability": "3/5" }, { "label": "blau", "probability": "2/5" } ],
-      "secondBranches": [ { "label": "rot", "probability": "3/5" }, { "label": "blau", "probability": "2/5" } ]
+      "branches": [ { "label": { "de": "rot", "fr": "rouge" }, "probability": "3/5" }, { "label": { "de": "blau", "fr": "bleu" }, "probability": "2/5" } ],
+      "secondBranches": [ { "label": { "de": "rot", "fr": "rouge" }, "probability": "3/5" }, { "label": { "de": "blau", "fr": "bleu" }, "probability": "2/5" } ]
     } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Mehrstufige Zufallsexperimente" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "Mehrstufige Zufallsexperimente", "fr": "Expériences aléatoires à plusieurs étapes" } }
     ] } },
     { "beatId": "beat-path-rule", "narrationRef": "path_rule", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Pfadregel", "expression": "P(Pfad) = P(Ast 1) · P(Ast 2) · ..." }
+      { "label": { "de": "Pfadregel", "fr": "Règle des chemins" }, "expression": { "de": "P(Pfad) = P(Ast 1) · P(Ast 2) · ...", "fr": "P(chemin) = P(branche 1) · P(branche 2) · ..." } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "TreeDiagramViz", "props": {
-      "branches": [ { "label": "rot", "probability": "3/5" }, { "label": "blau", "probability": "2/5" } ],
-      "secondBranches": [ { "label": "rot", "probability": "3/5" }, { "label": "blau", "probability": "2/5" } ],
+      "branches": [ { "label": { "de": "rot", "fr": "rouge" }, "probability": "3/5" }, { "label": { "de": "blau", "fr": "bleu" }, "probability": "2/5" } ],
+      "secondBranches": [ { "label": { "de": "rot", "fr": "rouge" }, "probability": "3/5" }, { "label": { "de": "blau", "fr": "bleu" }, "probability": "2/5" } ],
       "highlightPath": ["rot", "blau"]
     } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Entlang eines Pfades: multiplizieren" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Entlang eines Pfades: multiplizieren", "fr": "Le long d'un chemin : multiplier" } }
     ] } }
   ],
   "videoUrl": null

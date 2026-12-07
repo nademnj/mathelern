@@ -2,16 +2,16 @@
   "slug": "ms10-exponentielle-abnahme-zerfall-ep1",
   "topicSlug": "ms10-exponentielle-abnahme-zerfall",
   "topicRef": "M10 2.3",
-  "title": "Exponentielle Abnahme & radioaktiver Zerfall",
+  "title": { "de": "Exponentielle Abnahme & radioaktiver Zerfall", "fr": "Décroissance exponentielle et désintégration radioactive" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Nicht alles wächst – manches nimmt exponentiell ab. Statt mit einem Faktor größer als 1 zu multiplizieren, multiplizierst du jeden Schritt mit einem Faktor kleiner als 1." },
-    { "beatId": "why", "narration": "Schrumpfende Bevölkerungen, sinkende Kaufkraft durch Inflation oder der Zerfall radioaktiver Stoffe – all das folgt demselben Abnahme-Muster." },
-    { "beatId": "formula", "narration": "Die Formel: K(n) = K0 mal (1 minus p durch 100) hoch n. Der Faktor (1 minus p/100) ist kleiner als 1, deshalb wird der Wert immer kleiner." },
-    { "beatId": "halflife", "narration": "Ein besonderer Fall ist der radioaktive Zerfall: Nach der Halbwertszeit T ist immer genau die Hälfte der Substanz übrig – egal, wie viel es vorher war." },
-    { "beatId": "example", "narration": "Ein Stoff mit Halbwertszeit 5 Tage und Anfangsmenge 800 Gramm halbiert sich nach 5 Tagen auf 400 Gramm, nach 10 Tagen auf 200 Gramm, nach 15 Tagen auf 100 Gramm." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Exponentielle Abnahme multipliziert mit einem Faktor kleiner 1 – bei radioaktivem Zerfall halbiert sich die Menge nach jeder Halbwertszeit." }
+    { "beatId": "intro", "narration": { "de": "Nicht alles wächst – manches nimmt exponentiell ab. Statt mit einem Faktor größer als 1 zu multiplizieren, multiplizierst du jeden Schritt mit einem Faktor kleiner als 1.", "fr": "Tout ne croît pas – certaines choses décroissent de façon exponentielle. Au lieu de multiplier par un facteur supérieur à 1, tu multiplies chaque étape par un facteur inférieur à 1." } },
+    { "beatId": "why", "narration": { "de": "Schrumpfende Bevölkerungen, sinkende Kaufkraft durch Inflation oder der Zerfall radioaktiver Stoffe – all das folgt demselben Abnahme-Muster.", "fr": "Des populations qui diminuent, un pouvoir d'achat qui baisse à cause de l'inflation, ou la désintégration de substances radioactives – tout cela suit le même schéma de décroissance." } },
+    { "beatId": "formula", "narration": { "de": "Die Formel: K(n) = K0 mal (1 minus p durch 100) hoch n. Der Faktor (1 minus p/100) ist kleiner als 1, deshalb wird der Wert immer kleiner.", "fr": "La formule : K(n) = K0 fois (1 moins p sur 100) puissance n. Le facteur (1 - p/100) est inférieur à 1, c'est pourquoi la valeur devient toujours plus petite." } },
+    { "beatId": "halflife", "narration": { "de": "Ein besonderer Fall ist der radioaktive Zerfall: Nach der Halbwertszeit T ist immer genau die Hälfte der Substanz übrig – egal, wie viel es vorher war.", "fr": "Un cas particulier est la désintégration radioactive : après la demi-vie T, il reste toujours exactement la moitié de la substance – quelle que soit la quantité initiale." } },
+    { "beatId": "example", "narration": { "de": "Ein Stoff mit Halbwertszeit 5 Tage und Anfangsmenge 800 Gramm halbiert sich nach 5 Tagen auf 400 Gramm, nach 10 Tagen auf 200 Gramm, nach 15 Tagen auf 100 Gramm.", "fr": "Une substance avec une demi-vie de 5 jours et une quantité initiale de 800 grammes diminue de moitié après 5 jours à 400 grammes, après 10 jours à 200 grammes, après 15 jours à 100 grammes." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Exponentielle Abnahme multipliziert mit einem Faktor kleiner 1 – bei radioaktivem Zerfall halbiert sich die Menge nach jeder Halbwertszeit.", "fr": "En résumé : la décroissance exponentielle multiplie par un facteur inférieur à 1 – lors de la désintégration radioactive, la quantité diminue de moitié après chaque demi-vie." } }
   ],
   "storyboard": [
     {
@@ -20,8 +20,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Wachstum", "expression": "Faktor > 1" },
-          { "label": "Abnahme", "expression": "Faktor < 1" }
+          { "label": { "de": "Wachstum", "fr": "Croissance" }, "expression": "Faktor > 1" },
+          { "label": { "de": "Abnahme", "fr": "Décroissance" }, "expression": "Faktor < 1" }
         ]
       }
     },
@@ -31,7 +31,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Beispiele", "expression": "Bevölkerungsabnahme, Inflation, radioaktiver Zerfall" }
+          { "label": { "de": "Beispiele", "fr": "Exemples" }, "expression": { "de": "Bevölkerungsabnahme, Inflation, radioaktiver Zerfall", "fr": "Diminution de la population, inflation, désintégration radioactive" } }
         ]
       }
     },
@@ -41,7 +41,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Formel", "expression": "K(n) = K0 · (1 - p/100)^n" }
+          { "label": { "de": "Formel", "fr": "Formule" }, "expression": "K(n) = K0 · (1 - p/100)^n" }
         ]
       }
     },
@@ -51,8 +51,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Halbwertszeit", "expression": "N(t) = N0 · (1/2)^(t/T)" },
-          { "label": "Bedeutung", "expression": "Nach jeder Halbwertszeit T: Menge halbiert sich" }
+          { "label": { "de": "Halbwertszeit", "fr": "Demi-vie" }, "expression": "N(t) = N0 · (1/2)^(t/T)" },
+          { "label": { "de": "Bedeutung", "fr": "Signification" }, "expression": { "de": "Nach jeder Halbwertszeit T: Menge halbiert sich", "fr": "Après chaque demi-vie T : la quantité diminue de moitié" } }
         ]
       }
     },
@@ -67,7 +67,7 @@
         "xMin": 0,
         "xMax": 3,
         "mover": "☢️",
-        "label": "800 g, Halbwertszeit 5 Tage: 800 → 400 → 200 → 100"
+        "label": { "de": "800 g, Halbwertszeit 5 Tage: 800 → 400 → 200 → 100", "fr": "800 g, demi-vie 5 jours : 800 → 400 → 200 → 100" }
       }
     },
     {
@@ -76,7 +76,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Merksatz", "expression": "Halbwertszeit T: N(t) = N0 · (1/2)^(t/T)" }
+          { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Halbwertszeit T: N(t) = N0 · (1/2)^(t/T)", "fr": "Demi-vie T : N(t) = N0 · (1/2)^(t/T)" } }
         ]
       }
     }

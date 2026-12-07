@@ -2,34 +2,34 @@
   "slug": "ms10-kugel-oberflaeche-volumen-ep1",
   "topicSlug": "ms10-kugel-oberflaeche-volumen",
   "topicRef": "M10 3.1",
-  "title": "Kugel: Oberfläche und Volumen",
+  "title": { "de": "Kugel: Oberfläche und Volumen", "fr": "Sphère : surface et volume" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Eine Kugel ist rundum gleich weit vom Mittelpunkt entfernt – dieser Abstand ist der Radius r. Für Oberfläche und Volumen gibt es feste Formeln." },
-    { "beatId": "why", "narration": "Bälle, Planeten, Tropfen – viele Dinge sind kugelförmig. Mit den Formeln berechnest du, wie viel Material oder Volumen sie haben." },
-    { "beatId": "formulas", "narration": "Oberfläche: 4 mal π mal r zum Quadrat. Volumen: 4 Drittel mal π mal r hoch 3." },
-    { "beatId": "example", "narration": "Bei r = 5 cm ist die Oberfläche 4 mal π mal 25, also etwa 314,16 cm²." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Merke dir die beiden Formeln für Oberfläche und Volumen der Kugel – beide hängen nur vom Radius ab." }
+    { "beatId": "intro", "narration": { "de": "Eine Kugel ist rundum gleich weit vom Mittelpunkt entfernt – dieser Abstand ist der Radius r. Für Oberfläche und Volumen gibt es feste Formeln.", "fr": "Une sphère est à égale distance du centre dans toutes les directions – cette distance est le rayon r. Pour la surface et le volume, il existe des formules fixes." } },
+    { "beatId": "why", "narration": { "de": "Bälle, Planeten, Tropfen – viele Dinge sind kugelförmig. Mit den Formeln berechnest du, wie viel Material oder Volumen sie haben.", "fr": "Des balles, des planètes, des gouttes – beaucoup de choses ont une forme sphérique. Avec ces formules, tu calcules la quantité de matière ou le volume qu'elles ont." } },
+    { "beatId": "formulas", "narration": { "de": "Oberfläche: 4 mal π mal r zum Quadrat. Volumen: 4 Drittel mal π mal r hoch 3.", "fr": "Surface : 4 fois π fois r au carré. Volume : 4 tiers fois π fois r au cube." } },
+    { "beatId": "example", "narration": { "de": "Bei r = 5 cm ist die Oberfläche 4 mal π mal 25, also etwa 314,16 cm².", "fr": "Pour r = 5 cm, la surface est 4 fois π fois 25, soit environ 314,16 cm²." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Merke dir die beiden Formeln für Oberfläche und Volumen der Kugel – beide hängen nur vom Radius ab.", "fr": "En résumé : retiens les deux formules pour la surface et le volume de la sphère – les deux ne dépendent que du rayon." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Kugel", "expression": "Radius r = Abstand vom Mittelpunkt" }
+      { "label": { "de": "Kugel", "fr": "Sphère" }, "expression": { "de": "Radius r = Abstand vom Mittelpunkt", "fr": "Rayon r = distance au centre" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Beispiele", "expression": "Bälle, Planeten, Tropfen" }
+      { "label": { "de": "Beispiele", "fr": "Exemples" }, "expression": { "de": "Bälle, Planeten, Tropfen", "fr": "Balles, planètes, gouttes" } }
     ] } },
     { "beatId": "beat-formulas", "narrationRef": "formulas", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Oberfläche", "expression": "O = 4 · π · r²" },
-      { "label": "Volumen", "expression": "V = (4/3) · π · r³" }
+      { "label": { "de": "Oberfläche", "fr": "Surface" }, "expression": "O = 4 · π · r²" },
+      { "label": { "de": "Volumen", "fr": "Volume" }, "expression": "V = (4/3) · π · r³" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gegeben", "expression": "r = 5 cm" },
-      { "label": "Einsetzen", "expression": "O = 4 · π · 5²" },
-      { "label": "Ergebnis", "expression": "O ≈ 314,16 cm²" }
+      { "label": { "de": "Gegeben", "fr": "Donné" }, "expression": "r = 5 cm" },
+      { "label": { "de": "Einsetzen", "fr": "Substitution" }, "expression": "O = 4 · π · 5²" },
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "O ≈ 314,16 cm²" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "O = 4πr² ,  V = (4/3)πr³" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": "O = 4πr² ,  V = (4/3)πr³" }
     ] } }
   ],
   "videoUrl": null

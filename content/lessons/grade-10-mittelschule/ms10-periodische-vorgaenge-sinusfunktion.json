@@ -2,16 +2,16 @@
   "slug": "ms10-periodische-vorgaenge-sinusfunktion-ep1",
   "topicSlug": "ms10-periodische-vorgaenge-sinusfunktion",
   "topicRef": "M10 4.4",
-  "title": "Periodische Vorgänge mit der Sinusfunktion beschreiben",
+  "title": { "de": "Periodische Vorgänge mit der Sinusfunktion beschreiben", "fr": "Décrire des phénomènes périodiques avec la fonction sinus" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Ein Riesenrad dreht sich immer wieder auf dieselbe Weise – die Höhe einer Gondel über dem Boden wiederholt sich periodisch. Das beschreibst du mit der Sinusfunktion." },
-    { "beatId": "why", "narration": "Gezeiten, Schwingungen, Riesenräder – überall, wo sich etwas regelmäßig wiederholt, hilft dir eine Sinusfunktion, den Verlauf vorherzusagen." },
-    { "beatId": "formula", "narration": "Die Höhe zum Zeitpunkt t ist h von t gleich A mal Sinus von 2 Pi mal t durch T, plus M. Dabei ist A die Amplitude, T die Umlaufzeit, und M die mittlere Höhe." },
-    { "beatId": "cycle", "narration": "Nach einem Viertel der Umlaufzeit ist die Gondel am höchsten Punkt, nach der Hälfte wieder auf mittlerer Höhe, und nach drei Vierteln am niedrigsten Punkt." },
-    { "beatId": "example", "narration": "Bei A = 10 m, T = 24 min und M = 10 m ist die Höhe zum Start h(0) = 10 m, nach einem Viertel der Umlaufzeit h(6) = 20 m, der höchste Punkt." },
-    { "beatId": "recap", "narration": "Zusammengefasst: h(t) = A · sin(2π·t/T) + M beschreibt jeden periodischen Vorgang – die Werte wiederholen sich nach jeder vollen Periode T." }
+    { "beatId": "intro", "narration": { "de": "Ein Riesenrad dreht sich immer wieder auf dieselbe Weise – die Höhe einer Gondel über dem Boden wiederholt sich periodisch. Das beschreibst du mit der Sinusfunktion.", "fr": "Une grande roue tourne toujours de la même façon – la hauteur d'une nacelle au-dessus du sol se répète périodiquement. Tu décris cela avec la fonction sinus." } },
+    { "beatId": "why", "narration": { "de": "Gezeiten, Schwingungen, Riesenräder – überall, wo sich etwas regelmäßig wiederholt, hilft dir eine Sinusfunktion, den Verlauf vorherzusagen.", "fr": "Marées, oscillations, grandes roues – partout où quelque chose se répète régulièrement, une fonction sinus t'aide à prévoir son évolution." } },
+    { "beatId": "formula", "narration": { "de": "Die Höhe zum Zeitpunkt t ist h von t gleich A mal Sinus von 2 Pi mal t durch T, plus M. Dabei ist A die Amplitude, T die Umlaufzeit, und M die mittlere Höhe.", "fr": "La hauteur à l'instant t est h de t égal à A fois sinus de 2 pi fois t divisé par T, plus M. A est l'amplitude, T la période de révolution, et M la hauteur moyenne." } },
+    { "beatId": "cycle", "narration": { "de": "Nach einem Viertel der Umlaufzeit ist die Gondel am höchsten Punkt, nach der Hälfte wieder auf mittlerer Höhe, und nach drei Vierteln am niedrigsten Punkt.", "fr": "Après un quart de la période, la nacelle est au point le plus haut, après la moitié de nouveau à la hauteur moyenne, et après trois quarts au point le plus bas." } },
+    { "beatId": "example", "narration": { "de": "Bei A = 10 m, T = 24 min und M = 10 m ist die Höhe zum Start h(0) = 10 m, nach einem Viertel der Umlaufzeit h(6) = 20 m, der höchste Punkt.", "fr": "Avec A = 10 m, T = 24 min et M = 10 m, la hauteur au départ est h(0) = 10 m, après un quart de la période h(6) = 20 m, le point le plus haut." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: h(t) = A · sin(2π·t/T) + M beschreibt jeden periodischen Vorgang – die Werte wiederholen sich nach jeder vollen Periode T.", "fr": "En résumé : h(t) = A · sin(2π·t/T) + M décrit tout phénomène périodique – les valeurs se répètent après chaque période complète T." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "AnimatedCurveViz", "props": {
@@ -20,29 +20,29 @@
       "startAngleDeg": -90,
       "sweepDeg": 360,
       "mover": "🎡",
-      "label": "Eine Gondel bewegt sich einmal rundherum und ihre Höhe über dem Boden wiederholt sich periodisch"
+      "label": { "de": "Eine Gondel bewegt sich einmal rundherum und ihre Höhe über dem Boden wiederholt sich periodisch", "fr": "Une nacelle fait un tour complet et sa hauteur au-dessus du sol se répète périodiquement" }
     } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Beispiele", "expression": "Gezeiten, Schwingungen, Riesenräder" }
+      { "label": { "de": "Beispiele", "fr": "Exemples" }, "expression": { "de": "Gezeiten, Schwingungen, Riesenräder", "fr": "Marées, oscillations, grandes roues" } }
     ] } },
     { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Formel", "expression": "h(t) = A · sin(2π·t / T) + M" },
-      { "label": "A", "expression": "Amplitude" },
-      { "label": "T", "expression": "Umlaufzeit (Periode)" },
-      { "label": "M", "expression": "mittlere Höhe" }
+      { "label": { "de": "Formel", "fr": "Formule" }, "expression": "h(t) = A · sin(2π·t / T) + M" },
+      { "label": { "de": "A", "fr": "A" }, "expression": { "de": "Amplitude", "fr": "Amplitude" } },
+      { "label": { "de": "T", "fr": "T" }, "expression": { "de": "Umlaufzeit (Periode)", "fr": "Durée d'une révolution (période)" } },
+      { "label": { "de": "M", "fr": "M" }, "expression": { "de": "mittlere Höhe", "fr": "hauteur moyenne" } }
     ] } },
     { "beatId": "beat-cycle", "narrationRef": "cycle", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "t = T/4", "expression": "höchster Punkt" },
-      { "label": "t = T/2", "expression": "mittlere Höhe" },
-      { "label": "t = 3T/4", "expression": "niedrigster Punkt" }
+      { "label": { "de": "t = T/4", "fr": "t = T/4" }, "expression": { "de": "höchster Punkt", "fr": "point le plus haut" } },
+      { "label": { "de": "t = T/2", "fr": "t = T/2" }, "expression": { "de": "mittlere Höhe", "fr": "hauteur moyenne" } },
+      { "label": { "de": "t = 3T/4", "fr": "t = 3T/4" }, "expression": { "de": "niedrigster Punkt", "fr": "point le plus bas" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gegeben", "expression": "A = 10 m, T = 24 min, M = 10 m" },
-      { "label": "h(0)", "expression": "10 · sin(0°) + 10 = 10 m" },
-      { "label": "h(6)", "expression": "10 · sin(90°) + 10 = 20 m" }
+      { "label": { "de": "Gegeben", "fr": "Données" }, "expression": "A = 10 m, T = 24 min, M = 10 m" },
+      { "label": { "de": "h(0)", "fr": "h(0)" }, "expression": "10 · sin(0°) + 10 = 10 m" },
+      { "label": { "de": "h(6)", "fr": "h(6)" }, "expression": "10 · sin(90°) + 10 = 20 m" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "h(t) = A · sin(2π·t / T) + M" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": "h(t) = A · sin(2π·t / T) + M" }
     ] } }
   ],
   "videoUrl": null

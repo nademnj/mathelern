@@ -2,16 +2,16 @@
   "slug": "ms10-lineares-exponentielles-wachstum-vergleichen-ep1",
   "topicSlug": "ms10-lineares-exponentielles-wachstum-vergleichen",
   "topicRef": "M10 2.1",
-  "title": "Lineares und exponentielles Wachstum vergleichen",
+  "title": { "de": "Lineares und exponentielles Wachstum vergleichen", "fr": "Comparer croissance linéaire et croissance exponentielle" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Zwei Werte starten gleich, wachsen aber unterschiedlich: Der eine kommt jeden Schritt um denselben Betrag dazu, der andere wird jeden Schritt mit demselben Faktor multipliziert." },
-    { "beatId": "why", "narration": "Diesen Unterschied zu erkennen ist wichtig, weil exponentielles Wachstum auf Dauer jedes lineare Wachstum überholt – egal, wie klein der Faktor am Anfang aussieht." },
-    { "beatId": "linear_rule", "narration": "Lineares Wachstum: Du addierst jeden Schritt denselben Zuwachs L. Nach n Schritten gilt: Wert = Start plus L mal n." },
-    { "beatId": "exponential_rule", "narration": "Exponentielles Wachstum: Du multiplizierst jeden Schritt mit demselben Faktor f. Nach n Schritten gilt: Wert = Start mal f hoch n." },
-    { "beatId": "example", "narration": "Beide starten bei 5. Linear wächst der Wert um 3 pro Schritt, exponentiell verdoppelt er sich. Nach 2 Schritten steht es noch 11 gegen 20 – nach 6 Schritten schon 23 gegen 320." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Linear heißt gleichbleibender Zuwachs, exponentiell heißt gleichbleibender Faktor – und der Faktor gewinnt langfristig immer." }
+    { "beatId": "intro", "narration": { "de": "Zwei Werte starten gleich, wachsen aber unterschiedlich: Der eine kommt jeden Schritt um denselben Betrag dazu, der andere wird jeden Schritt mit demselben Faktor multipliziert.", "fr": "Deux valeurs partent du même point, mais croissent différemment : l'une augmente à chaque étape du même montant, l'autre est multipliée à chaque étape par le même facteur." } },
+    { "beatId": "why", "narration": { "de": "Diesen Unterschied zu erkennen ist wichtig, weil exponentielles Wachstum auf Dauer jedes lineare Wachstum überholt – egal, wie klein der Faktor am Anfang aussieht.", "fr": "Reconnaître cette différence est important, car la croissance exponentielle finit toujours par dépasser toute croissance linéaire – quelle que soit la petitesse apparente du facteur au départ." } },
+    { "beatId": "linear_rule", "narration": { "de": "Lineares Wachstum: Du addierst jeden Schritt denselben Zuwachs L. Nach n Schritten gilt: Wert = Start plus L mal n.", "fr": "Croissance linéaire : tu ajoutes à chaque étape le même accroissement L. Après n étapes : valeur = départ plus L fois n." } },
+    { "beatId": "exponential_rule", "narration": { "de": "Exponentielles Wachstum: Du multiplizierst jeden Schritt mit demselben Faktor f. Nach n Schritten gilt: Wert = Start mal f hoch n.", "fr": "Croissance exponentielle : tu multiplies à chaque étape par le même facteur f. Après n étapes : valeur = départ fois f puissance n." } },
+    { "beatId": "example", "narration": { "de": "Beide starten bei 5. Linear wächst der Wert um 3 pro Schritt, exponentiell verdoppelt er sich. Nach 2 Schritten steht es noch 11 gegen 20 – nach 6 Schritten schon 23 gegen 320.", "fr": "Les deux partent de 5. En croissance linéaire, la valeur augmente de 3 par étape ; en croissance exponentielle, elle double. Après 2 étapes, le score est encore de 11 contre 20 – après 6 étapes, déjà 23 contre 320." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Linear heißt gleichbleibender Zuwachs, exponentiell heißt gleichbleibender Faktor – und der Faktor gewinnt langfristig immer.", "fr": "En résumé : linéaire signifie accroissement constant, exponentiel signifie facteur constant – et le facteur gagne toujours à long terme." } }
   ],
   "storyboard": [
     {
@@ -20,8 +20,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Linear", "expression": "5, 8, 11, 14, ..." },
-          { "label": "Exponentiell", "expression": "5, 10, 20, 40, ..." }
+          { "label": { "de": "Linear", "fr": "Linéaire" }, "expression": "5, 8, 11, 14, ..." },
+          { "label": { "de": "Exponentiell", "fr": "Exponentiel" }, "expression": "5, 10, 20, 40, ..." }
         ]
       }
     },
@@ -31,7 +31,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Langfristig", "expression": "Exponentiell überholt linear immer" }
+          { "label": { "de": "Langfristig", "fr": "À long terme" }, "expression": { "de": "Exponentiell überholt linear immer", "fr": "L'exponentiel dépasse toujours le linéaire" } }
         ]
       }
     },
@@ -41,8 +41,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Regel", "expression": "Wert(n) = Start + L · n" },
-          { "label": "Beispiel", "expression": "5 + 3 · 2 = 11" }
+          { "label": { "de": "Regel", "fr": "Règle" }, "expression": { "de": "Wert(n) = Start + L · n", "fr": "Valeur(n) = Départ + L · n" } },
+          { "label": { "de": "Beispiel", "fr": "Exemple" }, "expression": "5 + 3 · 2 = 11" }
         ]
       }
     },
@@ -52,8 +52,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Regel", "expression": "Wert(n) = Start · f^n" },
-          { "label": "Beispiel", "expression": "5 · 2^2 = 20" }
+          { "label": { "de": "Regel", "fr": "Règle" }, "expression": { "de": "Wert(n) = Start · f^n", "fr": "Valeur(n) = Départ · f^n" } },
+          { "label": { "de": "Beispiel", "fr": "Exemple" }, "expression": "5 · 2^2 = 20" }
         ]
       }
     },
@@ -68,7 +68,7 @@
         "xMin": 0,
         "xMax": 6,
         "mover": "🐇",
-        "label": "Start 5: linear +3 pro Schritt vs. exponentiell ·2 pro Schritt – nach 6 Schritten 23 gegen 320"
+        "label": { "de": "Start 5: linear +3 pro Schritt vs. exponentiell ·2 pro Schritt – nach 6 Schritten 23 gegen 320", "fr": "Départ 5 : linéaire +3 par étape vs exponentiel ·2 par étape – après 6 étapes 23 contre 320" }
       }
     },
     {
@@ -77,7 +77,7 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Merksatz", "expression": "Linear: + Zuwachs | Exponentiell: · Faktor" }
+          { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "Linear: + Zuwachs | Exponentiell: · Faktor", "fr": "Linéaire : + accroissement | Exponentiel : · facteur" } }
         ]
       }
     }

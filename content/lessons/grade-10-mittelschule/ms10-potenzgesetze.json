@@ -2,41 +2,41 @@
   "slug": "ms10-potenzgesetze-ep1",
   "topicSlug": "ms10-potenzgesetze",
   "topicRef": "M10 1.1",
-  "title": "Potenzschreibweise & Potenzgesetze",
+  "title": { "de": "Potenzschreibweise & Potenzgesetze", "fr": "Écriture des puissances et règles des puissances" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
     {
       "beatId": "intro_history",
-      "narration": "Schon babylonische Tontafeln vor fast 4000 Jahren enthielten Tabellen mit Quadrat- und Kubikzahlen. Die kurze Schreibweise mit hochgestellter Zahl, die wir heute nutzen, führte aber erst 1637 der französische Mathematiker René Descartes ein – vorher schrieb man mühsam 'a mal a mal a' aus."
+      "narration": { "de": "Schon babylonische Tontafeln vor fast 4000 Jahren enthielten Tabellen mit Quadrat- und Kubikzahlen. Die kurze Schreibweise mit hochgestellter Zahl, die wir heute nutzen, führte aber erst 1637 der französische Mathematiker René Descartes ein – vorher schrieb man mühsam 'a mal a mal a' aus.", "fr": "Déjà, des tablettes d'argile babyloniennes datant de près de 4000 ans contenaient des tables de carrés et de cubes. Mais l'écriture courte avec un nombre en exposant que nous utilisons aujourd'hui n'a été introduite qu'en 1637 par le mathématicien français René Descartes – avant cela, on écrivait laborieusement « a fois a fois a »." }
     },
     {
       "beatId": "intro_why",
-      "narration": "Wir lernen Potenzen, weil sie extrem große und extrem kleine Zahlen handhabbar machen. Ohne sie müssten Wissenschaftler und Informatiker riesige Zahlenketten ausschreiben, statt kurz 2 hoch 30 zu notieren."
+      "narration": { "de": "Wir lernen Potenzen, weil sie extrem große und extrem kleine Zahlen handhabbar machen. Ohne sie müssten Wissenschaftler und Informatiker riesige Zahlenketten ausschreiben, statt kurz 2 hoch 30 zu notieren.", "fr": "Nous apprenons les puissances parce qu'elles rendent maniables les nombres extrêmement grands et extrêmement petits. Sans elles, les scientifiques et les informaticiens devraient écrire d'immenses suites de chiffres au lieu de noter simplement 2 puissance 30." }
     },
     {
       "beatId": "intro_realworld",
-      "narration": "Potenzen begegnen dir in der Technik ständig: Speichergrößen wie Gigabyte sind Zweierpotenzen, Erdbebenstärken auf der Richterskala wachsen exponentiell, und beim Zinseszins vermehrt sich Geld Jahr für Jahr um eine weitere Potenz."
+      "narration": { "de": "Potenzen begegnen dir in der Technik ständig: Speichergrößen wie Gigabyte sind Zweierpotenzen, Erdbebenstärken auf der Richterskala wachsen exponentiell, und beim Zinseszins vermehrt sich Geld Jahr für Jahr um eine weitere Potenz.", "fr": "Tu rencontres constamment des puissances dans la technologie : les capacités de stockage comme le gigaoctet sont des puissances de deux, l'intensité des tremblements de terre sur l'échelle de Richter croît de façon exponentielle, et avec les intérêts composés, l'argent se multiplie chaque année par une puissance supplémentaire." }
     },
     {
       "beatId": "intro",
-      "narration": "Stell dir vor, du verdoppelst eine Menge immer wieder: 2, 4, 8, 16... Statt 2·2·2·2 zu schreiben, schreiben wir kurz 2 hoch 4 – eine Potenz."
+      "narration": { "de": "Stell dir vor, du verdoppelst eine Menge immer wieder: 2, 4, 8, 16... Statt 2·2·2·2 zu schreiben, schreiben wir kurz 2 hoch 4 – eine Potenz.", "fr": "Imagine que tu doubles une quantité encore et encore : 2, 4, 8, 16... Au lieu d'écrire 2·2·2·2, on écrit simplement 2 puissance 4 – une puissance." }
     },
     {
       "beatId": "why",
-      "narration": "Potenzen sparen Schreibarbeit bei sehr großen Zahlen. 2 hoch 10 zu schreiben ist viel kürzer als zehnmal die 2 zu multiplizieren – und das Ergebnis ist 1024."
+      "narration": { "de": "Potenzen sparen Schreibarbeit bei sehr großen Zahlen. 2 hoch 10 zu schreiben ist viel kürzer als zehnmal die 2 zu multiplizieren – und das Ergebnis ist 1024.", "fr": "Les puissances permettent d'économiser de l'écriture pour les très grands nombres. Écrire 2 puissance 10 est beaucoup plus court que de multiplier dix fois le 2 – et le résultat est 1024." }
     },
     {
       "beatId": "product_rule",
-      "narration": "Erstes Potenzgesetz: Multiplizierst du zwei Potenzen mit gleicher Basis, addierst du die Exponenten. a hoch m mal a hoch n ist a hoch (m+n)."
+      "narration": { "de": "Erstes Potenzgesetz: Multiplizierst du zwei Potenzen mit gleicher Basis, addierst du die Exponenten. a hoch m mal a hoch n ist a hoch (m+n).", "fr": "Première règle des puissances : si tu multiplies deux puissances de même base, tu additionnes les exposants. a puissance m fois a puissance n égale a puissance (m+n)." }
     },
     {
       "beatId": "negative_exponent",
-      "narration": "Teilst du Potenzen mit gleicher Basis, subtrahierst du die Exponenten. Wird der Exponent dabei negativ, landest du im Nenner eines Bruchs: a hoch -n ist 1 durch a hoch n."
+      "narration": { "de": "Teilst du Potenzen mit gleicher Basis, subtrahierst du die Exponenten. Wird der Exponent dabei negativ, landest du im Nenner eines Bruchs: a hoch -n ist 1 durch a hoch n.", "fr": "Si tu divises des puissances de même base, tu soustrais les exposants. Si l'exposant devient négatif, tu te retrouves au dénominateur d'une fraction : a puissance -n égale 1 sur a puissance n." }
     },
     {
       "beatId": "reallife",
-      "narration": "Das nutzt du ständig: Ein Gigabyte sind 2 hoch 30 Byte, und beim Zinseszins wächst dein Geld jedes Jahr um einen weiteren Faktor – das lernst du in der nächsten Lektion genauer."
+      "narration": { "de": "Das nutzt du ständig: Ein Gigabyte sind 2 hoch 30 Byte, und beim Zinseszins wächst dein Geld jedes Jahr um einen weiteren Faktor – das lernst du in der nächsten Lektion genauer.", "fr": "Tu utilises cela constamment : un gigaoctet correspond à 2 puissance 30 octets, et avec les intérêts composés, ton argent croît chaque année d'un facteur supplémentaire – tu l'apprendras plus en détail dans la prochaine leçon." }
     }
   ],
   "storyboard": [
@@ -46,8 +46,8 @@
       "component": "LessonIntroViz",
       "props": {
         "phase": "history",
-        "heading": "Woher kommt die Potenzschreibweise?",
-        "body": "Babylonische Tontafeln zeigten vor fast 4000 Jahren schon Quadrat- und Kubikzahlen. Die hochgestellte Schreibweise aᵐ führte aber erst 1637 René Descartes ein."
+        "heading": { "de": "Woher kommt die Potenzschreibweise?", "fr": "D'où vient l'écriture des puissances ?" },
+        "body": { "de": "Babylonische Tontafeln zeigten vor fast 4000 Jahren schon Quadrat- und Kubikzahlen. Die hochgestellte Schreibweise aᵐ führte aber erst 1637 René Descartes ein.", "fr": "Des tablettes d'argile babyloniennes montraient déjà, il y a près de 4000 ans, des carrés et des cubes. Mais l'écriture en exposant aᵐ n'a été introduite qu'en 1637 par René Descartes." }
       }
     },
     {
@@ -56,8 +56,8 @@
       "component": "LessonIntroViz",
       "props": {
         "phase": "why",
-        "heading": "Warum lernen wir das?",
-        "body": "Potenzen machen riesige und winzige Zahlen handhabbar. Ohne sie müssten wir lange Zahlenketten ausschreiben statt kurz 2³⁰ zu notieren."
+        "heading": { "de": "Warum lernen wir das?", "fr": "Pourquoi apprend-on cela ?" },
+        "body": { "de": "Potenzen machen riesige und winzige Zahlen handhabbar. Ohne sie müssten wir lange Zahlenketten ausschreiben statt kurz 2³⁰ zu notieren.", "fr": "Les puissances rendent maniables les nombres immenses et minuscules. Sans elles, nous devrions écrire de longues suites de chiffres au lieu de noter simplement 2³⁰." }
       }
     },
     {
@@ -66,13 +66,21 @@
       "component": "LessonIntroViz",
       "props": {
         "phase": "realWorld",
-        "heading": "Wo begegnet dir das im echten Leben?",
-        "items": [
-          "💾 Speichergrößen wie Gigabyte sind Zweierpotenzen",
-          "🌍 Die Richterskala für Erdbeben wächst exponentiell",
-          "💰 Zinseszins: Geld wächst Jahr für Jahr um eine weitere Potenz",
-          "🦠 Bakterien verdoppeln sich potenzartig"
-        ]
+        "heading": { "de": "Wo begegnet dir das im echten Leben?", "fr": "Où rencontres-tu cela dans la vie réelle ?" },
+        "items": {
+          "de": [
+            "💾 Speichergrößen wie Gigabyte sind Zweierpotenzen",
+            "🌍 Die Richterskala für Erdbeben wächst exponentiell",
+            "💰 Zinseszins: Geld wächst Jahr für Jahr um eine weitere Potenz",
+            "🦠 Bakterien verdoppeln sich potenzartig"
+          ],
+          "fr": [
+            "💾 Les capacités de stockage comme le gigaoctet sont des puissances de deux",
+            "🌍 L'échelle de Richter pour les tremblements de terre croît de façon exponentielle",
+            "💰 Intérêts composés : l'argent croît chaque année d'une puissance supplémentaire",
+            "🦠 Les bactéries se multiplient par doublements, comme une puissance"
+          ]
+        }
       }
     },
     {
@@ -81,9 +89,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Wiederholte Multiplikation", "expression": "2 · 2 · 2 · 2" },
-          { "label": "Als Potenz", "expression": "2⁴" },
-          { "label": "Ergebnis", "expression": "2⁴ = 16" }
+          { "label": { "de": "Wiederholte Multiplikation", "fr": "Multiplication répétée" }, "expression": "2 · 2 · 2 · 2" },
+          { "label": { "de": "Als Potenz", "fr": "Sous forme de puissance" }, "expression": "2⁴" },
+          { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "2⁴ = 16" }
         ]
       }
     },
@@ -93,9 +101,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Lange Schreibweise", "expression": "2·2·2·2·2·2·2·2·2·2" },
-          { "label": "Kurze Schreibweise", "expression": "2¹⁰" },
-          { "label": "Ergebnis", "expression": "2¹⁰ = 1024" }
+          { "label": { "de": "Lange Schreibweise", "fr": "Écriture longue" }, "expression": "2·2·2·2·2·2·2·2·2·2" },
+          { "label": { "de": "Kurze Schreibweise", "fr": "Écriture courte" }, "expression": "2¹⁰" },
+          { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "2¹⁰ = 1024" }
         ]
       }
     },
@@ -105,9 +113,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Regel", "expression": "aᵐ · aⁿ = aᵐ⁺ⁿ" },
-          { "label": "Beispiel", "expression": "2³ · 2² = 2⁵" },
-          { "label": "Ergebnis", "expression": "2⁵ = 32" }
+          { "label": { "de": "Regel", "fr": "Règle" }, "expression": "aᵐ · aⁿ = aᵐ⁺ⁿ" },
+          { "label": { "de": "Beispiel", "fr": "Exemple" }, "expression": "2³ · 2² = 2⁵" },
+          { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "2⁵ = 32" }
         ]
       }
     },
@@ -117,9 +125,9 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "Regel", "expression": "aᵐ ÷ aⁿ = aᵐ⁻ⁿ" },
-          { "label": "Beispiel", "expression": "2² ÷ 2⁴ = 2⁻²" },
-          { "label": "Negativer Exponent", "expression": "2⁻² = 1/2² = 1/4" }
+          { "label": { "de": "Regel", "fr": "Règle" }, "expression": "aᵐ ÷ aⁿ = aᵐ⁻ⁿ" },
+          { "label": { "de": "Beispiel", "fr": "Exemple" }, "expression": "2² ÷ 2⁴ = 2⁻²" },
+          { "label": { "de": "Negativer Exponent", "fr": "Exposant négatif" }, "expression": "2⁻² = 1/2² = 1/4" }
         ]
       }
     },
@@ -129,8 +137,8 @@
       "component": "EquationStepReveal",
       "props": {
         "steps": [
-          { "label": "1 Gigabyte", "expression": "2³⁰ Byte" },
-          { "label": "In Zahlen", "expression": "≈ 1 073 741 824 Byte" }
+          { "label": { "de": "1 Gigabyte", "fr": "1 gigaoctet" }, "expression": "2³⁰ Byte" },
+          { "label": { "de": "In Zahlen", "fr": "En chiffres" }, "expression": "≈ 1 073 741 824 Byte" }
         ]
       }
     }

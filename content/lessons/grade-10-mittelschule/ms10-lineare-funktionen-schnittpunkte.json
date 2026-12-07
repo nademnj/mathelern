@@ -2,35 +2,35 @@
   "slug": "ms10-lineare-funktionen-schnittpunkte-ep1",
   "topicSlug": "ms10-lineare-funktionen-schnittpunkte",
   "topicRef": "M10 6.3",
-  "title": "Schnittpunkte von linearen Funktionen bestimmen",
+  "title": { "de": "Schnittpunkte von linearen Funktionen bestimmen", "fr": "Déterminer les points d'intersection de fonctions linéaires" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Zwei Geraden, die nicht parallel sind, schneiden sich in genau einem Punkt – dem Schnittpunkt." },
-    { "beatId": "why", "narration": "Schnittpunkte brauchst du zum Beispiel, um zu berechnen, wann zwei Angebote gleich teuer sind oder wann zwei Fahrzeuge sich treffen." },
-    { "beatId": "method", "narration": "Du setzt beide Funktionsgleichungen gleich und löst nach x auf. Das x setzt du dann in eine der Gleichungen ein, um y zu erhalten." },
-    { "beatId": "example", "narration": "Bei y = 2x - 1 und y = -x + 5 setzt du gleich: 2x - 1 = -x + 5, also 3x = 6, x = 2. Eingesetzt ergibt y = 3." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Gleichsetzen, nach x auflösen, dann x in eine Gleichung einsetzen, um y zu bekommen." }
+    { "beatId": "intro", "narration": { "de": "Zwei Geraden, die nicht parallel sind, schneiden sich in genau einem Punkt – dem Schnittpunkt.", "fr": "Deux droites qui ne sont pas parallèles se coupent en exactement un point – le point d'intersection." } },
+    { "beatId": "why", "narration": { "de": "Schnittpunkte brauchst du zum Beispiel, um zu berechnen, wann zwei Angebote gleich teuer sind oder wann zwei Fahrzeuge sich treffen.", "fr": "Tu as besoin des points d'intersection, par exemple, pour calculer à quel moment deux offres coûtent le même prix ou quand deux véhicules se rencontrent." } },
+    { "beatId": "method", "narration": { "de": "Du setzt beide Funktionsgleichungen gleich und löst nach x auf. Das x setzt du dann in eine der Gleichungen ein, um y zu erhalten.", "fr": "Tu égales les deux équations de fonction et tu résous par rapport à x. Tu remplaces ensuite x dans une des équations pour obtenir y." } },
+    { "beatId": "example", "narration": { "de": "Bei y = 2x - 1 und y = -x + 5 setzt du gleich: 2x - 1 = -x + 5, also 3x = 6, x = 2. Eingesetzt ergibt y = 3.", "fr": "Pour y = 2x - 1 et y = -x + 5, tu égales : 2x - 1 = -x + 5, donc 3x = 6, x = 2. En remplaçant, tu obtiens y = 3." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Gleichsetzen, nach x auflösen, dann x in eine Gleichung einsetzen, um y zu bekommen.", "fr": "En résumé : égaler les équations, résoudre par rapport à x, puis remplacer x dans une équation pour obtenir y." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "CoordinatePlaneViz", "props": { "range": 6, "points": [
-      { "x": 2, "y": 3, "label": "Schnittpunkt S" }
+      { "x": 2, "y": 3, "label": { "de": "Schnittpunkt S", "fr": "Point d'intersection S" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Gleicher Preis, Treffpunkt, Ausgleichsmenge" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "Gleicher Preis, Treffpunkt, Ausgleichsmenge", "fr": "Même prix, point de rencontre, quantité d'équilibre" } }
     ] } },
     { "beatId": "beat-method", "narrationRef": "method", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Schritt 1", "expression": "Gleichungen gleichsetzen" },
-      { "label": "Schritt 2", "expression": "Nach x auflösen, dann y berechnen" }
+      { "label": { "de": "Schritt 1", "fr": "Étape 1" }, "expression": { "de": "Gleichungen gleichsetzen", "fr": "Égaler les équations" } },
+      { "label": { "de": "Schritt 2", "fr": "Étape 2" }, "expression": { "de": "Nach x auflösen, dann y berechnen", "fr": "Résoudre par rapport à x, puis calculer y" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gleichsetzen", "expression": "2x - 1 = -x + 5" },
-      { "label": "Nach x auflösen", "expression": "3x = 6  →  x = 2" },
-      { "label": "y berechnen", "expression": "y = 2 · 2 - 1 = 3" },
-      { "label": "Schnittpunkt", "expression": "S(2 | 3)" }
+      { "label": { "de": "Gleichsetzen", "fr": "Égaler" }, "expression": "2x - 1 = -x + 5" },
+      { "label": { "de": "Nach x auflösen", "fr": "Résoudre par rapport à x" }, "expression": "3x = 6  →  x = 2" },
+      { "label": { "de": "y berechnen", "fr": "Calculer y" }, "expression": "y = 2 · 2 - 1 = 3" },
+      { "label": { "de": "Schnittpunkt", "fr": "Point d'intersection" }, "expression": "S(2 | 3)" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Gleichsetzen → x → y" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Gleichsetzen → x → y", "fr": "Égaler → x → y" } }
     ] } }
   ],
   "videoUrl": null

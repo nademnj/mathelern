@@ -2,40 +2,40 @@
   "slug": "ms10-quadratische-gleichungssysteme-ep1",
   "topicSlug": "ms10-quadratische-gleichungssysteme",
   "topicRef": "M10 7.8",
-  "title": "Gleichungssysteme mit quadratischen Gleichungen lösen",
+  "title": { "de": "Gleichungssysteme mit quadratischen Gleichungen lösen", "fr": "Résoudre des systèmes d'équations du second degré" },
   "episodeNumber": 1,
   "estimatedMinutes": 5,
   "script": [
-    { "beatId": "intro", "narration": "Eine Gerade kann eine Parabel schneiden – an diesen Schnittpunkten haben beide Funktionen den gleichen x- und y-Wert." },
-    { "beatId": "why", "narration": "Das brauchst du zum Beispiel, wenn du berechnen willst, wann eine geradlinige Bewegung eine parabelförmige Bahn kreuzt." },
-    { "beatId": "method", "narration": "Du setzt die Parabelgleichung gleich der Geradengleichung und bringst alles auf eine Seite – das ergibt eine quadratische Gleichung." },
-    { "beatId": "formula", "narration": "Diese quadratische Gleichung löst du wie gewohnt mit der Mitternachtsformel. Die beiden Lösungen sind die x-Koordinaten der Schnittpunkte." },
-    { "beatId": "example", "narration": "Bei y = x² - x - 6 und y = x - 3 setzt du gleich: x² - x - 6 = x - 3, also x² - 2x - 3 = 0. Das ergibt x₁ = -1 und x₂ = 3." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Gleichsetzen, umformen, Mitternachtsformel – die Lösungen sind die x-Koordinaten der Schnittpunkte." }
+    { "beatId": "intro", "narration": { "de": "Eine Gerade kann eine Parabel schneiden – an diesen Schnittpunkten haben beide Funktionen den gleichen x- und y-Wert.", "fr": "Une droite peut couper une parabole – en ces points d'intersection, les deux fonctions ont la même valeur de x et de y." } },
+    { "beatId": "why", "narration": { "de": "Das brauchst du zum Beispiel, wenn du berechnen willst, wann eine geradlinige Bewegung eine parabelförmige Bahn kreuzt.", "fr": "Tu en as besoin par exemple quand tu veux calculer à quel moment un mouvement rectiligne croise une trajectoire parabolique." } },
+    { "beatId": "method", "narration": { "de": "Du setzt die Parabelgleichung gleich der Geradengleichung und bringst alles auf eine Seite – das ergibt eine quadratische Gleichung.", "fr": "Tu poses l'équation de la parabole égale à l'équation de la droite et tu ramènes tout d'un côté – cela donne une équation du second degré." } },
+    { "beatId": "formula", "narration": { "de": "Diese quadratische Gleichung löst du wie gewohnt mit der Mitternachtsformel. Die beiden Lösungen sind die x-Koordinaten der Schnittpunkte.", "fr": "Tu résous cette équation du second degré comme d'habitude avec la formule quadratique. Les deux solutions sont les coordonnées x des points d'intersection." } },
+    { "beatId": "example", "narration": { "de": "Bei y = x² - x - 6 und y = x - 3 setzt du gleich: x² - x - 6 = x - 3, also x² - 2x - 3 = 0. Das ergibt x₁ = -1 und x₂ = 3.", "fr": "Pour y = x² - x - 6 et y = x - 3, tu poses l'égalité : x² - x - 6 = x - 3, donc x² - 2x - 3 = 0. Cela donne x₁ = -1 et x₂ = 3." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Gleichsetzen, umformen, Mitternachtsformel – die Lösungen sind die x-Koordinaten der Schnittpunkte.", "fr": "En résumé : égaler, transformer, formule quadratique – les solutions sont les coordonnées x des points d'intersection." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "CoordinatePlaneViz", "props": { "range": 6, "points": [
-      { "x": -1, "y": -4, "label": "S₁" },
-      { "x": 3, "y": 0, "label": "S₂" }
+      { "x": -1, "y": -4, "label": { "de": "S₁", "fr": "S₁" } },
+      { "x": 3, "y": 0, "label": { "de": "S₂", "fr": "S₂" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Gerade trifft auf Parabelbahn" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "Gerade trifft auf Parabelbahn", "fr": "Droite rencontre une trajectoire parabolique" } }
     ] } },
     { "beatId": "beat-method", "narrationRef": "method", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gegeben", "expression": "y = x² + px + q  und  y = mx + c" },
-      { "label": "Gleichsetzen", "expression": "x² + px + q = mx + c" }
+      { "label": { "de": "Gegeben", "fr": "Donné" }, "expression": { "de": "y = x² + px + q  und  y = mx + c", "fr": "y = x² + px + q  et  y = mx + c" } },
+      { "label": { "de": "Gleichsetzen", "fr": "Égaler" }, "expression": "x² + px + q = mx + c" }
     ] } },
     { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Umgeformt", "expression": "x² + (p-m)x + (q-c) = 0" },
-      { "label": "Mitternachtsformel", "expression": "x = (-(p-m) ± √((p-m)² - 4(q-c))) / 2" }
+      { "label": { "de": "Umgeformt", "fr": "Transformé" }, "expression": "x² + (p-m)x + (q-c) = 0" },
+      { "label": { "de": "Mitternachtsformel", "fr": "Formule quadratique" }, "expression": "x = (-(p-m) ± √((p-m)² - 4(q-c))) / 2" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gleichsetzen", "expression": "x² - x - 6 = x - 3" },
-      { "label": "Umgeformt", "expression": "x² - 2x - 3 = 0" },
-      { "label": "Lösungen", "expression": "x₁ = -1, x₂ = 3" }
+      { "label": { "de": "Gleichsetzen", "fr": "Égaler" }, "expression": "x² - x - 6 = x - 3" },
+      { "label": { "de": "Umgeformt", "fr": "Transformé" }, "expression": "x² - 2x - 3 = 0" },
+      { "label": { "de": "Lösungen", "fr": "Solutions" }, "expression": "x₁ = -1, x₂ = 3" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Gleichsetzen → Mitternachtsformel → Schnittpunkte" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Gleichsetzen → Mitternachtsformel → Schnittpunkte", "fr": "Égaler → formule quadratique → points d'intersection" } }
     ] } }
   ],
   "videoUrl": null

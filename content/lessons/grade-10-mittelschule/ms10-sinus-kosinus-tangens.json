@@ -2,32 +2,32 @@
   "slug": "ms10-sinus-kosinus-tangens-ep1",
   "topicSlug": "ms10-sinus-kosinus-tangens",
   "topicRef": "M10 4.1",
-  "title": "Sinus, Kosinus, Tangens im rechtwinkligen Dreieck",
+  "title": { "de": "Sinus, Kosinus, Tangens im rechtwinkligen Dreieck", "fr": "Sinus, cosinus, tangente dans le triangle rectangle" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "In einem rechtwinkligen Dreieck beschreiben Sinus, Kosinus und Tangens das Verhältnis zweier Seiten zueinander, abhängig vom Winkel." },
-    { "beatId": "why", "narration": "Mit diesen Verhältnissen kannst du aus zwei bekannten Seiten den Winkel bestimmen, oder aus einer Seite und einem bekannten Winkel die fehlende Seite berechnen." },
-    { "beatId": "definitions", "narration": "Sinus ist Gegenkathete durch Hypotenuse, Kosinus ist Ankathete durch Hypotenuse, Tangens ist Gegenkathete durch Ankathete." },
-    { "beatId": "example", "narration": "Der Tangens von 60 Grad ist etwa 1,73 – das ist ein fester Wert, mit dem du bei bekanntem Winkel sofort eine fehlende Seite berechnen kannst." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Merke dir die Eselsbrücke SOH-CAH-TOA – Sinus, Kosinus, Tangens als Seitenverhältnisse im rechtwinkligen Dreieck." }
+    { "beatId": "intro", "narration": { "de": "In einem rechtwinkligen Dreieck beschreiben Sinus, Kosinus und Tangens das Verhältnis zweier Seiten zueinander, abhängig vom Winkel.", "fr": "Dans un triangle rectangle, le sinus, le cosinus et la tangente décrivent le rapport entre deux côtés, en fonction de l'angle." } },
+    { "beatId": "why", "narration": { "de": "Mit diesen Verhältnissen kannst du aus zwei bekannten Seiten den Winkel bestimmen, oder aus einer Seite und einem bekannten Winkel die fehlende Seite berechnen.", "fr": "Grâce à ces rapports, tu peux déterminer l'angle à partir de deux côtés connus, ou calculer le côté manquant à partir d'un côté et d'un angle connu." } },
+    { "beatId": "definitions", "narration": { "de": "Sinus ist Gegenkathete durch Hypotenuse, Kosinus ist Ankathete durch Hypotenuse, Tangens ist Gegenkathete durch Ankathete.", "fr": "Le sinus est le côté opposé divisé par l'hypoténuse, le cosinus est le côté adjacent divisé par l'hypoténuse, la tangente est le côté opposé divisé par le côté adjacent." } },
+    { "beatId": "example", "narration": { "de": "Der Tangens von 60 Grad ist etwa 1,73 – das ist ein fester Wert, mit dem du bei bekanntem Winkel sofort eine fehlende Seite berechnen kannst.", "fr": "La tangente de 60 degrés est environ 1,73 – c'est une valeur fixe qui te permet de calculer immédiatement un côté manquant lorsque l'angle est connu." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Merke dir die Eselsbrücke SOH-CAH-TOA – Sinus, Kosinus, Tangens als Seitenverhältnisse im rechtwinkligen Dreieck.", "fr": "En résumé : retiens le moyen mnémotechnique SOH-CAH-TOA – sinus, cosinus, tangente comme rapports de côtés dans le triangle rectangle." } }
   ],
   "storyboard": [
-    { "beatId": "beat-intro", "narrationRef": "intro", "component": "AngleViz", "props": { "degrees": 50, "label": "α" } },
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "AngleViz", "props": { "degrees": 50, "label": { "de": "α", "fr": "α" } } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Höhe eines Turms aus Winkel und Entfernung" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "Höhe eines Turms aus Winkel und Entfernung", "fr": "Hauteur d'une tour à partir de l'angle et de la distance" } }
     ] } },
     { "beatId": "beat-definitions", "narrationRef": "definitions", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Sinus", "expression": "sin(α) = Gegenkathete / Hypotenuse" },
-      { "label": "Kosinus", "expression": "cos(α) = Ankathete / Hypotenuse" },
-      { "label": "Tangens", "expression": "tan(α) = Gegenkathete / Ankathete" }
+      { "label": { "de": "Sinus", "fr": "Sinus" }, "expression": { "de": "sin(α) = Gegenkathete / Hypotenuse", "fr": "sin(α) = côté opposé / hypoténuse" } },
+      { "label": { "de": "Kosinus", "fr": "Cosinus" }, "expression": { "de": "cos(α) = Ankathete / Hypotenuse", "fr": "cos(α) = côté adjacent / hypoténuse" } },
+      { "label": { "de": "Tangens", "fr": "Tangente" }, "expression": { "de": "tan(α) = Gegenkathete / Ankathete", "fr": "tan(α) = côté opposé / côté adjacent" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Aufgabe", "expression": "tan(60°) = ?" },
-      { "label": "Taschenrechner", "expression": "tan(60°) ≈ 1,73" }
+      { "label": { "de": "Aufgabe", "fr": "Exercice" }, "expression": "tan(60°) = ?" },
+      { "label": { "de": "Taschenrechner", "fr": "Calculatrice" }, "expression": "tan(60°) ≈ 1,73" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Eselsbrücke", "expression": "SOH - CAH - TOA" }
+      { "label": { "de": "Eselsbrücke", "fr": "Moyen mnémotechnique" }, "expression": "SOH - CAH - TOA" }
     ] } }
   ],
   "videoUrl": null

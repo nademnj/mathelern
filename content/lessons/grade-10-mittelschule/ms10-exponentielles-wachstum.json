@@ -2,26 +2,26 @@
   "slug": "ms10-exponentielles-wachstum-ep1",
   "topicSlug": "ms10-exponentielles-wachstum",
   "topicRef": "M10 2.2",
-  "title": "Exponentielles Wachstum: Kapital & Bevölkerung",
+  "title": { "de": "Exponentielles Wachstum: Kapital & Bevölkerung", "fr": "Croissance exponentielle : capital et population" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Bei linearem Wachstum kommt jedes Mal derselbe Betrag dazu. Bei exponentiellem Wachstum wird jedes Mal mit demselben Faktor multipliziert – das geht viel schneller." },
-    { "beatId": "why", "narration": "Zinseszins, Bevölkerungswachstum, radioaktiver Zerfall – überall, wo sich etwas um einen Prozentsatz verändert, wächst oder schrumpft es exponentiell." },
-    { "beatId": "formula", "narration": "Bei Zinseszins und Bevölkerungswachstum wächst der Wert um einen Prozentsatz p pro Zeitraum. Die Formel: K(n) = K0 mal (1 plus p durch 100) hoch n." },
-    { "beatId": "example", "narration": "Du legst 1000 Euro an, der Zinssatz beträgt 10 Prozent pro Jahr. Nach 3 Jahren hast du 1000 mal 1,1 hoch 3, also rund 1331 Euro." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Exponentielles Wachstum multipliziert statt zu addieren – ein fester Prozentsatz pro Zeitraum macht auf lange Sicht einen riesigen Unterschied." }
+    { "beatId": "intro", "narration": { "de": "Bei linearem Wachstum kommt jedes Mal derselbe Betrag dazu. Bei exponentiellem Wachstum wird jedes Mal mit demselben Faktor multipliziert – das geht viel schneller.", "fr": "Dans la croissance linéaire, le même montant s'ajoute chaque fois. Dans la croissance exponentielle, on multiplie chaque fois par le même facteur – ce qui va beaucoup plus vite." } },
+    { "beatId": "why", "narration": { "de": "Zinseszins, Bevölkerungswachstum, radioaktiver Zerfall – überall, wo sich etwas um einen Prozentsatz verändert, wächst oder schrumpft es exponentiell.", "fr": "Intérêts composés, croissance démographique, désintégration radioactive – partout où quelque chose varie d'un pourcentage, cela croît ou diminue de façon exponentielle." } },
+    { "beatId": "formula", "narration": { "de": "Bei Zinseszins und Bevölkerungswachstum wächst der Wert um einen Prozentsatz p pro Zeitraum. Die Formel: K(n) = K0 mal (1 plus p durch 100) hoch n.", "fr": "Avec les intérêts composés et la croissance démographique, la valeur croît d'un pourcentage p par période. La formule : K(n) = K0 fois (1 plus p sur 100) puissance n." } },
+    { "beatId": "example", "narration": { "de": "Du legst 1000 Euro an, der Zinssatz beträgt 10 Prozent pro Jahr. Nach 3 Jahren hast du 1000 mal 1,1 hoch 3, also rund 1331 Euro.", "fr": "Tu places 1000 euros, le taux d'intérêt est de 10 pour cent par an. Après 3 ans, tu as 1000 fois 1,1 puissance 3, soit environ 1331 euros." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Exponentielles Wachstum multipliziert statt zu addieren – ein fester Prozentsatz pro Zeitraum macht auf lange Sicht einen riesigen Unterschied.", "fr": "En résumé : la croissance exponentielle multiplie au lieu d'additionner – un pourcentage fixe par période fait une énorme différence sur le long terme." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Linear", "expression": "10, 20, 30, 40, ..." },
-      { "label": "Exponentiell", "expression": "10, 20, 40, 80, ..." }
+      { "label": { "de": "Linear", "fr": "Linéaire" }, "expression": "10, 20, 30, 40, ..." },
+      { "label": { "de": "Exponentiell", "fr": "Exponentiel" }, "expression": "10, 20, 40, 80, ..." }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Beispiele", "expression": "Zinseszins, Bevölkerung, radioaktiver Zerfall" }
+      { "label": { "de": "Beispiele", "fr": "Exemples" }, "expression": { "de": "Zinseszins, Bevölkerung, radioaktiver Zerfall", "fr": "Intérêts composés, population, désintégration radioactive" } }
     ] } },
     { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Formel", "expression": "K(n) = K0 · (1 + p/100)^n" }
+      { "label": { "de": "Formel", "fr": "Formule" }, "expression": "K(n) = K0 · (1 + p/100)^n" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "AnimatedCurveViz", "props": {
       "curveType": "exponential",
@@ -30,10 +30,10 @@
       "xMin": 0,
       "xMax": 3,
       "mover": "💰",
-      "label": "1000 € bei 10% Zinseszins pro Jahr: 1000 → 1100 → 1210 → 1331"
+      "label": { "de": "1000 € bei 10% Zinseszins pro Jahr: 1000 → 1100 → 1210 → 1331", "fr": "1000 € avec 10 % d'intérêts composés par an : 1000 → 1100 → 1210 → 1331" }
     } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Exponentiell: multiplizieren statt addieren" }
+      { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "Exponentiell: multiplizieren statt addieren", "fr": "Exponentiel : multiplier au lieu d'additionner" } }
     ] } }
   ],
   "videoUrl": null

@@ -2,35 +2,35 @@
   "slug": "ms10-logarithmus-einfuehrung-ep1",
   "topicSlug": "ms10-logarithmus-einfuehrung",
   "topicRef": "M10 1.3",
-  "title": "Logarithmus zur Exponentenermittlung",
+  "title": { "de": "Logarithmus zur Exponentenermittlung", "fr": "Le logarithme pour déterminer l'exposant" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Du kennst schon: 2 hoch 3 ist 8. Aber was, wenn du den Exponenten suchst? 2 hoch WAS ergibt 8? Genau das beantwortet der Logarithmus." },
-    { "beatId": "why", "narration": "Logarithmen helfen dir, Exponentialgleichungen zu lösen – zum Beispiel, wie viele Jahre es dauert, bis sich ein Betrag bei einem festen Wachstumsfaktor verdoppelt." },
-    { "beatId": "definition", "narration": "Der Logarithmus von b zur Basis a ist der Exponent, mit dem du a potenzieren musst, um b zu erhalten: a hoch log_a(b) = b." },
-    { "beatId": "example", "narration": "Log zur Basis 2 von 8 ist 3, weil 2 hoch 3 gleich 8 ist." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Der Logarithmus ist die Umkehrung des Potenzierens – er beantwortet die Frage 'welcher Exponent?'." }
+    { "beatId": "intro", "narration": { "de": "Du kennst schon: 2 hoch 3 ist 8. Aber was, wenn du den Exponenten suchst? 2 hoch WAS ergibt 8? Genau das beantwortet der Logarithmus.", "fr": "Tu connais déjà cela : 2 puissance 3 égale 8. Mais que se passe-t-il si tu cherches l'exposant ? 2 puissance QUOI donne 8 ? C'est exactement ce que répond le logarithme." } },
+    { "beatId": "why", "narration": { "de": "Logarithmen helfen dir, Exponentialgleichungen zu lösen – zum Beispiel, wie viele Jahre es dauert, bis sich ein Betrag bei einem festen Wachstumsfaktor verdoppelt.", "fr": "Les logarithmes t'aident à résoudre des équations exponentielles – par exemple, combien d'années il faut pour qu'un montant double avec un facteur de croissance fixe." } },
+    { "beatId": "definition", "narration": { "de": "Der Logarithmus von b zur Basis a ist der Exponent, mit dem du a potenzieren musst, um b zu erhalten: a hoch log_a(b) = b.", "fr": "Le logarithme de b en base a est l'exposant par lequel tu dois élever a pour obtenir b : a puissance log_a(b) égale b." } },
+    { "beatId": "example", "narration": { "de": "Log zur Basis 2 von 8 ist 3, weil 2 hoch 3 gleich 8 ist.", "fr": "Le logarithme de 8 en base 2 est 3, car 2 puissance 3 égale 8." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Der Logarithmus ist die Umkehrung des Potenzierens – er beantwortet die Frage 'welcher Exponent?'.", "fr": "En résumé : le logarithme est l'opération inverse de la mise en puissance – il répond à la question « quel exposant ? »." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Bekannt", "expression": "2³ = 8" },
-      { "label": "Gesucht", "expression": "2^? = 8" }
+      { "label": { "de": "Bekannt", "fr": "Connu" }, "expression": "2³ = 8" },
+      { "label": { "de": "Gesucht", "fr": "Cherché" }, "expression": "2^? = 8" }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Wachstumsfrage", "expression": "2^n = 16" },
-      { "label": "Gesucht", "expression": "n = ?" }
+      { "label": { "de": "Wachstumsfrage", "fr": "Question de croissance" }, "expression": "2^n = 16" },
+      { "label": { "de": "Gesucht", "fr": "Cherché" }, "expression": "n = ?" }
     ] } },
     { "beatId": "beat-definition", "narrationRef": "definition", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Definition", "expression": "a^(log_a(b)) = b" }
+      { "label": { "de": "Definition", "fr": "Définition" }, "expression": "a^(log_a(b)) = b" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Aufgabe", "expression": "log₂(8) = ?" },
-      { "label": "Probe", "expression": "2³ = 8" },
-      { "label": "Ergebnis", "expression": "log₂(8) = 3" }
+      { "label": { "de": "Aufgabe", "fr": "Exercice" }, "expression": "log₂(8) = ?" },
+      { "label": { "de": "Probe", "fr": "Vérification" }, "expression": "2³ = 8" },
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "log₂(8) = 3" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "log_a(b) = n  ⟺  a^n = b" }
+      { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": "log_a(b) = n  ⟺  a^n = b" }
     ] } }
   ],
   "videoUrl": null

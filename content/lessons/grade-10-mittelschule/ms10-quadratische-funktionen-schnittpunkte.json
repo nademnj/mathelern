@@ -2,41 +2,41 @@
   "slug": "ms10-quadratische-funktionen-schnittpunkte-ep1",
   "topicSlug": "ms10-quadratische-funktionen-schnittpunkte",
   "topicRef": "M10 7.7",
-  "title": "Achsenschnittpunkte und Schnittpunkte quadratischer Funktionen",
+  "title": { "de": "Achsenschnittpunkte und Schnittpunkte quadratischer Funktionen", "fr": "Points d'intersection avec les axes et intersections de fonctions du second degré" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Die Schnittpunkte einer Parabel mit der x-Achse heißen Nullstellen. Du findest sie, indem du die Funktionsgleichung gleich null setzt und nach x auflöst." },
-    { "beatId": "why", "narration": "Nullstellen zeigen dir, wo der Graph die x-Achse kreuzt – wichtig zum Beispiel bei Gewinnzonen oder Flugbahnen, wo du wissen willst, wann ein Wert null wird." },
-    { "beatId": "rein", "narration": "Bei einer rein-quadratischen Gleichung x² = c ziehst du einfach die Wurzel: x = plus/minus Wurzel aus c." },
-    { "beatId": "formula", "narration": "Bei einer gemischtquadratischen Gleichung x² + px + q = 0 nutzt du die Mitternachtsformel: x = (-p plus/minus Wurzel aus (p² - 4q)) durch 2." },
-    { "beatId": "example", "narration": "Bei x² - x - 6 = 0 ist p = -1 und q = -6. Eingesetzt: x = (1 plus/minus Wurzel aus (1 + 24)) durch 2 = (1 plus/minus 5) durch 2. Das ergibt x₁ = -2 und x₂ = 3." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Nullstellen = Schnittpunkte mit der x-Achse. Rein-quadratisch: Wurzel ziehen. Gemischtquadratisch: Mitternachtsformel anwenden." }
+    { "beatId": "intro", "narration": { "de": "Die Schnittpunkte einer Parabel mit der x-Achse heißen Nullstellen. Du findest sie, indem du die Funktionsgleichung gleich null setzt und nach x auflöst.", "fr": "Les points d'intersection d'une parabole avec l'axe des x s'appellent les racines. Tu les trouves en posant l'équation de la fonction égale à zéro et en résolvant pour x." } },
+    { "beatId": "why", "narration": { "de": "Nullstellen zeigen dir, wo der Graph die x-Achse kreuzt – wichtig zum Beispiel bei Gewinnzonen oder Flugbahnen, wo du wissen willst, wann ein Wert null wird.", "fr": "Les racines te montrent où le graphe croise l'axe des x – important par exemple pour les zones de profit ou les trajectoires, où tu veux savoir quand une valeur devient nulle." } },
+    { "beatId": "rein", "narration": { "de": "Bei einer rein-quadratischen Gleichung x² = c ziehst du einfach die Wurzel: x = plus/minus Wurzel aus c.", "fr": "Pour une équation purement quadratique x² = c, tu prends simplement la racine : x = plus/moins racine de c." } },
+    { "beatId": "formula", "narration": { "de": "Bei einer gemischtquadratischen Gleichung x² + px + q = 0 nutzt du die Mitternachtsformel: x = (-p plus/minus Wurzel aus (p² - 4q)) durch 2.", "fr": "Pour une équation quadratique mixte x² + px + q = 0, tu utilises la formule quadratique : x = (-p plus/moins racine de (p² - 4q)) divisé par 2." } },
+    { "beatId": "example", "narration": { "de": "Bei x² - x - 6 = 0 ist p = -1 und q = -6. Eingesetzt: x = (1 plus/minus Wurzel aus (1 + 24)) durch 2 = (1 plus/minus 5) durch 2. Das ergibt x₁ = -2 und x₂ = 3.", "fr": "Pour x² - x - 6 = 0, p = -1 et q = -6. En substituant : x = (1 plus/moins racine de (1 + 24)) divisé par 2 = (1 plus/moins 5) divisé par 2. Cela donne x₁ = -2 et x₂ = 3." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Nullstellen = Schnittpunkte mit der x-Achse. Rein-quadratisch: Wurzel ziehen. Gemischtquadratisch: Mitternachtsformel anwenden.", "fr": "En résumé : racines = points d'intersection avec l'axe des x. Purement quadratique : prendre la racine. Quadratique mixte : appliquer la formule quadratique." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "CoordinatePlaneViz", "props": { "range": 6, "points": [
-      { "x": -2, "y": 0, "label": "Nullstelle" },
-      { "x": 3, "y": 0, "label": "Nullstelle" }
+      { "x": -2, "y": 0, "label": { "de": "Nullstelle", "fr": "Racine" } },
+      { "x": 3, "y": 0, "label": { "de": "Nullstelle", "fr": "Racine" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "AnimatedCurveViz", "props": {
       "curveType": "quadratic", "a": 1, "b": -1, "c": -6, "xMin": -3, "xMax": 4,
-      "mover": "⚽", "label": "Die Parabel schneidet die x-Achse bei den Nullstellen"
+      "mover": "⚽", "label": { "de": "Die Parabel schneidet die x-Achse bei den Nullstellen", "fr": "La parabole croise l'axe des x aux racines" }
     } },
     { "beatId": "beat-rein", "narrationRef": "rein", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gleichung", "expression": "x² = c" },
-      { "label": "Wurzel ziehen", "expression": "x = ±√c" }
+      { "label": { "de": "Gleichung", "fr": "Équation" }, "expression": "x² = c" },
+      { "label": { "de": "Wurzel ziehen", "fr": "Extraction de racine" }, "expression": "x = ±√c" }
     ] } },
     { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gleichung", "expression": "x² + px + q = 0" },
-      { "label": "Mitternachtsformel", "expression": "x = (-p ± √(p² - 4q)) / 2" }
+      { "label": { "de": "Gleichung", "fr": "Équation" }, "expression": "x² + px + q = 0" },
+      { "label": { "de": "Mitternachtsformel", "fr": "Formule quadratique" }, "expression": "x = (-p ± √(p² - 4q)) / 2" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gleichung", "expression": "x² - x - 6 = 0" },
-      { "label": "Einsetzen", "expression": "x = (1 ± √(1 + 24)) / 2 = (1 ± 5) / 2" },
-      { "label": "Nullstellen", "expression": "x₁ = -2, x₂ = 3" }
+      { "label": { "de": "Gleichung", "fr": "Équation" }, "expression": "x² - x - 6 = 0" },
+      { "label": { "de": "Einsetzen", "fr": "Substitution" }, "expression": "x = (1 ± √(1 + 24)) / 2 = (1 ± 5) / 2" },
+      { "label": { "de": "Nullstellen", "fr": "Racines" }, "expression": "x₁ = -2, x₂ = 3" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Nullstellen: f(x) = 0 lösen" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Nullstellen: f(x) = 0 lösen", "fr": "Racines : résoudre f(x) = 0" } }
     ] } }
   ],
   "videoUrl": null

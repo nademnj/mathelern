@@ -2,33 +2,33 @@
   "slug": "ms10-trigonometrie-sachaufgaben-ep1",
   "topicSlug": "ms10-trigonometrie-sachaufgaben",
   "topicRef": "M10 4.2",
-  "title": "Trigonometrische Sachaufgaben",
+  "title": { "de": "Trigonometrische Sachaufgaben", "fr": "Problèmes concrets de trigonométrie" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "Jetzt wenden wir Sinus, Kosinus und Tangens auf echte Alltagssituationen an – mit einer Skizze als erstem Schritt." },
-    { "beatId": "why", "narration": "Landvermesser, Architekten und Piloten nutzen Trigonometrie ständig, um Höhen und Entfernungen zu berechnen, die sie nicht direkt messen können." },
-    { "beatId": "approach", "narration": "Zuerst zeichnest du ein rechtwinkliges Dreieck, markierst den bekannten Winkel und die bekannte Seite, dann wählst du die passende Formel." },
-    { "beatId": "example", "narration": "Eine Leiter steht im 65-Grad-Winkel an einer Wand, der Fußabstand beträgt 2 m. Die Höhe ist 2 mal tan(65°), also etwa 4,29 m." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Skizze zeichnen, bekannte Größen markieren, passende Formel wählen – so löst du jede trigonometrische Sachaufgabe." }
+    { "beatId": "intro", "narration": { "de": "Jetzt wenden wir Sinus, Kosinus und Tangens auf echte Alltagssituationen an – mit einer Skizze als erstem Schritt.", "fr": "Nous allons maintenant appliquer le sinus, le cosinus et la tangente à de vraies situations du quotidien – en commençant par un croquis." } },
+    { "beatId": "why", "narration": { "de": "Landvermesser, Architekten und Piloten nutzen Trigonometrie ständig, um Höhen und Entfernungen zu berechnen, die sie nicht direkt messen können.", "fr": "Les géomètres, les architectes et les pilotes utilisent constamment la trigonométrie pour calculer des hauteurs et des distances qu'ils ne peuvent pas mesurer directement." } },
+    { "beatId": "approach", "narration": { "de": "Zuerst zeichnest du ein rechtwinkliges Dreieck, markierst den bekannten Winkel und die bekannte Seite, dann wählst du die passende Formel.", "fr": "Tu commences par dessiner un triangle rectangle, tu marques l'angle connu et le côté connu, puis tu choisis la formule adaptée." } },
+    { "beatId": "example", "narration": { "de": "Eine Leiter steht im 65-Grad-Winkel an einer Wand, der Fußabstand beträgt 2 m. Die Höhe ist 2 mal tan(65°), also etwa 4,29 m.", "fr": "Une échelle est appuyée contre un mur avec un angle de 65 degrés, la distance au pied est de 2 m. La hauteur est 2 fois tan(65°), soit environ 4,29 m." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Skizze zeichnen, bekannte Größen markieren, passende Formel wählen – so löst du jede trigonometrische Sachaufgabe.", "fr": "En résumé : dessiner un croquis, marquer les grandeurs connues, choisir la formule adaptée – ainsi tu résous tout problème concret de trigonométrie." } }
   ],
   "storyboard": [
-    { "beatId": "beat-intro", "narrationRef": "intro", "component": "AngleViz", "props": { "degrees": 65, "label": "65°" } },
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "AngleViz", "props": { "degrees": 65, "label": { "de": "65°", "fr": "65°" } } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Berufe", "expression": "Landvermessung, Architektur, Luftfahrt" }
+      { "label": { "de": "Berufe", "fr": "Métiers" }, "expression": { "de": "Landvermessung, Architektur, Luftfahrt", "fr": "Géométrie topographique, architecture, aviation" } }
     ] } },
     { "beatId": "beat-approach", "narrationRef": "approach", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Schritt 1", "expression": "Skizze zeichnen" },
-      { "label": "Schritt 2", "expression": "Bekannte Größen markieren" },
-      { "label": "Schritt 3", "expression": "Passende Formel wählen" }
+      { "label": { "de": "Schritt 1", "fr": "Étape 1" }, "expression": { "de": "Skizze zeichnen", "fr": "Dessiner un croquis" } },
+      { "label": { "de": "Schritt 2", "fr": "Étape 2" }, "expression": { "de": "Bekannte Größen markieren", "fr": "Marquer les grandeurs connues" } },
+      { "label": { "de": "Schritt 3", "fr": "Étape 3" }, "expression": { "de": "Passende Formel wählen", "fr": "Choisir la formule adaptée" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Ansatz", "expression": "Höhe = Abstand · tan(Winkel)" },
-      { "label": "Einsetzen", "expression": "2 · tan(65°)" },
-      { "label": "Ergebnis", "expression": "≈ 4,29 m" }
+      { "label": { "de": "Ansatz", "fr": "Mise en équation" }, "expression": { "de": "Höhe = Abstand · tan(Winkel)", "fr": "Hauteur = distance · tan(angle)" } },
+      { "label": { "de": "Einsetzen", "fr": "Substitution" }, "expression": "2 · tan(65°)" },
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "≈ 4,29 m" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Skizze → Markieren → Formel wählen" }
+      { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": { "de": "Skizze → Markieren → Formel wählen", "fr": "Croquis → Marquer → Choisir la formule" } }
     ] } }
   ],
   "videoUrl": null

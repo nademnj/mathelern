@@ -2,20 +2,20 @@
   "slug": "ms10-quadratische-funktionen-normalform-scheitelpunktform-ep1",
   "topicSlug": "ms10-quadratische-funktionen-normalform-scheitelpunktform",
   "topicRef": "M10 7.2",
-  "title": "Quadratische Funktionen: Normalform ↔ Scheitelpunktform",
+  "title": { "de": "Quadratische Funktionen: Normalform ↔ Scheitelpunktform", "fr": "Fonctions du second degré : forme normale ↔ forme canonique" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Eine quadratische Funktion lässt sich auf zwei Arten schreiben: als Normalform y = x² + px + q oder als Scheitelpunktform y = (x - d)² + e." },
-    { "beatId": "why", "narration": "Die Scheitelpunktform zeigt dir sofort den höchsten oder tiefsten Punkt der Parabel – praktisch, um den Scheitelpunkt ohne Rechnung abzulesen." },
-    { "beatId": "formula", "narration": "Umrechnung: d ist -p durch 2, und e berechnest du, indem du d in die Normalform einsetzt." },
-    { "beatId": "example", "narration": "Bei y = x² - 4x + 1 ist d = -(-4)/2 = 2, und e = 2² - 4·2 + 1 = -3. Die Scheitelpunktform ist y = (x - 2)² - 3." },
-    { "beatId": "recap", "narration": "Zusammengefasst: d = -p/2 gibt dir die x-Koordinate, Einsetzen gibt dir die y-Koordinate des Scheitelpunkts." }
+    { "beatId": "intro", "narration": { "de": "Eine quadratische Funktion lässt sich auf zwei Arten schreiben: als Normalform y = x² + px + q oder als Scheitelpunktform y = (x - d)² + e.", "fr": "Une fonction du second degré peut s'écrire de deux façons : sous forme normale y = x² + px + q ou sous forme canonique y = (x - d)² + e." } },
+    { "beatId": "why", "narration": { "de": "Die Scheitelpunktform zeigt dir sofort den höchsten oder tiefsten Punkt der Parabel – praktisch, um den Scheitelpunkt ohne Rechnung abzulesen.", "fr": "La forme canonique te montre immédiatement le point le plus haut ou le plus bas de la parabole – pratique pour lire le sommet sans calcul." } },
+    { "beatId": "formula", "narration": { "de": "Umrechnung: d ist -p durch 2, und e berechnest du, indem du d in die Normalform einsetzt.", "fr": "Conversion : d est égal à -p divisé par 2, et tu calcules e en remplaçant d dans la forme normale." } },
+    { "beatId": "example", "narration": { "de": "Bei y = x² - 4x + 1 ist d = -(-4)/2 = 2, und e = 2² - 4·2 + 1 = -3. Die Scheitelpunktform ist y = (x - 2)² - 3.", "fr": "Pour y = x² - 4x + 1, d = -(-4)/2 = 2, et e = 2² - 4·2 + 1 = -3. La forme canonique est y = (x - 2)² - 3." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: d = -p/2 gibt dir die x-Koordinate, Einsetzen gibt dir die y-Koordinate des Scheitelpunkts.", "fr": "En résumé : d = -p/2 te donne l'abscisse, et le remplacement te donne l'ordonnée du sommet." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Normalform", "expression": "y = x² + px + q" },
-      { "label": "Scheitelpunktform", "expression": "y = (x - d)² + e" }
+      { "label": { "de": "Normalform", "fr": "Forme normale" }, "expression": "y = x² + px + q" },
+      { "label": { "de": "Scheitelpunktform", "fr": "Forme canonique" }, "expression": "y = (x - d)² + e" }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "AnimatedCurveViz", "props": {
       "curveType": "quadratic",
@@ -25,21 +25,21 @@
       "xMin": -1,
       "xMax": 5,
       "mover": "🔵",
-      "markVertex": "Scheitelpunkt S(2|-3)",
-      "label": "Der Scheitelpunkt ist der höchste oder tiefste Punkt der Parabel"
+      "markVertex": { "de": "Scheitelpunkt S(2|-3)", "fr": "Sommet S(2|-3)" },
+      "label": { "de": "Der Scheitelpunkt ist der höchste oder tiefste Punkt der Parabel", "fr": "Le sommet est le point le plus haut ou le plus bas de la parabole" }
     } },
     { "beatId": "beat-formula", "narrationRef": "formula", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "x-Koordinate", "expression": "d = -p / 2" },
-      { "label": "y-Koordinate", "expression": "e = d² + p·d + q" }
+      { "label": { "de": "x-Koordinate", "fr": "Abscisse" }, "expression": "d = -p / 2" },
+      { "label": { "de": "y-Koordinate", "fr": "Ordonnée" }, "expression": "e = d² + p·d + q" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gegeben", "expression": "y = x² - 4x + 1" },
-      { "label": "d berechnen", "expression": "d = -(-4)/2 = 2" },
-      { "label": "e berechnen", "expression": "e = 2² - 4·2 + 1 = -3" },
-      { "label": "Ergebnis", "expression": "y = (x - 2)² - 3" }
+      { "label": { "de": "Gegeben", "fr": "Donné" }, "expression": "y = x² - 4x + 1" },
+      { "label": { "de": "d berechnen", "fr": "Calculer d" }, "expression": "d = -(-4)/2 = 2" },
+      { "label": { "de": "e berechnen", "fr": "Calculer e" }, "expression": "e = 2² - 4·2 + 1 = -3" },
+      { "label": { "de": "Ergebnis", "fr": "Résultat" }, "expression": "y = (x - 2)² - 3" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "d = -p/2,  e = Funktionswert an der Stelle d" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "d = -p/2,  e = Funktionswert an der Stelle d", "fr": "d = -p/2, e = valeur de la fonction au point d" } }
     ] } }
   ],
   "videoUrl": null

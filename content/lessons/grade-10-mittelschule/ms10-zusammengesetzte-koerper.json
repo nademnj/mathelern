@@ -2,35 +2,35 @@
   "slug": "ms10-zusammengesetzte-koerper-ep1",
   "topicSlug": "ms10-zusammengesetzte-koerper",
   "topicRef": "M10 3.2",
-  "title": "Größen an zusammengesetzten Körpern berechnen",
+  "title": { "de": "Größen an zusammengesetzten Körpern berechnen", "fr": "Calculer des grandeurs sur des solides composés" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Ein zusammengesetzter Körper besteht aus mehreren einfachen Körpern, die aneinander oder aufeinander gesetzt sind – zum Beispiel ein Zylinder mit einer Halbkugel obendrauf." },
-    { "beatId": "why", "narration": "Silos, Raketenspitzen, Flaschen – viele Alltagsgegenstände sind zusammengesetzte Körper. Du berechnest Volumen und Oberfläche, indem du die einzelnen Formeln kombinierst." },
-    { "beatId": "approach", "narration": "Zuerst zerlegst du den Körper in seine Grundformen, berechnest jede Teilgröße einzeln, und addierst sie dann. Bei der Oberfläche lässt du verdeckte Flächen weg." },
-    { "beatId": "example", "narration": "Ein Silo aus einem Zylinder mit Radius 3 m, Höhe 5 m, und einer aufgesetzten Halbkugel mit Radius 3 m hat ein Volumen von Zylindervolumen plus Halbkugelvolumen, zusammen etwa 197,92 Kubikmeter." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Zerlege den Körper in Grundformen, rechne jede Teilgröße einzeln aus, und addiere sie – bei Flächen ohne die verdeckten Teile." }
+    { "beatId": "intro", "narration": { "de": "Ein zusammengesetzter Körper besteht aus mehreren einfachen Körpern, die aneinander oder aufeinander gesetzt sind – zum Beispiel ein Zylinder mit einer Halbkugel obendrauf.", "fr": "Un solide composé est constitué de plusieurs solides simples assemblés ou empilés les uns sur les autres – par exemple un cylindre avec une demi-sphère au-dessus." } },
+    { "beatId": "why", "narration": { "de": "Silos, Raketenspitzen, Flaschen – viele Alltagsgegenstände sind zusammengesetzte Körper. Du berechnest Volumen und Oberfläche, indem du die einzelnen Formeln kombinierst.", "fr": "Des silos, des pointes de fusée, des bouteilles – de nombreux objets du quotidien sont des solides composés. Tu calcules le volume et la surface en combinant les formules individuelles." } },
+    { "beatId": "approach", "narration": { "de": "Zuerst zerlegst du den Körper in seine Grundformen, berechnest jede Teilgröße einzeln, und addierst sie dann. Bei der Oberfläche lässt du verdeckte Flächen weg.", "fr": "D'abord, tu décomposes le solide en ses formes de base, tu calcules chaque grandeur partielle séparément, puis tu les additionnes. Pour la surface, tu omets les faces cachées." } },
+    { "beatId": "example", "narration": { "de": "Ein Silo aus einem Zylinder mit Radius 3 m, Höhe 5 m, und einer aufgesetzten Halbkugel mit Radius 3 m hat ein Volumen von Zylindervolumen plus Halbkugelvolumen, zusammen etwa 197,92 Kubikmeter.", "fr": "Un silo composé d'un cylindre de rayon 3 m, de hauteur 5 m, et d'une demi-sphère posée dessus de rayon 3 m a un volume égal au volume du cylindre plus le volume de la demi-sphère, soit au total environ 197,92 mètres cubes." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Zerlege den Körper in Grundformen, rechne jede Teilgröße einzeln aus, und addiere sie – bei Flächen ohne die verdeckten Teile.", "fr": "En résumé : décompose le solide en formes de base, calcule chaque grandeur partielle séparément, puis additionne-les – pour les surfaces, sans les parties cachées." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Zusammengesetzter Körper", "expression": "Zylinder + Halbkugel" }
+      { "label": { "de": "Zusammengesetzter Körper", "fr": "Solide composé" }, "expression": { "de": "Zylinder + Halbkugel", "fr": "Cylindre + demi-sphère" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Beispiele", "expression": "Silo, Raketenspitze, Flasche" }
+      { "label": { "de": "Beispiele", "fr": "Exemples" }, "expression": { "de": "Silo, Raketenspitze, Flasche", "fr": "Silo, pointe de fusée, bouteille" } }
     ] } },
     { "beatId": "beat-approach", "narrationRef": "approach", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Schritt 1", "expression": "In Grundformen zerlegen" },
-      { "label": "Schritt 2", "expression": "Jede Teilgröße einzeln berechnen" },
-      { "label": "Schritt 3", "expression": "Teilgrößen addieren (verdeckte Flächen weglassen)" }
+      { "label": { "de": "Schritt 1", "fr": "Étape 1" }, "expression": { "de": "In Grundformen zerlegen", "fr": "Décomposer en formes de base" } },
+      { "label": { "de": "Schritt 2", "fr": "Étape 2" }, "expression": { "de": "Jede Teilgröße einzeln berechnen", "fr": "Calculer chaque grandeur partielle séparément" } },
+      { "label": { "de": "Schritt 3", "fr": "Étape 3" }, "expression": { "de": "Teilgrößen addieren (verdeckte Flächen weglassen)", "fr": "Additionner les grandeurs partielles (omettre les faces cachées)" } }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Zylindervolumen", "expression": "V_Zylinder = π · 3² · 5 ≈ 141,37 m³" },
-      { "label": "Halbkugelvolumen", "expression": "V_Halbkugel = (2/3) · π · 3³ ≈ 56,55 m³" },
-      { "label": "Summe", "expression": "V ≈ 197,92 m³" }
+      { "label": { "de": "Zylindervolumen", "fr": "Volume du cylindre" }, "expression": { "de": "V_Zylinder = π · 3² · 5 ≈ 141,37 m³", "fr": "V_cylindre = π · 3² · 5 ≈ 141,37 m³" } },
+      { "label": { "de": "Halbkugelvolumen", "fr": "Volume de la demi-sphère" }, "expression": { "de": "V_Halbkugel = (2/3) · π · 3³ ≈ 56,55 m³", "fr": "V_demi-sphère = (2/3) · π · 3³ ≈ 56,55 m³" } },
+      { "label": { "de": "Summe", "fr": "Somme" }, "expression": "V ≈ 197,92 m³" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Zerlegen → einzeln berechnen → addieren" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Zerlegen → einzeln berechnen → addieren", "fr": "Décomposer → calculer séparément → additionner" } }
     ] } }
   ],
   "videoUrl": null

@@ -2,40 +2,40 @@
   "slug": "ms10-lineare-funktionen-achsenschnittpunkte-ep1",
   "topicSlug": "ms10-lineare-funktionen-achsenschnittpunkte",
   "topicRef": "M10 6.2",
-  "title": "Achsenschnittpunkte linearer Funktionen bestimmen",
+  "title": { "de": "Achsenschnittpunkte linearer Funktionen bestimmen", "fr": "Déterminer les points d'intersection d'une fonction linéaire avec les axes" },
   "episodeNumber": 1,
   "estimatedMinutes": 4,
   "script": [
-    { "beatId": "intro", "narration": "Eine Gerade y = mx + b schneidet die y-Achse und meist auch die x-Achse – diese beiden Punkte heißen Achsenschnittpunkte." },
-    { "beatId": "why", "narration": "Achsenschnittpunkte helfen dir, eine Gerade schnell zu zeichnen oder einzuordnen, zum Beispiel den Startwert oder den Zeitpunkt, an dem ein Wert null wird." },
-    { "beatId": "y_intercept", "narration": "Den y-Achsenabschnitt findest du, indem du x = 0 einsetzt: y = m · 0 + b = b." },
-    { "beatId": "x_intercept", "narration": "Den x-Achsenabschnitt, auch Nullstelle genannt, findest du, indem du y = 0 setzt und nach x auflöst: x = -b/m." },
-    { "beatId": "example", "narration": "Bei y = 2x - 6 ist der y-Achsenabschnitt b = -6. Für die Nullstelle setzt du 0 = 2x - 6, also x = 3." },
-    { "beatId": "recap", "narration": "Zusammengefasst: x = 0 einsetzen für den y-Achsenabschnitt, y = 0 einsetzen für die Nullstelle." }
+    { "beatId": "intro", "narration": { "de": "Eine Gerade y = mx + b schneidet die y-Achse und meist auch die x-Achse – diese beiden Punkte heißen Achsenschnittpunkte.", "fr": "Une droite y = mx + b coupe l'axe des ordonnées et, le plus souvent, aussi l'axe des abscisses – ces deux points s'appellent les points d'intersection avec les axes." } },
+    { "beatId": "why", "narration": { "de": "Achsenschnittpunkte helfen dir, eine Gerade schnell zu zeichnen oder einzuordnen, zum Beispiel den Startwert oder den Zeitpunkt, an dem ein Wert null wird.", "fr": "Les points d'intersection avec les axes t'aident à tracer ou à situer rapidement une droite, par exemple la valeur initiale ou le moment où une valeur devient nulle." } },
+    { "beatId": "y_intercept", "narration": { "de": "Den y-Achsenabschnitt findest du, indem du x = 0 einsetzt: y = m · 0 + b = b.", "fr": "Tu trouves l'ordonnée à l'origine en remplaçant x par 0 : y = m · 0 + b = b." } },
+    { "beatId": "x_intercept", "narration": { "de": "Den x-Achsenabschnitt, auch Nullstelle genannt, findest du, indem du y = 0 setzt und nach x auflöst: x = -b/m.", "fr": "Tu trouves l'abscisse à l'origine, aussi appelée zéro de la fonction, en posant y = 0 et en résolvant par rapport à x : x = -b/m." } },
+    { "beatId": "example", "narration": { "de": "Bei y = 2x - 6 ist der y-Achsenabschnitt b = -6. Für die Nullstelle setzt du 0 = 2x - 6, also x = 3.", "fr": "Pour y = 2x - 6, l'ordonnée à l'origine est b = -6. Pour le zéro, tu poses 0 = 2x - 6, donc x = 3." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: x = 0 einsetzen für den y-Achsenabschnitt, y = 0 einsetzen für die Nullstelle.", "fr": "En résumé : on remplace x par 0 pour obtenir l'ordonnée à l'origine, et y par 0 pour obtenir le zéro." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "CoordinatePlaneViz", "props": { "range": 6, "points": [
-      { "x": 0, "y": -6, "label": "y-Achsenabschnitt" },
-      { "x": 3, "y": 0, "label": "Nullstelle" }
+      { "x": 0, "y": -6, "label": { "de": "y-Achsenabschnitt", "fr": "ordonnée à l'origine" } },
+      { "x": 3, "y": 0, "label": { "de": "Nullstelle", "fr": "zéro" } }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Startwert, Nullstelle schnell ablesen" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "Startwert, Nullstelle schnell ablesen", "fr": "Lire rapidement la valeur initiale, le zéro" } }
     ] } },
     { "beatId": "beat-y-intercept", "narrationRef": "y_intercept", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Bedingung", "expression": "x = 0 einsetzen" },
-      { "label": "y-Achsenabschnitt", "expression": "y = m · 0 + b = b" }
+      { "label": { "de": "Bedingung", "fr": "Condition" }, "expression": { "de": "x = 0 einsetzen", "fr": "Remplacer x par 0" } },
+      { "label": { "de": "y-Achsenabschnitt", "fr": "Ordonnée à l'origine" }, "expression": "y = m · 0 + b = b" }
     ] } },
     { "beatId": "beat-x-intercept", "narrationRef": "x_intercept", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Bedingung", "expression": "y = 0 setzen" },
-      { "label": "Nach x auflösen", "expression": "x = -b / m" }
+      { "label": { "de": "Bedingung", "fr": "Condition" }, "expression": { "de": "y = 0 setzen", "fr": "Poser y = 0" } },
+      { "label": { "de": "Nach x auflösen", "fr": "Résoudre par rapport à x" }, "expression": "x = -b / m" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gleichung", "expression": "y = 2x - 6" },
-      { "label": "y-Achsenabschnitt", "expression": "b = -6" },
-      { "label": "Nullstelle", "expression": "0 = 2x - 6  →  x = 3" }
+      { "label": { "de": "Gleichung", "fr": "Équation" }, "expression": "y = 2x - 6" },
+      { "label": { "de": "y-Achsenabschnitt", "fr": "Ordonnée à l'origine" }, "expression": "b = -6" },
+      { "label": { "de": "Nullstelle", "fr": "Zéro" }, "expression": "0 = 2x - 6  →  x = 3" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "y-Achse: x = 0.  x-Achse: y = 0." }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "y-Achse: x = 0.  x-Achse: y = 0.", "fr": "Axe des ordonnées : x = 0.  Axe des abscisses : y = 0." } }
     ] } }
   ],
   "videoUrl": null

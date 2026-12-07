@@ -2,38 +2,38 @@
   "slug": "ms10-binomische-formeln-ep1",
   "topicSlug": "ms10-binomische-formeln",
   "topicRef": "M10 7.1",
-  "title": "Die binomischen Formeln verstehen und anwenden",
+  "title": { "de": "Die binomischen Formeln verstehen und anwenden", "fr": "Comprendre et appliquer les identités remarquables" },
   "episodeNumber": 1,
   "estimatedMinutes": 5,
   "script": [
-    { "beatId": "intro", "narration": "Die binomischen Formeln sind drei feste Muster, mit denen du bestimmte Klammerausdrücke ohne langes Ausmultiplizieren direkt umformen kannst." },
-    { "beatId": "why", "narration": "Sie sparen dir Rechenzeit und helfen dir später, quadratische Gleichungen und Terme schneller zu vereinfachen oder zu faktorisieren." },
-    { "beatId": "first", "narration": "Erste binomische Formel: (a + b) hoch 2 gleich a hoch 2 plus 2ab plus b hoch 2." },
-    { "beatId": "second", "narration": "Zweite binomische Formel: (a - b) hoch 2 gleich a hoch 2 minus 2ab plus b hoch 2." },
-    { "beatId": "third", "narration": "Dritte binomische Formel: (a + b) mal (a - b) gleich a hoch 2 minus b hoch 2." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Erkenne das Muster, setze a und b ein, und du erhältst die ausmultiplizierte Form ohne einzeln auszumultiplizieren." }
+    { "beatId": "intro", "narration": { "de": "Die binomischen Formeln sind drei feste Muster, mit denen du bestimmte Klammerausdrücke ohne langes Ausmultiplizieren direkt umformen kannst.", "fr": "Les identités remarquables sont trois modèles fixes qui te permettent de transformer directement certaines expressions entre parenthèses sans long développement." } },
+    { "beatId": "why", "narration": { "de": "Sie sparen dir Rechenzeit und helfen dir später, quadratische Gleichungen und Terme schneller zu vereinfachen oder zu faktorisieren.", "fr": "Elles te font gagner du temps de calcul et t'aident plus tard à simplifier ou à factoriser plus rapidement des équations du second degré et des expressions." } },
+    { "beatId": "first", "narration": { "de": "Erste binomische Formel: (a + b) hoch 2 gleich a hoch 2 plus 2ab plus b hoch 2.", "fr": "Première identité remarquable : (a + b) au carré est égal à a au carré plus 2ab plus b au carré." } },
+    { "beatId": "second", "narration": { "de": "Zweite binomische Formel: (a - b) hoch 2 gleich a hoch 2 minus 2ab plus b hoch 2.", "fr": "Deuxième identité remarquable : (a - b) au carré est égal à a au carré moins 2ab plus b au carré." } },
+    { "beatId": "third", "narration": { "de": "Dritte binomische Formel: (a + b) mal (a - b) gleich a hoch 2 minus b hoch 2.", "fr": "Troisième identité remarquable : (a + b) multiplié par (a - b) est égal à a au carré moins b au carré." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Erkenne das Muster, setze a und b ein, und du erhältst die ausmultiplizierte Form ohne einzeln auszumultiplizieren.", "fr": "En résumé : reconnais le modèle, remplace a et b, et tu obtiens la forme développée sans tout développer terme à terme." } }
   ],
   "storyboard": [
     { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Drei Muster", "expression": "(a+b)², (a-b)², (a+b)(a-b)" }
+      { "label": { "de": "Drei Muster", "fr": "Trois modèles" }, "expression": "(a+b)², (a-b)², (a+b)(a-b)" }
     ] } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Nutzen", "expression": "Schnelles Ausmultiplizieren & Faktorisieren" }
+      { "label": { "de": "Nutzen", "fr": "Utilité" }, "expression": { "de": "Schnelles Ausmultiplizieren & Faktorisieren", "fr": "Développement et factorisation rapides" } }
     ] } },
     { "beatId": "beat-first", "narrationRef": "first", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "1. binomische Formel", "expression": "(a + b)² = a² + 2ab + b²" },
-      { "label": "Beispiel", "expression": "(x + 3)² = x² + 6x + 9" }
+      { "label": { "de": "1. binomische Formel", "fr": "1ère identité remarquable" }, "expression": "(a + b)² = a² + 2ab + b²" },
+      { "label": { "de": "Beispiel", "fr": "Exemple" }, "expression": "(x + 3)² = x² + 6x + 9" }
     ] } },
     { "beatId": "beat-second", "narrationRef": "second", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "2. binomische Formel", "expression": "(a - b)² = a² - 2ab + b²" },
-      { "label": "Beispiel", "expression": "(x - 4)² = x² - 8x + 16" }
+      { "label": { "de": "2. binomische Formel", "fr": "2e identité remarquable" }, "expression": "(a - b)² = a² - 2ab + b²" },
+      { "label": { "de": "Beispiel", "fr": "Exemple" }, "expression": "(x - 4)² = x² - 8x + 16" }
     ] } },
     { "beatId": "beat-third", "narrationRef": "third", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "3. binomische Formel", "expression": "(a + b)(a - b) = a² - b²" },
-      { "label": "Beispiel", "expression": "(x + 5)(x - 5) = x² - 25" }
+      { "label": { "de": "3. binomische Formel", "fr": "3e identité remarquable" }, "expression": "(a + b)(a - b) = a² - b²" },
+      { "label": { "de": "Beispiel", "fr": "Exemple" }, "expression": "(x + 5)(x - 5) = x² - 25" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "Muster erkennen → a, b einsetzen" }
+      { "label": { "de": "Merksatz", "fr": "À retenir" }, "expression": { "de": "Muster erkennen → a, b einsetzen", "fr": "Reconnaître le modèle → remplacer a, b" } }
     ] } }
   ],
   "videoUrl": null

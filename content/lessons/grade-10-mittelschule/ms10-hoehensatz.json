@@ -2,31 +2,31 @@
   "slug": "ms10-hoehensatz-ep1",
   "topicSlug": "ms10-hoehensatz",
   "topicRef": "M10 3.6",
-  "title": "Höhensatz",
+  "title": { "de": "Höhensatz", "fr": "Théorème de la hauteur" },
   "episodeNumber": 1,
   "estimatedMinutes": 3,
   "script": [
-    { "beatId": "intro", "narration": "In einem rechtwinkligen Dreieck teilt die Höhe auf die Hypotenuse diese in zwei Abschnitte p und q. Daraus ergibt sich der Höhensatz." },
-    { "beatId": "why", "narration": "Der Höhensatz hilft dir, die Höhe eines rechtwinkligen Dreiecks zu berechnen, ohne den Satz des Pythagoras direkt zu benutzen." },
-    { "beatId": "hoehensatz", "narration": "Der Höhensatz: Die Höhe zum Quadrat ist gleich p mal q – das Produkt der beiden Hypotenusenabschnitte." },
-    { "beatId": "example", "narration": "Bei p = 4 cm und q = 9 cm ist h hoch 2 gleich 36, also h gleich 6 cm." },
-    { "beatId": "recap", "narration": "Zusammengefasst: Der Höhensatz verbindet die Höhe eines rechtwinkligen Dreiecks mit den beiden Hypotenusenabschnitten." }
+    { "beatId": "intro", "narration": { "de": "In einem rechtwinkligen Dreieck teilt die Höhe auf die Hypotenuse diese in zwei Abschnitte p und q. Daraus ergibt sich der Höhensatz.", "fr": "Dans un triangle rectangle, la hauteur relative à l'hypoténuse la divise en deux segments p et q. On en déduit le théorème de la hauteur." } },
+    { "beatId": "why", "narration": { "de": "Der Höhensatz hilft dir, die Höhe eines rechtwinkligen Dreiecks zu berechnen, ohne den Satz des Pythagoras direkt zu benutzen.", "fr": "Le théorème de la hauteur t'aide à calculer la hauteur d'un triangle rectangle sans utiliser directement le théorème de Pythagore." } },
+    { "beatId": "hoehensatz", "narration": { "de": "Der Höhensatz: Die Höhe zum Quadrat ist gleich p mal q – das Produkt der beiden Hypotenusenabschnitte.", "fr": "Le théorème de la hauteur : le carré de la hauteur est égal à p fois q – le produit des deux segments de l'hypoténuse." } },
+    { "beatId": "example", "narration": { "de": "Bei p = 4 cm und q = 9 cm ist h hoch 2 gleich 36, also h gleich 6 cm.", "fr": "Pour p = 4 cm et q = 9 cm, h au carré est égal à 36, donc h est égal à 6 cm." } },
+    { "beatId": "recap", "narration": { "de": "Zusammengefasst: Der Höhensatz verbindet die Höhe eines rechtwinkligen Dreiecks mit den beiden Hypotenusenabschnitten.", "fr": "En résumé : le théorème de la hauteur relie la hauteur d'un triangle rectangle aux deux segments de l'hypoténuse." } }
   ],
   "storyboard": [
-    { "beatId": "beat-intro", "narrationRef": "intro", "component": "AngleViz", "props": { "degrees": 90, "label": "90°" } },
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "AngleViz", "props": { "degrees": 90, "label": { "de": "90°", "fr": "90°" } } },
     { "beatId": "beat-why", "narrationRef": "why", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Anwendung", "expression": "Höhe eines rechtwinkligen Dreiecks berechnen" }
+      { "label": { "de": "Anwendung", "fr": "Application" }, "expression": { "de": "Höhe eines rechtwinkligen Dreiecks berechnen", "fr": "Calculer la hauteur d'un triangle rectangle" } }
     ] } },
     { "beatId": "beat-hoehensatz", "narrationRef": "hoehensatz", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Höhensatz", "expression": "h² = p · q" }
+      { "label": { "de": "Höhensatz", "fr": "Théorème de la hauteur" }, "expression": "h² = p · q" }
     ] } },
     { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Gegeben", "expression": "p = 4, q = 9" },
-      { "label": "Einsetzen", "expression": "h² = 4 · 9 = 36" },
-      { "label": "Wurzel ziehen", "expression": "h = √36 = 6" }
+      { "label": { "de": "Gegeben", "fr": "Données" }, "expression": "p = 4, q = 9" },
+      { "label": { "de": "Einsetzen", "fr": "Substitution" }, "expression": "h² = 4 · 9 = 36" },
+      { "label": { "de": "Wurzel ziehen", "fr": "Extraction de la racine" }, "expression": "h = √36 = 6" }
     ] } },
     { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [
-      { "label": "Merksatz", "expression": "h² = p · q" }
+      { "label": { "de": "Merksatz", "fr": "Règle à retenir" }, "expression": "h² = p · q" }
     ] } }
   ],
   "videoUrl": null
