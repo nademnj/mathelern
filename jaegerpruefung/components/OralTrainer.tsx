@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { OralSection } from "@/lib/content/schema";
 import { rateOral, useProgress } from "@/lib/client/progress";
 import { ChatPanel } from "./ChatPanel";
 import { SpeakButton } from "./SpeakButton";
+import { BookmarkButton } from "./BookmarkButton";
 
 type Titled = OralSection & { order: number; titleDe: string; titleEn: string };
 
@@ -22,6 +23,22 @@ export function OralTrainer({ sections }: { sections: Titled[] }) {
   const [open, setOpen] = useState<Set<string>>(new Set());
   const [showEn, setShowEn] = useState(false);
   const section = sections.find((s) => s.sectionId === active) ?? sections[0];
+
+  // Opened from a bookmark (/muendlich#<question id>): switch to its tab, open it and scroll to it.
+  const [target, setTarget] = useState<string | null>(null);
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    const owner = id && sections.find((s) => s.items.some((i) => i.id === id));
+    if (!owner) return;
+    setActive(owner.sectionId);
+    setView("cards");
+    setOpen((o) => new Set(o).add(id));
+    setTarget(id);
+  }, [sections]);
+  useEffect(() => {
+    if (target) document.getElementById(target)?.scrollIntoView({ block: "start" });
+  }, [target, active]);
+
   if (!section) return null;
 
   const toggle = (id: string) =>
@@ -71,7 +88,7 @@ export function OralTrainer({ sections }: { sections: Titled[] }) {
               const isOpen = open.has(item.id);
               const rating = progress.oral[item.id];
               return (
-                <li key={item.id} className="card space-y-3 p-4">
+                <li key={item.id} id={item.id} className="card scroll-mt-4 space-y-3 p-4">
                   <div className="flex items-start gap-3">
                     <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-surface-2 text-xs font-medium">{idx + 1}</span>
                     <div className="min-w-0 flex-1">
@@ -79,6 +96,10 @@ export function OralTrainer({ sections }: { sections: Titled[] }) {
                       {showEn && <p className="text-sm text-muted">{item.questionEn}</p>}
                       <div className="mt-1 flex gap-3 text-xs">
                         <SpeakButton text={item.questionDe} />
+                        <BookmarkButton
+                          bookmarkKey={`oral:${item.id}`}
+                          entry={{ kind: "oral", title: item.questionDe, subtitle: item.questionEn, href: `/muendlich#${item.id}` }}
+                        />
                         {rating && <span className={`rounded-full px-2 py-0.5 ${RATING[rating].cls}`}>{RATING[rating].label}</span>}
                       </div>
                     </div>

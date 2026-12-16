@@ -9,7 +9,7 @@ import { listSections, listSpecies } from "@/lib/content/store";
  */
 export async function GET() {
   const sections = await listSections();
-  const pages = ["/", "/quiz/all", "/pruefung", "/muendlich", "/arten"];
+  const pages = ["/", "/quiz/all", "/pruefung", "/muendlich", "/arten", "/merkliste"];
   const assets: string[] = [];
   const stamps: string[] = [];
   for (const s of sections) {

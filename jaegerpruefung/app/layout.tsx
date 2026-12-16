@@ -33,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/arten" className="hover:text-text">Animals</Link>
               <Link href="/quiz/all" className="hover:text-text">Mock exam</Link>
               <Link href="/muendlich" className="hover:text-text">Oral exam</Link>
+              <Link href="/merkliste" className="hover:text-text">★ Bookmarks</Link>
               <Link href="/pruefung" className="hover:text-text">The exam</Link>
               <Link href="/agent" className="hover:text-text">Collector agent</Link>
             </div>

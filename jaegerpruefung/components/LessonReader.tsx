@@ -5,6 +5,7 @@ import type { KeyTerm, Lesson } from "@/lib/content/schema";
 import { markLessonRead } from "@/lib/client/progress";
 import { ChatPanel, type ChatRequest } from "./ChatPanel";
 import { SpeakButton } from "./SpeakButton";
+import { BookmarkButton } from "./BookmarkButton";
 
 type Mode = "side" | "reveal" | "de" | "en";
 
@@ -42,9 +43,16 @@ export function LessonReader({ sectionId, lesson }: { sectionId: string; lesson:
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
       <article className="min-w-0 space-y-5">
-        <header className="space-y-1">
-          <h1 className="text-2xl font-semibold" lang="de">{lesson.titleDe}</h1>
-          <p className="text-muted">{lesson.titleEn}</p>
+        <header className="flex items-start justify-between gap-3">
+          <div className="space-y-1">
+            <h1 className="text-2xl font-semibold" lang="de">{lesson.titleDe}</h1>
+            <p className="text-muted">{lesson.titleEn}</p>
+          </div>
+          <BookmarkButton
+            variant="button"
+            bookmarkKey={`lesson:${sectionId}/${lesson.id}`}
+            entry={{ kind: "lesson", title: lesson.titleDe, subtitle: lesson.titleEn, href: `/section/${sectionId}/${lesson.id}` }}
+          />
         </header>
 
         <div className="flex flex-wrap gap-1 rounded-lg bg-surface-2 p-1 text-sm" role="tablist" aria-label="Reading mode">
@@ -68,7 +76,7 @@ export function LessonReader({ sectionId, lesson }: { sectionId: string; lesson:
             const showDe = mode !== "en";
             const showEn = mode === "side" || mode === "en" || (mode === "reveal" && revealed.has(i));
             return (
-              <div key={i} className={`card p-4 ${p.quote ? "border-l-4 border-l-warn" : ""}`}>
+              <div key={i} id={`p${i + 1}`} className={`card scroll-mt-4 p-4 ${p.quote ? "border-l-4 border-l-warn" : ""}`}>
                 {p.quote && <div className="mb-2 text-xs font-medium uppercase tracking-wide text-warn">Gesetzestext · statute (verbatim)</div>}
                 <div className={`grid gap-4 ${mode === "side" ? "md:grid-cols-2" : ""}`}>
                   {showDe && (
@@ -85,6 +93,10 @@ export function LessonReader({ sectionId, lesson }: { sectionId: string; lesson:
                 <div className="mt-3 flex gap-3 text-xs">
                   <button className="text-accent hover:underline" onClick={() => explain(i)}>Ask the tutor about this</button>
                   <SpeakButton text={p.de} />
+                  <BookmarkButton
+                    bookmarkKey={`paragraph:${sectionId}/${lesson.id}#${i + 1}`}
+                    entry={{ kind: "paragraph", title: excerpt(p.de), subtitle: lesson.titleDe, href: `/section/${sectionId}/${lesson.id}#p${i + 1}` }}
+                  />
                 </div>
               </div>
             );
@@ -130,6 +142,11 @@ export function LessonReader({ sectionId, lesson }: { sectionId: string; lesson:
       </aside>
     </div>
   );
+}
+
+/** The first words of a paragraph, for the bookmark list. */
+function excerpt(text: string): string {
+  return text.length <= 140 ? text : `${text.slice(0, 140).replace(/\s+\S*$/, "")} …`;
 }
 
 /** Underlines key terms in the German text; hovering/tapping shows the English. */
