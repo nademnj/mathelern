@@ -1,0 +1,131 @@
+{
+  "slug": "rs5-kombinationsmoeglichkeiten-ep1",
+  "topicSlug": "rs5-kombinationsmoeglichkeiten",
+  "topicRef": "Kapitel 4.8",
+  "title": "Kombinationsmöglichkeiten",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Das systematische Abzählen von Kombinationen reicht bis zu altindischen Gelehrten vor über 2000 Jahren zurück, die berechneten, wie viele verschiedene Gedichte sich aus bestimmten Silbenmustern bilden lassen."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Wenn du jede Möglichkeit einzeln aufzählen müsstest, würde das bei vielen Kombinationen ewig dauern. Mit dem Zählprinzip berechnest du die Anzahl in einem Schritt."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du nutzt das, wenn du überlegst, wie viele Outfit-Kombinationen aus deinem Kleiderschrank möglich sind, wie viele Menü-Kombinationen ein Restaurant anbietet, oder wie viele Codes ein Zahlenschloss hat."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Stell dir vor, du hast 3 T-Shirts und 2 Hosen. Für jedes T-Shirt kannst du jede der 2 Hosen tragen – also gibt es 3 mal 2 gleich 6 verschiedene Outfits."
+    },
+    {
+      "beatId": "principle",
+      "narration": "Das nennt man das Zählprinzip: Wenn eine Wahl unabhängig von einer anderen Wahl getroffen wird, multiplizierst du einfach die Anzahl der Möglichkeiten."
+    },
+    {
+      "beatId": "example_two",
+      "narration": "Ein Eisladen hat 4 Eissorten und 3 Waffelsorten. Wie viele Kombinationen aus einer Eissorte und einer Waffelsorte gibt es? 4 mal 3 gleich 12 Kombinationen."
+    },
+    {
+      "beatId": "example_three",
+      "narration": "Jetzt kommt noch eine Toppingwahl mit 2 Möglichkeiten dazu: 4 mal 3 mal 2 gleich 24 Kombinationen aus Eissorte, Waffel und Topping."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Bei unabhängigen Wahlmöglichkeiten multiplizierst du die Anzahl der Möglichkeiten jeder Kategorie, um die Gesamtzahl der Kombinationen zu bekommen."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt das Abzählen von Kombinationen?",
+        "body": "Altindische Gelehrte berechneten vor über 2000 Jahren, wie viele Gedichte sich aus bestimmten Silbenmustern bilden lassen."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Einzeln aufzählen dauert bei vielen Kombinationen ewig. Mit dem Zählprinzip berechnest du die Anzahl in einem Schritt."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "👕 Outfit-Kombinationen im Kleiderschrank",
+          "🍽️ Menü-Kombinationen im Restaurant",
+          "🔐 Codes eines Zahlenschlosses"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Beispiel", "expression": "3 T-Shirts · 2 Hosen = 6 Outfits" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-principle",
+      "narrationRef": "principle",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Zählprinzip", "expression": "Anzahl = (Möglichkeiten 1) · (Möglichkeiten 2) · ..." }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-two",
+      "narrationRef": "example_two",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Einsetzen", "expression": "4 Eissorten · 3 Waffelsorten" },
+          { "label": "Ergebnis", "expression": "4 · 3 = 12" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-three",
+      "narrationRef": "example_three",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Einsetzen", "expression": "4 · 3 · 2" },
+          { "label": "Ergebnis", "expression": "4 · 3 · 2 = 24" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Möglichkeiten je Kategorie multiplizieren = Gesamtzahl der Kombinationen" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

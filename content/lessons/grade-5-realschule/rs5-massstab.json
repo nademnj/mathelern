@@ -1,0 +1,133 @@
+{
+  "slug": "rs5-massstab-ep1",
+  "topicSlug": "rs5-massstab",
+  "topicRef": "Kapitel 5.4",
+  "title": "Maßstab",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Schon die alten Ägypter und Römer zeichneten verkleinerte Landkarten und Baupläne. Damit jeder die Zeichnung richtig lesen konnte, mussten sie genau angeben, wie stark verkleinert wurde – das ist die Geburtsstunde des Maßstabs."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Eine Landkarte oder ein Bauplan kann nicht in echter Größe gezeichnet werden. Der Maßstab sagt dir genau, wie du von der Zeichnung auf die echte Größe zurückrechnest."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Maßstäbe begegnen dir bei Straßenkarten, Stadtplänen, Modellautos (z.B. 1:43) oder Bauplänen für ein Haus."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Der Maßstab 1:25000 bedeutet: 1 cm auf der Karte entspricht 25000 cm in Wirklichkeit."
+    },
+    {
+      "beatId": "method",
+      "narration": "Um die echte Entfernung zu berechnen, multiplizierst du die gemessene Kartenstrecke mit dem Maßstabsfaktor – und rechnest das Ergebnis von cm in Meter oder Kilometer um."
+    },
+    {
+      "beatId": "example",
+      "narration": "Zwei Orte sind auf der Karte 4 cm voneinander entfernt, Maßstab 1:25000. Das sind 4 mal 25000 gleich 100000 cm, also 1000 Meter, also 1 Kilometer."
+    },
+    {
+      "beatId": "reverse",
+      "narration": "Umgekehrt geht es auch: Kennst du die echte Entfernung, teilst du sie durch den Maßstabsfaktor, um die Kartenstrecke zu finden."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Maßstab 1:N bedeutet 1 cm auf der Karte = N cm in Wirklichkeit. Kartenstrecke mal N ergibt die echte Strecke."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt der Maßstab?",
+        "body": "Schon alte Ägypter und Römer zeichneten verkleinerte Landkarten und Baupläne – mit genauer Angabe, wie stark verkleinert wurde."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Eine Karte kann nicht in echter Größe gezeichnet werden. Der Maßstab sagt dir, wie du zurückrechnest."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🗺️ Straßenkarten und Stadtpläne",
+          "🚗 Modellautos im Maßstab 1:43",
+          "🏠 Baupläne für ein Haus",
+          "🧭 Wanderkarten"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Maßstab", "expression": "1 : 25000" },
+          { "label": "Bedeutung", "expression": "1 cm auf der Karte = 25000 cm in Wirklichkeit" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-method",
+      "narrationRef": "method",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Schritt 1", "expression": "Kartenstrecke · Maßstabsfaktor" },
+          { "label": "Schritt 2", "expression": "cm in m oder km umrechnen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Kartenstrecke", "expression": "4 cm · 25000 = 100000 cm" },
+          { "label": "Umrechnen", "expression": "100000 cm = 1000 m = 1 km" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-reverse",
+      "narrationRef": "reverse",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Umkehrung", "expression": "echte Strecke : Maßstabsfaktor = Kartenstrecke" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "1:N → Kartenstrecke · N = echte Strecke" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

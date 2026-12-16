@@ -1,0 +1,115 @@
+{
+  "slug": "rs5-koordinatensystem-1-quadrant-ep1",
+  "topicSlug": "rs5-koordinatensystem-1-quadrant",
+  "topicRef": "Kapitel 6.3",
+  "title": "Koordinatensystem: Punkte im 1. Quadranten",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Der französische Mathematiker René Descartes erfand im 17. Jahrhundert das Koordinatensystem, als er angeblich eine Fliege an der Zimmerdecke beobachtete und sich fragte, wie man ihre Position mit zwei Zahlen beschreiben könnte."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Mit zwei Zahlen – einer x-Koordinate und einer y-Koordinate – kannst du die genaue Position eines Punktes beschreiben, ohne ihn zu zeigen."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Koordinatensysteme nutzt du bei Schiffskoordinaten, bei Schlachtschiff-Spielen, bei Excel-Diagrammen oder in Navigations-Apps."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Ein Punkt P wird als P(x|y) geschrieben. Die x-Koordinate sagt, wie weit nach rechts, die y-Koordinate, wie weit nach oben."
+    },
+    {
+      "beatId": "method",
+      "narration": "Um einen Punkt einzuzeichnen, gehst du zuerst x Schritte nach rechts (von 0 aus), dann y Schritte nach oben."
+    },
+    {
+      "beatId": "example",
+      "narration": "Der Punkt P(4|7) liegt 4 Schritte nach rechts und 7 Schritte nach oben. Seine x-Koordinate ist 4, seine y-Koordinate ist 7."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: P(x|y) – zuerst die x-Koordinate (rechts), dann die y-Koordinate (oben). Im 1. Quadranten sind beide Werte nicht negativ."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Wer erfand das Koordinatensystem?",
+        "body": "René Descartes erfand es im 17. Jahrhundert – angeblich beim Beobachten einer Fliege an der Zimmerdecke."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Mit zwei Zahlen kannst du die genaue Position eines Punktes beschreiben, ohne ihn zu zeigen."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🚢 Schiffskoordinaten",
+          "🎯 Schlachtschiff-Spiel",
+          "📊 Excel-Diagramme",
+          "🗺️ Navigations-Apps"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "CoordinatePlaneViz",
+      "props": {
+        "range": 10,
+        "points": [{ "x": 4, "y": 7, "label": "P" }]
+      }
+    },
+    {
+      "beatId": "beat-method",
+      "narrationRef": "method",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Schritt 1", "expression": "x Schritte nach rechts" },
+          { "label": "Schritt 2", "expression": "y Schritte nach oben" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "CoordinatePlaneViz",
+      "props": {
+        "range": 10,
+        "points": [{ "x": 4, "y": 7, "label": "P(4|7)" }]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "P(x|y): erst rechts (x), dann oben (y)" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

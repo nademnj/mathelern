@@ -1,0 +1,132 @@
+{
+  "slug": "rs5-grundrechenarten-sachaufgaben-ep1",
+  "topicSlug": "rs5-grundrechenarten-sachaufgaben",
+  "topicRef": "Kapitel 4.9",
+  "title": "Sachaufgaben zu den Grundrechenarten",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Sachaufgaben mit Reisenden, Märkten und Waren gehören zu den ältesten Mathematikaufgaben überhaupt – schon in ägyptischen Papyrusrollen von vor über 3500 Jahren wurden Verteilungs- und Handelsaufgaben gerechnet."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "In echten Aufgaben steht selten direkt eine Rechnung da – du musst erst herausfinden, welche Rechenart gefragt ist und manchmal mehrere Schritte hintereinander ausführen."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Solche Aufgaben begegnen dir am Bahnhof, im Bus, beim Einkaufen am Kiosk oder überall dort, wo du aus einer Textbeschreibung selbst die passende Rechnung aufstellen musst."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Der erste Schritt bei jeder Sachaufgabe: Lies genau, welche Zahlen gegeben sind und was wirklich gefragt ist, bevor du zu rechnen beginnst."
+    },
+    {
+      "beatId": "example_one_step",
+      "narration": "Im Schulbus sitzen 40 Kinder. An der Haltestelle steigen 15 ein und 8 aus. Wie viele sitzen jetzt im Bus? Rechnung: 40 plus 15 minus 8 gleich 47."
+    },
+    {
+      "beatId": "two_step_rule",
+      "narration": "Bei manchen Aufgaben brauchst du zwei Schritte: Erst berechnest du einen Zwischenwert, dann nutzt du dieses Ergebnis für die eigentliche Antwort."
+    },
+    {
+      "beatId": "example_two_step",
+      "narration": "Du kaufst am Kiosk 2 Fahrkarten zu je 5 Euro und 1 Zeitschrift für 3 Euro und bezahlst mit einem 20-Euro-Schein. Erst die Kosten berechnen: 2 mal 5 plus 3 gleich 13 Euro. Dann das Rückgeld: 20 minus 13 gleich 7 Euro."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Erst genau lesen und verstehen, welche Rechnung gebraucht wird, dann bei mehrschrittigen Aufgaben zuerst den Zwischenwert berechnen und ihn für den nächsten Schritt nutzen."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommen Sachaufgaben?",
+        "body": "Schon in ägyptischen Papyrusrollen von vor über 3500 Jahren wurden Verteilungs- und Handelsaufgaben gerechnet."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "In echten Aufgaben steht keine fertige Rechnung da – du musst selbst herausfinden, was gefragt ist und wie du rechnest."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🚌 Im Schulbus und am Bahnhof",
+          "🛒 Beim Einkaufen am Kiosk",
+          "📝 Überall, wo du aus einem Text eine Rechnung aufstellst"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Vorgehen", "expression": "Gegeben lesen → Gefragt erkennen → passende Rechnung aufstellen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-one-step",
+      "narrationRef": "example_one_step",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Einsteigen", "expression": "40 + 15 = 55" },
+          { "label": "Aussteigen", "expression": "55 − 8 = 47" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-two-step-rule",
+      "narrationRef": "two_step_rule",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Zwischenwert berechnen → damit weiterrechnen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-two-step",
+      "narrationRef": "example_two_step",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Kosten Fahrkarten", "expression": "2 · 5 = 10 €" },
+          { "label": "Gesamtkosten", "expression": "10 + 3 = 13 €" },
+          { "label": "Rückgeld", "expression": "20 − 13 = 7 €" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Genau lesen, Zwischenwert berechnen, dann die eigentliche Frage beantworten" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

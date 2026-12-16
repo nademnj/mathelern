@@ -1,0 +1,31 @@
+{
+  "slug": "rs5-dreiecke-vierecke-ep1",
+  "topicSlug": "rs5-dreiecke-vierecke",
+  "topicRef": "Kapitel 7.1",
+  "title": "Dreiecke und Vierecke benennen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_history", "narration": "Schon die alten Ägypter und Griechen untersuchten Dreiecke und Vierecke genau – Landvermesser nutzten ihre Eigenschaften, um Felder nach einer Nilüberschwemmung neu zu vermessen und Grenzen gerecht festzulegen." },
+    { "beatId": "intro_why", "narration": "Wenn du die Eigenschaften von Figuren kennst – wie viele Seiten gleich lang sind, welche Winkel rechte Winkel sind – kannst du jede Figur sicher erkennen und benennen, auch wenn sie gedreht oder anders gezeichnet ist." },
+    { "beatId": "intro_realworld", "narration": "Verkehrsschilder sind Dreiecke, Fenster sind oft Rechtecke, eine Pizza wird manchmal zu einem Trapez geschnitten, und Fliesen sind häufig Rauten." },
+    { "beatId": "intro", "narration": "Ein Quadrat hat 4 gleich lange Seiten und 4 rechte Winkel. Ein Rechteck hat gegenüberliegende Seiten gleich lang, auch mit 4 rechten Winkeln – aber nicht alle Seiten gleich lang." },
+    { "beatId": "raute", "narration": "Eine Raute hat wie das Quadrat 4 gleich lange Seiten – aber keine rechten Winkel. Ein Parallelogramm hat gegenüberliegende Seiten gleich lang und parallel, ebenfalls ohne rechte Winkel." },
+    { "beatId": "trapez", "narration": "Ein Trapez hat nur ein Paar paralleler Seiten – die anderen beiden Seiten sind nicht parallel zueinander." },
+    { "beatId": "dreiecke", "narration": "Bei Dreiecken unterscheidest du: gleichseitig (alle 3 Seiten gleich lang, alle Winkel 60°), gleichschenklig (2 Seiten gleich lang) und rechtwinklig (ein Winkel ist 90°)." },
+    { "beatId": "example", "narration": "Eine Figur hat 4 gleich lange Seiten und alle Winkel sind 90°. Das kann nur ein Quadrat sein – denn nur beim Quadrat gelten beide Eigenschaften gleichzeitig." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Schau auf die Seitenlängen und die Winkel – damit erkennst du jede Figur eindeutig." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro-history", "narrationRef": "intro_history", "component": "LessonIntroViz", "props": { "phase": "history", "heading": "Woher kommt das Benennen von Figuren?", "body": "Landvermesser im alten Ägypten und Griechenland nutzten die Eigenschaften von Figuren, um Felder gerecht zu vermessen." } },
+    { "beatId": "beat-intro-why", "narrationRef": "intro_why", "component": "LessonIntroViz", "props": { "phase": "why", "heading": "Warum lernen wir das?", "body": "Wenn du Seiten und Winkel kennst, erkennst du jede Figur sicher – auch gedreht oder anders gezeichnet." } },
+    { "beatId": "beat-intro-realworld", "narrationRef": "intro_realworld", "component": "LessonIntroViz", "props": { "phase": "realWorld", "heading": "Wo begegnet dir das im echten Leben?", "items": ["🚸 Verkehrsschilder als Dreiecke", "🪟 Fenster als Rechtecke", "🍕 Pizzastücke als Trapez", "🀄 Fliesen als Rauten"] } },
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Quadrat", "expression": "4 gleich lange Seiten, 4 rechte Winkel" }, { "label": "Rechteck", "expression": "gegenüberliegende Seiten gleich lang, 4 rechte Winkel" } ] } },
+    { "beatId": "beat-raute", "narrationRef": "raute", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Raute", "expression": "4 gleich lange Seiten, keine rechten Winkel" }, { "label": "Parallelogramm", "expression": "gegenüberliegende Seiten gleich lang und parallel" } ] } },
+    { "beatId": "beat-trapez", "narrationRef": "trapez", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Trapez", "expression": "genau ein Paar paralleler Seiten" } ] } },
+    { "beatId": "beat-dreiecke", "narrationRef": "dreiecke", "component": "EquationStepReveal", "props": { "steps": [ { "label": "gleichseitig", "expression": "3 gleich lange Seiten, alle Winkel 60°" }, { "label": "gleichschenklig", "expression": "2 gleich lange Seiten" }, { "label": "rechtwinklig", "expression": "ein Winkel ist 90°" } ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Eigenschaften", "expression": "4 gleich lange Seiten, alle Winkel 90°" }, { "label": "Figur", "expression": "quadrat" } ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Merksatz", "expression": "Seitenlängen + Winkel anschauen = Figur erkennen" } ] } }
+  ],
+  "videoUrl": null
+}

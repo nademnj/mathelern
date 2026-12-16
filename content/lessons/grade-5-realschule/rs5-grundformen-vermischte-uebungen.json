@@ -1,0 +1,131 @@
+{
+  "slug": "rs5-grundformen-vermischte-uebungen-ep1",
+  "topicSlug": "rs5-grundformen-vermischte-uebungen",
+  "topicRef": "Kapitel 6.6",
+  "title": "Geometrische Grundformen: Vermischte Übungen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Geometrie bedeutet wörtlich 'Erdmessung' – im alten Ägypten mussten nach jeder Nilüberschwemmung die Feldgrenzen neu vermessen werden, mit genau den Grundwerkzeugen, die du jetzt gelernt hast: Strecken, Winkel und Koordinaten."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "In diesem Kapitel hast du Strecken, senkrechte und parallele Geraden, das Koordinatensystem und Winkel kennengelernt. Jetzt üben wir alles gemischt – wie in einer echten Prüfung."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Diese Grundlagen brauchst du in jedem weiteren Geometriekapitel – bei Flächen, Körpern und später auch beim technischen Zeichnen."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Eine gute Strategie bei gemischten Aufgaben: Lies zuerst genau, welches Grundwissen gefragt ist – Strecke, Winkel oder Koordinate – und wende dann die passende Regel an."
+    },
+    {
+      "beatId": "recap_segment",
+      "narration": "Strecken: Der Abstand zweier Punkte ist die Differenz ihrer Positionen auf dem Zahlenstrahl."
+    },
+    {
+      "beatId": "recap_angle",
+      "narration": "Winkel: Nebenwinkel ergänzen sich zu 180°, Scheitelwinkel sind gleich groß."
+    },
+    {
+      "beatId": "recap_coord",
+      "narration": "Koordinaten: P(x|y) – zuerst x Schritte nach rechts, dann y Schritte nach oben."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Mit diesen drei Werkzeugen – Strecken messen, Winkel berechnen, Punkte im Koordinatensystem lesen – bist du für den Rest der Geometrie gut vorbereitet."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt 'Geometrie'?",
+        "body": "Geometrie heißt 'Erdmessung' – im alten Ägypten mussten nach jeder Nilüberschwemmung die Feldgrenzen neu vermessen werden."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Du hast Strecken, senkrechte/parallele Geraden, das Koordinatensystem und Winkel kennengelernt – jetzt üben wir alles gemischt."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "📐 Technisches Zeichnen",
+          "🏗️ Flächen- und Körperberechnungen später",
+          "🗺️ Pläne und Karten lesen"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Strategie", "expression": "Erkennen: Strecke, Winkel oder Koordinate?" },
+          { "label": "Dann", "expression": "passende Regel anwenden" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap-segment",
+      "narrationRef": "recap_segment",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Strecken", "expression": "Abstand = größerer Wert − kleinerer Wert" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap-angle",
+      "narrationRef": "recap_angle",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Nebenwinkel", "expression": "Summe = 180°" },
+          { "label": "Scheitelwinkel", "expression": "gleich groß" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap-coord",
+      "narrationRef": "recap_coord",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Koordinaten", "expression": "P(x|y): erst rechts, dann oben" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Strecken, Winkel, Koordinaten – die drei Grundwerkzeuge" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

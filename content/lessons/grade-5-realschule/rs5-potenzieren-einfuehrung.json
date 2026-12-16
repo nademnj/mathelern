@@ -1,0 +1,132 @@
+{
+  "slug": "rs5-potenzieren-einfuehrung-ep1",
+  "topicSlug": "rs5-potenzieren-einfuehrung",
+  "topicRef": "Kapitel 4.7",
+  "title": "Multiplizieren und Potenzieren",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Die heutige Schreibweise mit der kleinen hochgestellten Zahl (dem Exponenten) führte der französische Mathematiker René Descartes im 17. Jahrhundert ein, um lange Produkte kurz aufzuschreiben."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Ohne Potenzschreibweise müsstest du 5 mal 5 mal 5 mal 5 jedes Mal ausschreiben. Mit einer Potenz schreibst du das kurz als 5 hoch 4."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Potenzen begegnen dir bei Flächen (Quadratmeter, also hoch 2), bei Speicherplatz von Computern (Zweierpotenzen) oder beim schnellen Wachstum von Bakterienkulturen."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Eine Potenz ist eine kurze Schreibweise für ein Produkt, bei dem derselbe Faktor mehrfach vorkommt: a hoch n bedeutet, a wird n-mal mit sich selbst multipliziert."
+    },
+    {
+      "beatId": "vocab",
+      "narration": "Die Zahl, die mehrfach multipliziert wird, heißt Basis. Die kleine Zahl oben, die angibt, wie oft, heißt Exponent."
+    },
+    {
+      "beatId": "example",
+      "narration": "Rechne 3 hoch 4. Das bedeutet 3 mal 3 mal 3 mal 3. Schritt für Schritt: 3 mal 3 gleich 9, 9 mal 3 gleich 27, 27 mal 3 gleich 81. Also 3 hoch 4 gleich 81."
+    },
+    {
+      "beatId": "common_mistake",
+      "narration": "Achtung, ein häufiger Fehler: 3 hoch 4 ist nicht 3 mal 4! Der Exponent zeigt, wie oft die Basis als Faktor auftritt, nicht eine zusätzliche Multiplikation mit dem Exponenten selbst."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: a hoch n ist die kurze Schreibweise für a mal a mal ... mal a, insgesamt n-mal. Basis ist die Zahl unten, Exponent die Zahl oben."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt die Potenzschreibweise?",
+        "body": "René Descartes führte im 17. Jahrhundert die hochgestellte Zahl ein, um lange Produkte kurz aufzuschreiben."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Ohne Potenzschreibweise müsstest du lange Produkte jedes Mal ausschreiben. Mit einer Potenz geht es kurz und übersichtlich."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "📐 Flächen in Quadratmetern (hoch 2)",
+          "💻 Speicherplatz als Zweierpotenzen",
+          "🦠 Schnelles Wachstum von Bakterienkulturen"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Definition", "expression": "a^n = a · a · ... · a (n-mal)" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-vocab",
+      "narrationRef": "vocab",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Begriffe", "expression": "Basis^Exponent" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Als Produkt", "expression": "3^4 = 3 · 3 · 3 · 3" },
+          { "label": "Schrittweise", "expression": "3 · 3 = 9, 9 · 3 = 27, 27 · 3 = 81" },
+          { "label": "Ergebnis", "expression": "3^4 = 81" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-common-mistake",
+      "narrationRef": "common_mistake",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Falsch", "expression": "3^4 ≠ 3 · 4 = 12" },
+          { "label": "Richtig", "expression": "3^4 = 3 · 3 · 3 · 3 = 81" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Basis^Exponent: Basis so oft wie der Exponent mit sich selbst multiplizieren" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

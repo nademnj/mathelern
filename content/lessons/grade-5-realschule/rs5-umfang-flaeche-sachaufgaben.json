@@ -1,0 +1,27 @@
+{
+  "slug": "rs5-umfang-flaeche-sachaufgaben-ep1",
+  "topicSlug": "rs5-umfang-flaeche-sachaufgaben",
+  "topicRef": "Kapitel 10.3",
+  "title": "Umfang und Fläche: Sachaufgaben",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_history", "narration": "Landvermesser im alten Ägypten mussten nach jeder Nilüberschwemmung Felder neu ausmessen – sie waren damit Pioniere der praktischen Flächenberechnung." },
+    { "beatId": "intro_why", "narration": "Umfang und Fläche brauchst du nicht nur bei einfachen Rechtecken, sondern auch bei zusammengesetzten Flächen und wenn nur ein Teil der Angaben bekannt ist." },
+    { "beatId": "intro_realworld", "narration": "Willst du einen Zaun um deinen Garten bauen, brauchst du den Umfang. Willst du Rasen säen oder Fliesen verlegen, brauchst du die Fläche." },
+    { "beatId": "zweistufig", "narration": "Manchmal kennst du nur den Umfang und eine Seite. Ist der Umfang 20 m und eine Seite 6 m, berechnest du die andere Seite: 20 : 2 − 6 = 4 m. Dann die Fläche: 6 · 4 = 24 m²." },
+    { "beatId": "zusammengesetzt", "narration": "Besteht eine Fläche aus zwei Rechtecken, berechnest du jedes Rechteck einzeln und addierst die Flächen." },
+    { "beatId": "example", "narration": "Ein Grundstück besteht aus zwei Teilen: Teil 1 ist 5 m × 4 m = 20 m², Teil 2 ist 3 m × 6 m = 18 m². Gesamtfläche: 20 + 18 = 38 m²." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Bei fehlenden Angaben rechnest du zuerst die fehlende Seite aus, bei zusammengesetzten Flächen addierst du die Einzelflächen." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro-history", "narrationRef": "intro_history", "component": "LessonIntroViz", "props": { "phase": "history", "heading": "Landvermessung im alten Ägypten", "body": "Landvermesser mussten nach jeder Nilüberschwemmung Felder neu ausmessen – Pioniere der praktischen Flächenberechnung." } },
+    { "beatId": "beat-intro-why", "narrationRef": "intro_why", "component": "LessonIntroViz", "props": { "phase": "why", "heading": "Warum lernen wir das?", "body": "Umfang und Fläche brauchst du auch bei zusammengesetzten Flächen und unvollständigen Angaben." } },
+    { "beatId": "beat-intro-realworld", "narrationRef": "intro_realworld", "component": "LessonIntroViz", "props": { "phase": "realWorld", "heading": "Wo begegnet dir das im echten Leben?", "items": ["🚧 Zaun um den Garten bauen", "🌱 Rasen säen", "🧱 Fliesen verlegen"] } },
+    { "beatId": "beat-zweistufig", "narrationRef": "zweistufig", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Fehlende Seite", "expression": "20 : 2 - 6 = 4 m" }, { "label": "Fläche", "expression": "6 · 4 = 24 m²" } ] } },
+    { "beatId": "beat-zusammengesetzt", "narrationRef": "zusammengesetzt", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Regel", "expression": "jedes Rechteck einzeln berechnen, dann addieren" } ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Teil 1", "expression": "5 · 4 = 20 m²" }, { "label": "Teil 2", "expression": "3 · 6 = 18 m²" }, { "label": "Gesamt", "expression": "20 + 18 = 38 m²" } ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Merksatz", "expression": "fehlende Seite zuerst berechnen, zusammengesetzte Flächen addieren" } ] } }
+  ],
+  "videoUrl": null
+}

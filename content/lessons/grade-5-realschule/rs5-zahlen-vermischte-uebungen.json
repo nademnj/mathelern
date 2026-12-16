@@ -1,0 +1,133 @@
+{
+  "slug": "rs5-zahlen-vermischte-uebungen-ep1",
+  "topicSlug": "rs5-zahlen-vermischte-uebungen",
+  "topicRef": "Kapitel 3.7",
+  "title": "Natürliche Zahlen: Vermischte Übungen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Mathematiker trainieren bis heute mit „vermischten Übungen“ – Aufgabensammlungen, die mehrere Themen mischen, damit man lernt, selbst zu erkennen, welche Regel gerade gefragt ist, statt sie nur stur abzuarbeiten."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "In einer echten Prüfung stehen die Aufgaben nicht sauber nach Thema sortiert. Du musst erkennen, worum es gerade geht – Stellenwert, Runden, Vergleichen oder eine Zahlenfolge."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Genau das trainierst du auch im Alltag: Du wechselst ständig zwischen verschiedenen Rechenarten, ohne dass dir jemand vorher sagt, welche gerade dran ist."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Dieses Kapitel fasst noch einmal alles zusammen, was du über natürliche Zahlen gelernt hast: das Stellenwertsystem, Runden, Vergleichen von Zahlen und Zahlenfolgen."
+    },
+    {
+      "beatId": "placevalue",
+      "narration": "Stellenwert: In der Zahl 4.826 hat die Ziffer 8 den Stellenwert 800, weil sie an der Hunderterstelle steht."
+    },
+    {
+      "beatId": "roundcompare",
+      "narration": "Runden: 2.847 wird auf Hunderter gerundet zu 2.800. Vergleichen: 512 ist größer als 498, weil 512 mehr Hunderter hat."
+    },
+    {
+      "beatId": "sequence",
+      "narration": "Zahlenfolge: Bei 5, 9, 13, 17 erkennst du das Muster +4 und kannst die Folge fortsetzen: die nächste Zahl ist 21."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Erkenne zuerst, welches Thema gerade gefragt ist – Stellenwert, Runden, Vergleichen oder Zahlenfolge – und wende dann die passende Regel an."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Warum vermischte Übungen?",
+        "body": "Vermischte Übungen trainieren dich darin, selbst zu erkennen, welche Regel gerade gefragt ist, statt sie nur stur abzuarbeiten."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "In einer echten Prüfung stehen Aufgaben nicht sortiert. Du musst erkennen, worum es gerade geht."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "📝 Klassenarbeiten mit gemischten Aufgaben",
+          "🧮 Alltagsrechnungen ohne Ankündigung",
+          "🎯 Schnelles Entscheiden, welche Regel passt"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Themen", "expression": "Stellenwert, Runden, Vergleichen, Zahlenfolgen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-placevalue",
+      "narrationRef": "placevalue",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Zahl", "expression": "4.826" },
+          { "label": "Stellenwert der 8", "expression": "800" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-roundcompare",
+      "narrationRef": "roundcompare",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Runden", "expression": "2.847 ≈ 2.800" },
+          { "label": "Vergleichen", "expression": "512 > 498" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-sequence",
+      "narrationRef": "sequence",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Folge", "expression": "5, 9, 13, 17, ..." },
+          { "label": "Muster", "expression": "+4" },
+          { "label": "Ergebnis", "expression": "21" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Erst Thema erkennen, dann Regel anwenden" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

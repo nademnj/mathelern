@@ -1,0 +1,133 @@
+{
+  "slug": "rs5-groessen-schaetzen-fermi-ep1",
+  "topicSlug": "rs5-groessen-schaetzen-fermi",
+  "topicRef": "Kapitel 5.5",
+  "title": "Schätzen und rechnen: Fermi-Aufgaben",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Der Physiker Enrico Fermi war berühmt dafür, erstaunlich gute Schätzungen aus dem Kopf zu machen – zum Beispiel, wie viele Klavierstimmer es in einer Großstadt gibt – nur mit Rundwerten und Kopfrechnen, ohne nachzuschlagen."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Nicht jede Zahl muss exakt sein. Mit gerundeten Werten kannst du schnell eine vernünftige Größenordnung abschätzen – das reicht oft völlig aus."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Fermi-Schätzungen helfen dir zu beurteilen: Passen 500 Leute in die Schulaula? Wie viel wiegt ein voller Schulbus? Wie viele Bücher stehen in der Stadtbibliothek?"
+    },
+    {
+      "beatId": "intro",
+      "narration": "Ein Elefant wiegt ungefähr 5000 Kilogramm. Wie viel wiegen ungefähr 10 Elefanten? Du rechnest einfach mit dem Rundwert weiter."
+    },
+    {
+      "beatId": "method",
+      "narration": "Fermi-Rechnung: Nimm den gerundeten Ausgangswert und multipliziere ihn mit der gefragten Anzahl. Das Ergebnis ist eine Schätzung, keine exakte Messung – aber nah genug dran."
+    },
+    {
+      "beatId": "example",
+      "narration": "10 Elefanten: 5000 Kilogramm mal 10 ergibt 50000 Kilogramm, also 50 Tonnen."
+    },
+    {
+      "beatId": "twostep",
+      "narration": "Manchmal fragt man weiter: Wie viele brauchst du noch, um eine bestimmte Grenze zu erreichen? Dann rechnest du erst die Differenz zur Grenze aus und teilst sie durch den Rundwert."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Bei Fermi-Aufgaben rechnest du mit sinnvoll gerundeten Werten weiter – schnell und nah genug an der Wirklichkeit."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Wer war Enrico Fermi?",
+        "body": "Der Physiker Fermi machte erstaunlich gute Schätzungen nur aus Rundwerten und Kopfrechnen – ohne nachzuschlagen."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Nicht jede Zahl muss exakt sein. Mit gerundeten Werten schätzt du schnell eine vernünftige Größenordnung."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🏫 Passen 500 Leute in die Aula?",
+          "🚌 Gewicht eines vollen Schulbusses",
+          "📚 Anzahl Bücher in der Bibliothek",
+          "🎒 Gewicht aller Schulranzen einer Klasse"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Rundwert", "expression": "1 Elefant ≈ 5000 kg" },
+          { "label": "Gesucht", "expression": "10 Elefanten ≈ ?" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-method",
+      "narrationRef": "method",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Rundwert · Anzahl = Schätzung" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Rechnung", "expression": "5000 kg · 10 = 50000 kg" },
+          { "label": "Umrechnen", "expression": "50000 kg = 50 t" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-twostep",
+      "narrationRef": "twostep",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Schritt 1", "expression": "Differenz zur Grenze berechnen" },
+          { "label": "Schritt 2", "expression": "Differenz : Rundwert = fehlende Anzahl" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Mit Rundwerten weiterrechnen = Fermi-Schätzung" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

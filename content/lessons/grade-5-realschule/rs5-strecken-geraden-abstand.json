@@ -1,0 +1,131 @@
+{
+  "slug": "rs5-strecken-geraden-abstand-ep1",
+  "topicSlug": "rs5-strecken-geraden-abstand",
+  "topicRef": "Kapitel 6.1",
+  "title": "Strecken, Geraden und Abstand messen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Schon die alten Griechen untersuchten Punkte, Geraden und Strecken systematisch – Euklid schrieb vor über 2000 Jahren die 'Elemente', eines der einflussreichsten Mathematikbücher aller Zeiten, genau darüber."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Eine Strecke ist der kürzeste Weg zwischen zwei Punkten. Zu wissen, wie lang sie ist, ist die Grundlage für fast jede Geometrieaufgabe."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du misst Strecken beim Möbelaufbau, beim Messen eines Zimmers, oder wenn du den kürzesten Weg zur Schule abschätzt."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Eine Strecke AB verbindet zwei Punkte A und B und hat eine feste Länge – im Gegensatz zur Geraden, die unendlich weiterläuft."
+    },
+    {
+      "beatId": "method",
+      "narration": "Liegen zwei Punkte auf einem Zahlenstrahl, berechnest du den Abstand, indem du den kleineren Wert vom größeren abziehst."
+    },
+    {
+      "beatId": "example",
+      "narration": "Punkt A liegt bei 3 cm, Punkt B bei 9 cm. Der Abstand ist 9 minus 3, also 6 cm."
+    },
+    {
+      "beatId": "gerade",
+      "narration": "Eine Halbgerade beginnt an einem Punkt und läuft in eine Richtung unendlich weiter. Eine Gerade hat gar keinen Anfangs- oder Endpunkt."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Der Abstand zweier Punkte ist die Differenz ihrer Positionen – größerer Wert minus kleinerer Wert."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt die Geometrie?",
+        "body": "Euklid schrieb vor über 2000 Jahren die 'Elemente' – eines der einflussreichsten Mathematikbücher aller Zeiten, über Punkte, Geraden und Strecken."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Eine Strecke ist der kürzeste Weg zwischen zwei Punkten – die Grundlage für fast jede Geometrieaufgabe."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🛋️ Möbel aufbauen und Maße prüfen",
+          "📏 Ein Zimmer ausmessen",
+          "🚶 Kürzesten Weg zur Schule abschätzen"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "NumberLineViz",
+      "props": {
+        "min": 0,
+        "max": 10,
+        "highlight": [3, 9]
+      }
+    },
+    {
+      "beatId": "beat-method",
+      "narrationRef": "method",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Abstand = größerer Wert − kleinerer Wert" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "A bei 3 cm, B bei 9 cm", "expression": "9 − 3 = 6 cm" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-gerade",
+      "narrationRef": "gerade",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Strecke", "expression": "fester Anfang + festes Ende" },
+          { "label": "Halbgerade", "expression": "fester Anfang, unendlich in eine Richtung" },
+          { "label": "Gerade", "expression": "unendlich in beide Richtungen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Abstand = Differenz der Positionen" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

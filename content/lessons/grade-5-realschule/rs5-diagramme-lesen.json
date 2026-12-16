@@ -1,0 +1,139 @@
+{
+  "slug": "rs5-diagramme-lesen-ep1",
+  "topicSlug": "rs5-diagramme-lesen",
+  "topicRef": "Kapitel 2.2",
+  "title": "Umfragen in Diagrammen darstellen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Das erste bekannte Balkendiagramm stammt von William Playfair, einem schottischen Ingenieur, der 1786 den Handel zwischen England und anderen Ländern in Balken darstellte – damit man Zahlen auf einen Blick vergleichen konnte, statt lange Tabellen zu lesen."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Eine Tabelle mit vielen Zahlen ist mühsam zu lesen. Ein Diagramm zeigt dir auf einen Blick, welcher Wert am größten ist und wie die Werte zueinander stehen."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du siehst Diagramme in Nachrichten-Apps, im Wetterbericht, in Fußball-Statistiken oder wenn deine Klasse eine Umfrage auswertet."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Stell dir ein Balkendiagramm zu Lieblingssportarten vor: Fußball 12, Schwimmen 7, Tennis 4, Turnen 5. Jeder Balken steht für eine Anzahl von Schülern."
+    },
+    {
+      "beatId": "readvalue",
+      "narration": "Willst du wissen, wie viele Schüler Schwimmen gewählt haben, suchst du einfach den Balken „Schwimmen“ und liest seine Höhe ab: 7 Schüler."
+    },
+    {
+      "beatId": "difference",
+      "narration": "Willst du wissen, wie viel mehr Schüler Fußball als Tennis mögen, liest du beide Werte ab und rechnest die Differenz: 12 minus 4 gleich 8."
+    },
+    {
+      "beatId": "reallife",
+      "narration": "In einer Wetter-App siehst du die Niederschlagsmenge jedes Wochentags als Balken. So erkennst du sofort, an welchem Tag am meisten Regen fiel – ohne eine einzige Zahl nachzurechnen."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Ein Diagramm liest du ab, indem du die Höhe eines Balkens einer Kategorie zuordnest. Unterschiede zwischen zwei Balken findest du durch Subtraktion."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt das Balkendiagramm?",
+        "body": "William Playfair stellte 1786 als Erster Handelszahlen als Balken dar – damit man Zahlen auf einen Blick vergleichen kann."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Ein Diagramm zeigt auf einen Blick, welcher Wert am größten ist – eine Tabelle mit vielen Zahlen ist viel mühsamer zu lesen."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "📱 Nachrichten-Apps mit Statistiken",
+          "🌦️ Der Wetterbericht",
+          "⚽ Fußball-Statistiken",
+          "📊 Die Auswertung einer Klassenumfrage"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "BarModelViz",
+      "props": {
+        "total": 28,
+        "parts": [
+          { "value": 12, "label": "Fußball" },
+          { "value": 7, "label": "Schwimmen" },
+          { "value": 4, "label": "Tennis" },
+          { "value": 5, "label": "Turnen" }
+        ],
+        "unit": " Schüler"
+      }
+    },
+    {
+      "beatId": "beat-readvalue",
+      "narrationRef": "readvalue",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Frage", "expression": "Wie viele Schüler mögen Schwimmen?" },
+          { "label": "Balken ablesen", "expression": "Schwimmen = 7" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-difference",
+      "narrationRef": "difference",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Werte", "expression": "Fußball: 12, Tennis: 4" },
+          { "label": "Differenz", "expression": "12 - 4" },
+          { "label": "Ergebnis", "expression": "8" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-reallife",
+      "narrationRef": "reallife",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Beispiel", "expression": "Niederschlag pro Wochentag als Balken" },
+          { "label": "Ablesen", "expression": "Höchster Balken = meister Regen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Balkenhöhe ablesen, Unterschiede subtrahieren" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

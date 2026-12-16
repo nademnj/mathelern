@@ -1,0 +1,139 @@
+{
+  "slug": "rs5-daten-sachaufgaben-ep1",
+  "topicSlug": "rs5-daten-sachaufgaben",
+  "topicRef": "Kapitel 2.4",
+  "title": "Daten auswerten: Sachaufgaben",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Der Begriff „Durchschnitt“ (arithmetisches Mittel) wird seit Jahrhunderten genutzt, zum Beispiel von Seefahrern, die Verluste auf mehrere Schiffseigner gerecht verteilen wollten – daher stammt das englische Wort „average“ ursprünglich aus dem Seehandel."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Daten alleine sagen oft wenig. Erst wenn du die Gesamtzahl, fehlende Werte oder den Durchschnitt berechnest, wird aus den Zahlen eine echte Antwort auf eine Frage."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Der Notendurchschnitt in der Schule, die durchschnittliche Punktzahl im Sport oder die Gesamtzahl verkaufter Artikel – überall wird aus einzelnen Werten eine zusammenfassende Zahl berechnet."
+    },
+    {
+      "beatId": "intro",
+      "narration": "In deiner Klasse mit 25 Schülern wurde eine Mathearbeit geschrieben: 8 Schüler hatten Note 1, 10 hatten Note 2, der Rest Note 3. Wie viele hatten Note 3?"
+    },
+    {
+      "beatId": "missing",
+      "narration": "Du addierst die bekannten Werte: 8 plus 10 gleich 18. Von der Gesamtzahl 25 ziehst du das ab: 25 minus 18 gleich 7 Schüler mit Note 3."
+    },
+    {
+      "beatId": "average",
+      "narration": "In drei Spielen erzielte ein Team 8, 10 und 12 Punkte. Der Durchschnitt ist die Summe geteilt durch die Anzahl der Spiele: 8 plus 10 plus 12 gleich 30, geteilt durch 3 gleich 10 Punkte im Schnitt."
+    },
+    {
+      "beatId": "reallife",
+      "narration": "Dein Notendurchschnitt im Zeugnis wird genauso berechnet: Alle Noten addieren und durch die Anzahl der Fächer teilen."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Fehlende Werte findest du, indem du die Gesamtzahl minus die bekannten Werte rechnest. Den Durchschnitt findest du, indem du die Summe durch die Anzahl der Werte teilst."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt der Durchschnitt?",
+        "body": "Das Wort „average“ stammt aus dem Seehandel – Seefahrer verteilten Verluste gerecht auf mehrere Schiffseigner, indem sie einen Mittelwert berechneten."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Erst durch Gesamtzahl, fehlende Werte oder Durchschnitt wird aus bloßen Daten eine echte Antwort auf eine Frage."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "📝 Der Notendurchschnitt im Zeugnis",
+          "⚽ Die durchschnittliche Punktzahl im Sport",
+          "🛒 Die Gesamtzahl verkaufter Artikel",
+          "📊 Umfrageergebnisse zusammenfassen"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "BarModelViz",
+      "props": {
+        "total": 25,
+        "parts": [
+          { "value": 8, "label": "Note 1" },
+          { "value": 10, "label": "Note 2" },
+          { "value": 7, "label": "Note 3" }
+        ],
+        "unit": " Schüler"
+      }
+    },
+    {
+      "beatId": "beat-missing",
+      "narrationRef": "missing",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Bekannte Werte addieren", "expression": "8 + 10 = 18" },
+          { "label": "Von Gesamtzahl abziehen", "expression": "25 - 18" },
+          { "label": "Ergebnis", "expression": "7" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-average",
+      "narrationRef": "average",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Werte addieren", "expression": "8 + 10 + 12 = 30" },
+          { "label": "Durch Anzahl teilen", "expression": "30 : 3" },
+          { "label": "Ergebnis", "expression": "10" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-reallife",
+      "narrationRef": "reallife",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Noten addieren, durch Anzahl der Fächer teilen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Fehlender Wert", "expression": "Gesamtzahl - bekannte Werte" },
+          { "label": "Durchschnitt", "expression": "Summe : Anzahl" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

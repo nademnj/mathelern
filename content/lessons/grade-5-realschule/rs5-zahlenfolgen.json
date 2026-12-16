@@ -1,0 +1,134 @@
+{
+  "slug": "rs5-zahlenfolgen-ep1",
+  "topicSlug": "rs5-zahlenfolgen",
+  "topicRef": "Kapitel 3.2",
+  "title": "Zahlenmengen und Zahlenfolgen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Die berühmteste besondere Zahlenfolge stammt von Leonardo Fibonacci, der sie um 1202 beschrieb: 1, 1, 2, 3, 5, 8, 13, ... – jede Zahl ist die Summe der beiden vorherigen. Man findet dieses Muster sogar in Sonnenblumen und Tannenzapfen."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Zahlenfolgen zu erkennen trainiert dich, Muster zu sehen – eine Fähigkeit, die dir in der ganzen Mathematik und später auch in der Informatik hilft."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Muster in Zahlenfolgen begegnen dir bei Sparplänen (jede Woche gleich viel sparen), bei Treppenstufen oder beim Verdoppeln einer Zutatenmenge beim Kochen."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Schau dir diese Folge an: 3, 7, 11, 15, 19. Erkennst du das Muster? Jede Zahl ist um 4 größer als die vorherige."
+    },
+    {
+      "beatId": "arithmetic",
+      "narration": "Das nennt man eine arithmetische Folge: Du addierst immer dieselbe Zahl – hier 4 – um von einem Glied zum nächsten zu kommen. Die nächste Zahl wäre 19 plus 4 gleich 23."
+    },
+    {
+      "beatId": "special",
+      "narration": "Es gibt auch Folgen, bei denen du multiplizierst statt addierst: 2, 4, 8, 16, 32 – jede Zahl ist doppelt so groß wie die vorherige. Das ist eine besondere, geometrische Zahlenfolge."
+    },
+    {
+      "beatId": "reallife",
+      "narration": "Verdoppelst du beim Kochen ein Rezept für mehr Gäste immer wieder, entsteht genau so eine Folge: 100g, 200g, 400g, 800g."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Finde zuerst das Muster – wird immer dieselbe Zahl addiert (arithmetisch) oder immer mit derselben Zahl multipliziert (geometrisch)? Dann kannst du das nächste Glied berechnen."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt die Fibonacci-Folge?",
+        "body": "Leonardo Fibonacci beschrieb um 1202 die Folge 1, 1, 2, 3, 5, 8, 13, ... – jede Zahl ist die Summe der beiden vorherigen. Man findet sie sogar in Sonnenblumen."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Zahlenfolgen zu erkennen trainiert dich, Muster zu sehen – das hilft dir in der ganzen Mathematik."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "💰 Sparpläne mit gleichen Beträgen",
+          "🪜 Treppenstufen zählen",
+          "👨‍🍳 Ein Rezept verdoppeln",
+          "🌻 Muster in der Natur"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Folge", "expression": "3, 7, 11, 15, 19" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-arithmetic",
+      "narrationRef": "arithmetic",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Muster", "expression": "jeweils + 4" },
+          { "label": "Nächstes Glied", "expression": "19 + 4" },
+          { "label": "Ergebnis", "expression": "23" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-special",
+      "narrationRef": "special",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Folge", "expression": "2, 4, 8, 16, 32" },
+          { "label": "Muster", "expression": "jeweils · 2" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-reallife",
+      "narrationRef": "reallife",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Rezept verdoppeln", "expression": "100g, 200g, 400g, 800g" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Arithmetisch", "expression": "immer dieselbe Zahl addieren" },
+          { "label": "Geometrisch", "expression": "immer mit derselben Zahl multiplizieren" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

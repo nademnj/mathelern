@@ -1,0 +1,31 @@
+{
+  "slug": "rs5-koordinatensystem-vier-quadranten-ep1",
+  "topicSlug": "rs5-koordinatensystem-vier-quadranten",
+  "topicRef": "Kapitel 8.3",
+  "title": "Koordinatensystem mit allen vier Quadranten",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_history", "narration": "Der französische Mathematiker René Descartes entwickelte im 17. Jahrhundert das Koordinatensystem, nachdem er angeblich eine Fliege an der Zimmerdecke beobachtete und sich fragte, wie man ihre Position mit Zahlen beschreiben könnte." },
+    { "beatId": "intro_why", "narration": "Mit negativen Koordinaten kannst du jeden Punkt in der Ebene beschreiben – nicht nur rechts oben, sondern in alle vier Richtungen." },
+    { "beatId": "intro_realworld", "narration": "Navigationssysteme, Schachbretter und Stadtpläne nutzen Koordinatensysteme, um Orte eindeutig zu benennen." },
+    { "beatId": "intro", "narration": "Das Koordinatensystem hat 4 Bereiche, die Quadranten genannt werden. Sie werden mit römischen Zahlen I bis IV gegen den Uhrzeigersinn nummeriert, beginnend oben rechts." },
+    { "beatId": "quadrant1", "narration": "Quadrant I: x positiv, y positiv – oben rechts. Quadrant II: x negativ, y positiv – oben links." },
+    { "beatId": "quadrant2", "narration": "Quadrant III: x negativ, y negativ – unten links. Quadrant IV: x positiv, y negativ – unten rechts." },
+    { "beatId": "example", "narration": "Der Punkt P(−3|4) hat x negativ und y positiv, liegt also in Quadrant II." },
+    { "beatId": "achsen", "narration": "Liegt ein Punkt genau auf der x-Achse (y = 0) oder der y-Achse (x = 0), gehört er zu keinem Quadranten, sondern zur jeweiligen Achse." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Schau dir die Vorzeichen von x und y an, dann weißt du sofort, in welchem Quadranten der Punkt liegt." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro-history", "narrationRef": "intro_history", "component": "LessonIntroViz", "props": { "phase": "history", "heading": "Woher kommt das Koordinatensystem?", "body": "René Descartes entwickelte im 17. Jahrhundert das Koordinatensystem, um Punkte eindeutig mit Zahlen zu beschreiben." } },
+    { "beatId": "beat-intro-why", "narrationRef": "intro_why", "component": "LessonIntroViz", "props": { "phase": "why", "heading": "Warum lernen wir das?", "body": "Mit negativen Koordinaten beschreibst du jeden Punkt der Ebene – in alle vier Richtungen." } },
+    { "beatId": "beat-intro-realworld", "narrationRef": "intro_realworld", "component": "LessonIntroViz", "props": { "phase": "realWorld", "heading": "Wo begegnet dir das im echten Leben?", "items": ["🗺️ Stadtpläne", "♟️ Schachbretter", "🧭 Navigationssysteme"] } },
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "CoordinatePlaneViz", "props": { "range": 6, "points": [] } },
+    { "beatId": "beat-quadrant1", "narrationRef": "quadrant1", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Quadrant I", "expression": "x > 0, y > 0" }, { "label": "Quadrant II", "expression": "x < 0, y > 0" } ] } },
+    { "beatId": "beat-quadrant2", "narrationRef": "quadrant2", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Quadrant III", "expression": "x < 0, y < 0" }, { "label": "Quadrant IV", "expression": "x > 0, y < 0" } ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "CoordinatePlaneViz", "props": { "range": 6, "points": [ { "x": -3, "y": 4, "label": "P(-3|4)" } ] } },
+    { "beatId": "beat-achsen", "narrationRef": "achsen", "component": "EquationStepReveal", "props": { "steps": [ { "label": "y = 0", "expression": "Punkt liegt auf der x-Achse" }, { "label": "x = 0", "expression": "Punkt liegt auf der y-Achse" } ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Merksatz", "expression": "Vorzeichen von x und y bestimmen den Quadranten" } ] } }
+  ],
+  "videoUrl": null
+}

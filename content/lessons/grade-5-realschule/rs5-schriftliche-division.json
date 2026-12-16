@@ -1,0 +1,134 @@
+{
+  "slug": "rs5-schriftliche-division-ep1",
+  "topicSlug": "rs5-schriftliche-division",
+  "topicRef": "Kapitel 4.6",
+  "title": "Schriftliches Dividieren",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Die schriftliche Division galt lange als die schwierigste Grundrechenart – in manchen europäischen Handelsschulen des Mittelalters wurde sie erst gelehrt, nachdem Schüler jahrelang die anderen Rechenarten geübt hatten."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Division im Kopf wird bei großen Zahlen schnell unübersichtlich. Die schriftliche Methode arbeitet sich Stelle für Stelle vor und bleibt dabei immer nachvollziehbar."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du brauchst das, wenn du eine große Geldsumme gerecht auf mehrere Personen aufteilst oder berechnest, wie viele volle Kisten du für eine bestimmte Stückzahl benötigst."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Bei der schriftlichen Division suchst du Stück für Stück, wie oft der Divisor in den bisher betrachteten Teil des Dividenden passt."
+    },
+    {
+      "beatId": "example_no_remainder",
+      "narration": "Rechne 744 geteilt durch 8. Du überlegst: 8 passt in 74 (die ersten beiden Ziffern) 9-mal, denn 8 mal 9 gleich 72, Rest 2. Die nächste Ziffer, die 4, ziehst du herunter: aus dem Rest 2 wird 24. 8 passt in 24 genau 3-mal. Ergebnis: 93, ohne Rest."
+    },
+    {
+      "beatId": "remainder_rule",
+      "narration": "Geht die Division nicht glatt auf, bleibt am Ende ein Rest übrig, der kleiner ist als der Divisor. Du schreibst das Ergebnis dann als Quotient und Rest."
+    },
+    {
+      "beatId": "example_remainder",
+      "narration": "Rechne 95 geteilt durch 6. 6 passt in 95 15-mal, denn 6 mal 15 gleich 90. Es bleiben 95 minus 90 gleich 5 übrig. Ergebnis: 15 Rest 5."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Stellenweise von links nach rechts vorgehen, den Divisor so oft wie möglich abziehen, nächste Ziffer herunterziehen. Bleibt am Ende etwas übrig, ist das der Rest."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt die schriftliche Division?",
+        "body": "Sie galt lange als schwierigste Grundrechenart – manche mittelalterlichen Handelsschulen lehrten sie erst nach Jahren des Übens der anderen Rechenarten."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Kopfrechnen wird bei großen Zahlen schnell unübersichtlich. Die schriftliche Methode arbeitet Stelle für Stelle und bleibt nachvollziehbar."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "💶 Eine Geldsumme gerecht aufteilen",
+          "📦 Volle Kisten für eine Stückzahl berechnen",
+          "🚌 Busse für eine Klassenfahrt planen"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Idee", "expression": "Stelle für Stelle: Wie oft passt der Divisor hinein?" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-no-remainder",
+      "narrationRef": "example_no_remainder",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Erste Ziffern", "expression": "74 : 8 = 9 Rest 2 (8 · 9 = 72)" },
+          { "label": "Nächste Ziffer holen", "expression": "Rest 2, nächste Ziffer 4 → 24" },
+          { "label": "Weiter teilen", "expression": "24 : 8 = 3" },
+          { "label": "Ergebnis", "expression": "744 : 8 = 93" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-remainder-rule",
+      "narrationRef": "remainder_rule",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Rest < Divisor → Ergebnis als „Quotient Rest r“ angeben" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-remainder",
+      "narrationRef": "example_remainder",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Größtes Vielfaches", "expression": "6 · 15 = 90" },
+          { "label": "Rest", "expression": "95 − 90 = 5" },
+          { "label": "Ergebnis", "expression": "95 : 6 = 15 Rest 5" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Stellenweise dividieren, Ziffern herunterziehen, Rest notieren" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

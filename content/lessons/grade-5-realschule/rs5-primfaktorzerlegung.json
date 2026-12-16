@@ -1,0 +1,27 @@
+{
+  "slug": "rs5-primfaktorzerlegung-ep1",
+  "topicSlug": "rs5-primfaktorzerlegung",
+  "topicRef": "Kapitel 9.2",
+  "title": "Primzahlen und Primfaktorzerlegung",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_history", "narration": "Der griechische Mathematiker Euklid bewies vor über 2300 Jahren, dass es unendlich viele Primzahlen gibt – ein Beweis, der bis heute bewundert wird." },
+    { "beatId": "intro_why", "narration": "Primzahlen sind die 'Bausteine' aller natürlichen Zahlen – jede Zahl größer als 1 lässt sich eindeutig als Produkt von Primzahlen schreiben." },
+    { "beatId": "intro_realworld", "narration": "Primzahlen sind heute die Grundlage moderner Verschlüsselung – zum Beispiel beim sicheren Online-Banking." },
+    { "beatId": "intro", "narration": "Eine Primzahl hat genau 2 Teiler: 1 und sich selbst. Die ersten Primzahlen sind 2, 3, 5, 7, 11, 13 – die 2 ist die einzige gerade Primzahl." },
+    { "beatId": "zerlegung", "narration": "Bei der Primfaktorzerlegung teilst du eine Zahl so lange durch Primzahlen, bis nur noch Primzahlen übrig sind. 12 = 2 · 2 · 3." },
+    { "beatId": "example", "narration": "Zerlege 60: 60 = 2 · 30 = 2 · 2 · 15 = 2 · 2 · 3 · 5. Also hat 60 insgesamt 4 Primfaktoren (mit Vielfachheit gezählt)." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Teile wiederholt durch die kleinste passende Primzahl, bis nur noch Primzahlen übrig sind – zähle, wie oft du insgesamt geteilt hast." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro-history", "narrationRef": "intro_history", "component": "LessonIntroViz", "props": { "phase": "history", "heading": "Woher kommt die Primzahlenlehre?", "body": "Euklid bewies vor über 2300 Jahren, dass es unendlich viele Primzahlen gibt." } },
+    { "beatId": "beat-intro-why", "narrationRef": "intro_why", "component": "LessonIntroViz", "props": { "phase": "why", "heading": "Warum lernen wir das?", "body": "Primzahlen sind die Bausteine aller natürlichen Zahlen – jede Zahl ist ein eindeutiges Produkt von Primzahlen." } },
+    { "beatId": "beat-intro-realworld", "narrationRef": "intro_realworld", "component": "LessonIntroViz", "props": { "phase": "realWorld", "heading": "Wo begegnet dir das im echten Leben?", "items": ["🔐 Verschlüsselung beim Online-Banking", "💻 Computersicherheit"] } },
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Primzahl", "expression": "genau 2 Teiler: 1 und sich selbst" }, { "label": "Erste Primzahlen", "expression": "2, 3, 5, 7, 11, 13" } ] } },
+    { "beatId": "beat-zerlegung", "narrationRef": "zerlegung", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Primfaktorzerlegung von 12", "expression": "12 = 2 · 2 · 3" } ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [ { "label": "60 zerlegen", "expression": "60 = 2 · 2 · 3 · 5" }, { "label": "Anzahl Primfaktoren", "expression": "4" } ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Merksatz", "expression": "Wiederholt durch kleinste Primzahl teilen, bis nur Primzahlen übrig sind" } ] } }
+  ],
+  "videoUrl": null
+}

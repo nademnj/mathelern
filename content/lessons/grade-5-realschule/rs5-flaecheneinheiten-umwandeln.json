@@ -1,0 +1,27 @@
+{
+  "slug": "rs5-flaecheneinheiten-umwandeln-ep1",
+  "topicSlug": "rs5-flaecheneinheiten-umwandeln",
+  "topicRef": "Kapitel 10.2",
+  "title": "Flächeneinheiten umwandeln",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_history", "narration": "Früher hatte jede Region eigene Flächenmaße – ein 'Morgen' Land war je nach Gegend unterschiedlich groß. Erst mit dem metrischen System im 19. Jahrhundert wurden einheitliche Flächeneinheiten wie m² und ha eingeführt." },
+    { "beatId": "intro_why", "narration": "Flächen werden je nach Größe in unterschiedlichen Einheiten angegeben – ein Zimmer in m², ein Bauernhof in Hektar. Du musst zwischen ihnen umrechnen können." },
+    { "beatId": "intro_realworld", "narration": "Grundstücksgrößen werden in m² oder a angegeben, Waldflächen oft in Hektar (ha), und kleine Flächen wie Briefmarken in cm²." },
+    { "beatId": "kette", "narration": "Die Einheitenkette ist: mm² – cm² – dm² – m² – a – ha – km². Zwischen zwei benachbarten Einheiten liegt immer der Faktor 100 – weil jede Längeneinheit sich um den Faktor 10 ändert, und bei Flächen wird dieser Faktor quadriert: 10 · 10 = 100." },
+    { "beatId": "example_up", "narration": "Wandle 50000 cm² in m² um: Von cm² zu m² sind es 2 Stufen, also Faktor 100 · 100 = 10000. 50000 cm² : 10000 = 5 m²." },
+    { "beatId": "example_down", "narration": "Wandle 3 m² in cm² um: 3 m² · 10000 = 30000 cm²." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Jede Stufe in der Einheitenkette ist Faktor 100. Rechnest du zu einer größeren Einheit, teilst du; rechnest du zu einer kleineren Einheit, multiplizierst du." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro-history", "narrationRef": "intro_history", "component": "LessonIntroViz", "props": { "phase": "history", "heading": "Woher kommen Flächeneinheiten?", "body": "Früher hatte jede Region eigene Flächenmaße. Erst im 19. Jahrhundert wurden einheitliche Einheiten wie m² und ha eingeführt." } },
+    { "beatId": "beat-intro-why", "narrationRef": "intro_why", "component": "LessonIntroViz", "props": { "phase": "why", "heading": "Warum lernen wir das?", "body": "Flächen werden je nach Größe in unterschiedlichen Einheiten angegeben – du musst zwischen ihnen umrechnen können." } },
+    { "beatId": "beat-intro-realworld", "narrationRef": "intro_realworld", "component": "LessonIntroViz", "props": { "phase": "realWorld", "heading": "Wo begegnet dir das im echten Leben?", "items": ["🏡 Grundstücksgrößen in m² oder a", "🌲 Waldflächen in Hektar", "✉️ Briefmarken in cm²"] } },
+    { "beatId": "beat-kette", "narrationRef": "kette", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Einheitenkette", "expression": "mm² – cm² – dm² – m² – a – ha – km²" }, { "label": "Faktor pro Stufe", "expression": "100" } ] } },
+    { "beatId": "beat-example-up", "narrationRef": "example_up", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Stufen", "expression": "2 Stufen = Faktor 10000" }, { "label": "Rechnung", "expression": "50000 cm² : 10000 = 5 m²" } ] } },
+    { "beatId": "beat-example-down", "narrationRef": "example_down", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Rechnung", "expression": "3 m² · 10000 = 30000 cm²" } ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Merksatz", "expression": "größere Einheit → teilen, kleinere Einheit → multiplizieren" } ] } }
+  ],
+  "videoUrl": null
+}

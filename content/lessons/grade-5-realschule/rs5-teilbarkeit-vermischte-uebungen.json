@@ -1,0 +1,27 @@
+{
+  "slug": "rs5-teilbarkeit-vermischte-uebungen-ep1",
+  "topicSlug": "rs5-teilbarkeit-vermischte-uebungen",
+  "topicRef": "Kapitel 9.4",
+  "title": "Teilbarkeit: Vermischte Übungen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    { "beatId": "intro_history", "narration": "Der Sieb des Eratosthenes, ein cleveres Verfahren zum Finden von Primzahlen, wurde vor über 2200 Jahren in Griechenland entwickelt und wird bis heute im Unterricht genutzt." },
+    { "beatId": "intro_why", "narration": "Dieses Kapitel fasst alles zur Teilbarkeit zusammen: Teilbarkeitsregeln, Teiler zählen und Primfaktoren bestimmen." },
+    { "beatId": "intro_realworld", "narration": "Beim Verteilen von Gegenständen in gleich große Gruppen oder beim Vereinfachen von Brüchen brauchst du dieses Wissen immer wieder." },
+    { "beatId": "divisible", "narration": "Ist 72 durch 9 teilbar? Quersumme: 7 + 2 = 9, und 9 ist durch 9 teilbar – also ja." },
+    { "beatId": "divisorcount", "narration": "Die Zahl 18 hat die Teiler 1, 2, 3, 6, 9, 18 – also 6 Teiler." },
+    { "beatId": "primecount", "narration": "Die Zahl 30 = 2 · 3 · 5 hat genau 3 Primfaktoren." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Nutze Teilbarkeitsregeln, zähle Teiler systematisch, und zerlege in Primfaktoren Schritt für Schritt." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro-history", "narrationRef": "intro_history", "component": "LessonIntroViz", "props": { "phase": "history", "heading": "Das Sieb des Eratosthenes", "body": "Vor über 2200 Jahren entwickelt, hilft dieses Verfahren bis heute, Primzahlen zu finden." } },
+    { "beatId": "beat-intro-why", "narrationRef": "intro_why", "component": "LessonIntroViz", "props": { "phase": "why", "heading": "Warum lernen wir das?", "body": "Dieses Kapitel fasst Teilbarkeitsregeln, Teiler zählen und Primfaktoren zusammen." } },
+    { "beatId": "beat-intro-realworld", "narrationRef": "intro_realworld", "component": "LessonIntroViz", "props": { "phase": "realWorld", "heading": "Wo begegnet dir das im echten Leben?", "items": ["👥 Gegenstände in gleich große Gruppen verteilen", "➗ Brüche vereinfachen"] } },
+    { "beatId": "beat-divisible", "narrationRef": "divisible", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Quersumme", "expression": "7 + 2 = 9" }, { "label": "Ergebnis", "expression": "ja, teilbar durch 9" } ] } },
+    { "beatId": "beat-divisorcount", "narrationRef": "divisorcount", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Teiler von 18", "expression": "1, 2, 3, 6, 9, 18" }, { "label": "Anzahl", "expression": "6 Teiler" } ] } },
+    { "beatId": "beat-primecount", "narrationRef": "primecount", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Zerlegung", "expression": "30 = 2 · 3 · 5" }, { "label": "Anzahl Primfaktoren", "expression": "3" } ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Merksatz", "expression": "Teilbarkeitsregeln, Teiler zählen, Primfaktoren zerlegen" } ] } }
+  ],
+  "videoUrl": null
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "rs5-teiler-vielfache-ep1",
+  "topicSlug": "rs5-teiler-vielfache",
+  "topicRef": "Kapitel 9.1",
+  "title": "Teiler, Vielfache und Teilbarkeitsregeln",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_history", "narration": "Schon die alten Griechen untersuchten vor über 2000 Jahren, welche Zahlen sich ohne Rest teilen lassen – diese Fragen führten später zu wichtigen Entdeckungen über Primzahlen." },
+    { "beatId": "intro_why", "narration": "Teilbarkeitsregeln helfen dir, schnell zu erkennen, ob eine Zahl durch eine andere teilbar ist, ohne lange zu rechnen." },
+    { "beatId": "intro_realworld", "narration": "Willst du Süßigkeiten gerecht auf Freunde verteilen oder Stühle gleichmäßig in Reihen aufstellen, brauchst du Teilbarkeit." },
+    { "beatId": "rules", "narration": "Wichtige Regeln: Eine Zahl ist durch 2 teilbar, wenn die letzte Ziffer gerade ist. Durch 5 teilbar, wenn sie auf 0 oder 5 endet. Durch 10 teilbar, wenn sie auf 0 endet." },
+    { "beatId": "rules2", "narration": "Durch 3 teilbar ist eine Zahl, wenn die Quersumme (Summe aller Ziffern) durch 3 teilbar ist. Durch 9 teilbar, wenn die Quersumme durch 9 teilbar ist." },
+    { "beatId": "example", "narration": "Ist 348 durch 4 teilbar? 348 : 4 = 87, ohne Rest – also ja." },
+    { "beatId": "teiler", "narration": "Die Teiler einer Zahl sind alle Zahlen, durch die sie ohne Rest teilbar ist. Die Teiler von 12 sind: 1, 2, 3, 4, 6 und 12 – also 6 Teiler." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Nutze die Teilbarkeitsregeln für schnelle Checks, und zähle alle Teiler systematisch von 1 bis zur Zahl selbst." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro-history", "narrationRef": "intro_history", "component": "LessonIntroViz", "props": { "phase": "history", "heading": "Woher kommt die Teilbarkeitslehre?", "body": "Schon die alten Griechen untersuchten vor über 2000 Jahren Teilbarkeit – das führte später zu wichtigen Entdeckungen über Primzahlen." } },
+    { "beatId": "beat-intro-why", "narrationRef": "intro_why", "component": "LessonIntroViz", "props": { "phase": "why", "heading": "Warum lernen wir das?", "body": "Teilbarkeitsregeln helfen dir, schnell ohne lange Rechnung zu erkennen, ob eine Zahl teilbar ist." } },
+    { "beatId": "beat-intro-realworld", "narrationRef": "intro_realworld", "component": "LessonIntroViz", "props": { "phase": "realWorld", "heading": "Wo begegnet dir das im echten Leben?", "items": ["🍬 Süßigkeiten gerecht verteilen", "🪑 Stühle in Reihen aufstellen", "🎂 Kuchenstücke gerecht teilen"] } },
+    { "beatId": "beat-rules", "narrationRef": "rules", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Teilbar durch 2", "expression": "letzte Ziffer gerade" }, { "label": "Teilbar durch 5", "expression": "endet auf 0 oder 5" }, { "label": "Teilbar durch 10", "expression": "endet auf 0" } ] } },
+    { "beatId": "beat-rules2", "narrationRef": "rules2", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Teilbar durch 3", "expression": "Quersumme durch 3 teilbar" }, { "label": "Teilbar durch 9", "expression": "Quersumme durch 9 teilbar" } ] } },
+    { "beatId": "beat-example", "narrationRef": "example", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Rechnung", "expression": "348 : 4 = 87" }, { "label": "Ergebnis", "expression": "ja, teilbar" } ] } },
+    { "beatId": "beat-teiler", "narrationRef": "teiler", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Teiler von 12", "expression": "1, 2, 3, 4, 6, 12" }, { "label": "Anzahl", "expression": "6 Teiler" } ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Merksatz", "expression": "Teilbarkeitsregeln nutzen, Teiler systematisch zählen" } ] } }
+  ],
+  "videoUrl": null
+}

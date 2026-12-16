@@ -1,0 +1,31 @@
+{
+  "slug": "rs5-kreis-grundlagen-ep1",
+  "topicSlug": "rs5-kreis-grundlagen",
+  "topicRef": "Kapitel 7.2",
+  "title": "Kreis: Radius, Durchmesser und Kreissektor",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_history", "narration": "Schon vor über 4000 Jahren nutzten die Babylonier den Kreis, um Räder, Brunnen und Sonnenuhren zu bauen. Sie bemerkten: egal wie groß ein Kreis ist, der Umfang ist immer etwa das Dreifache des Durchmessers." },
+    { "beatId": "intro_why", "narration": "Radius und Durchmesser beschreiben die Größe eines Kreises eindeutig. Kennst du einen Wert, kannst du den anderen sofort berechnen." },
+    { "beatId": "intro_realworld", "narration": "Fahrradreifen, Pizzen, Uhren und CDs sind alles Kreise – Hersteller geben meist den Durchmesser an, zum Beispiel '26-Zoll-Reifen'." },
+    { "beatId": "intro", "narration": "Der Radius ist der Abstand vom Mittelpunkt zum Rand. Der Durchmesser ist die Strecke durch den Mittelpunkt von einem Rand zum anderen – er ist doppelt so lang wie der Radius: d = 2 · r." },
+    { "beatId": "example_radius", "narration": "Ein Rad hat den Radius 30 cm. Der Durchmesser ist 2 · 30 cm = 60 cm." },
+    { "beatId": "example_diameter", "narration": "Eine Pizza hat den Durchmesser 32 cm. Der Radius ist 32 cm : 2 = 16 cm." },
+    { "beatId": "sektor", "narration": "Ein Kreissektor ist ein 'Tortenstück' des Kreises. Der Vollkreis hat 360°. Teilst du ihn in 4 gleiche Teile, hat jedes Stück 360° : 4 = 90°." },
+    { "beatId": "sektor_example", "narration": "Teilst du eine Pizza in 6 gleiche Stücke, hat jedes Stück 360° : 6 = 60°." },
+    { "beatId": "recap", "narration": "Zusammengefasst: d = 2 · r, r = d : 2, und ein Kreissektor-Winkel ist 360° geteilt durch die Anzahl der gleichen Teile." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro-history", "narrationRef": "intro_history", "component": "LessonIntroViz", "props": { "phase": "history", "heading": "Woher kommt das Wissen über Kreise?", "body": "Schon vor über 4000 Jahren nutzten die Babylonier den Kreis für Räder und Sonnenuhren und bemerkten feste Verhältnisse zwischen Radius, Durchmesser und Umfang." } },
+    { "beatId": "beat-intro-why", "narrationRef": "intro_why", "component": "LessonIntroViz", "props": { "phase": "why", "heading": "Warum lernen wir das?", "body": "Radius und Durchmesser beschreiben die Größe eines Kreises eindeutig – kennst du einen Wert, berechnest du den anderen sofort." } },
+    { "beatId": "beat-intro-realworld", "narrationRef": "intro_realworld", "component": "LessonIntroViz", "props": { "phase": "realWorld", "heading": "Wo begegnet dir das im echten Leben?", "items": ["🚲 Fahrradreifen", "🍕 Pizzen", "⏰ Uhren", "💿 CDs"] } },
+    { "beatId": "beat-intro", "narrationRef": "intro", "component": "AngleViz", "props": { "degrees": 360, "label": "Vollkreis" } },
+    { "beatId": "beat-example-radius", "narrationRef": "example_radius", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Formel", "expression": "d = 2 · r" }, { "label": "Einsetzen", "expression": "d = 2 · 30 cm" }, { "label": "Ergebnis", "expression": "d = 60 cm" } ] } },
+    { "beatId": "beat-example-diameter", "narrationRef": "example_diameter", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Formel", "expression": "r = d : 2" }, { "label": "Einsetzen", "expression": "r = 32 cm : 2" }, { "label": "Ergebnis", "expression": "r = 16 cm" } ] } },
+    { "beatId": "beat-sektor", "narrationRef": "sektor", "component": "AngleViz", "props": { "degrees": 90, "label": "Kreissektor bei 4 Teilen" } },
+    { "beatId": "beat-sektor-example", "narrationRef": "sektor_example", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Formel", "expression": "360° : Anzahl Teile" }, { "label": "Einsetzen", "expression": "360° : 6" }, { "label": "Ergebnis", "expression": "60°" } ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Merksatz", "expression": "d = 2 · r, r = d : 2, Sektor = 360° : Anzahl Teile" } ] } }
+  ],
+  "videoUrl": null
+}

@@ -1,0 +1,131 @@
+{
+  "slug": "rs5-multiplikation-division-grundlagen-ep1",
+  "topicSlug": "rs5-multiplikation-division-grundlagen",
+  "topicRef": "Kapitel 4.4",
+  "title": "Multiplikation und Division: Grundlagen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Das kleine Einmaleins wird seit Jahrhunderten auswendig gelernt – schon babylonische Schreiber nutzten vor über 3000 Jahren Tontafeln mit Multiplikationstabellen."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Multiplikation ist eine Abkürzung für wiederholte Addition, und Division ist ihre Umkehrung – wer beides sicher beherrscht, rechnet im Alltag viel schneller."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du brauchst das beim Aufteilen von Süßigkeiten auf Freunde, beim Berechnen, wie viele Packungen du für eine Klassenfeier brauchst, oder beim Umrechnen von Preisen."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Multiplikation ist wiederholte Addition: 4 mal 6 bedeutet 6 plus 6 plus 6 plus 6, also viermal die 6."
+    },
+    {
+      "beatId": "example_mult",
+      "narration": "Rechne 7 mal 8. Das Ergebnis ist 56 – ein Wert, den du dir am besten direkt merkst, statt ihn jedes Mal neu zusammenzuzählen."
+    },
+    {
+      "beatId": "division_rule",
+      "narration": "Division ist die Umkehrung der Multiplikation: Bei 56 geteilt durch 8 fragst du dich, mit welcher Zahl du 8 multiplizieren musst, um 56 zu bekommen."
+    },
+    {
+      "beatId": "example_div",
+      "narration": "Rechne 72 geteilt durch 9. Du überlegst: 9 mal wie viel ergibt 72? Die Antwort ist 8, denn 9 mal 8 gleich 72."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Multiplikation ist wiederholte Addition, Division ist ihre Umkehrung. Sicheres Einmaleins macht beides viel schneller."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt das Einmaleins?",
+        "body": "Schon babylonische Schreiber nutzten vor über 3000 Jahren Tontafeln mit Multiplikationstabellen."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Multiplikation ist eine Abkürzung für wiederholte Addition, Division ihre Umkehrung. Beides sicher zu beherrschen macht Rechnen schnell."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🍬 Süßigkeiten auf Freunde aufteilen",
+          "🎉 Packungen für eine Klassenfeier berechnen",
+          "💰 Preise umrechnen"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "4 · 6 = 6 + 6 + 6 + 6" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-mult",
+      "narrationRef": "example_mult",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Aufgabe", "expression": "7 · 8" },
+          { "label": "Ergebnis", "expression": "7 · 8 = 56" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-division-rule",
+      "narrationRef": "division_rule",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "a : b = c bedeutet b · c = a" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-div",
+      "narrationRef": "example_div",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Umkehraufgabe", "expression": "9 · ? = 72" },
+          { "label": "Ergebnis", "expression": "72 : 9 = 8" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Multiplikation = wiederholte Addition, Division = ihre Umkehrung" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

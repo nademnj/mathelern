@@ -1,0 +1,134 @@
+{
+  "slug": "rs5-schriftliche-multiplikation-ep1",
+  "topicSlug": "rs5-schriftliche-multiplikation",
+  "topicRef": "Kapitel 4.5",
+  "title": "Schriftliches Multiplizieren",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Das schriftliche Multiplikationsverfahren, das wir heute lernen, wurde in indischen und arabischen Rechenbüchern des Mittelalters verfeinert und verbreitete sich über Handelsrouten nach Europa."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Im Kopf kannst du zwei kleine Zahlen multiplizieren, aber bei mehrstelligen Zahlen brauchst du eine Methode, die die Aufgabe in handhabbare Teilschritte zerlegt."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du brauchst das, wenn du die Gesamtkosten für viele gleich teure Artikel berechnest oder die Fläche eines großen Grundstücks in Quadratmetern abschätzt."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Bei der schriftlichen Multiplikation mit einer zweistelligen Zahl zerlegst du den zweiten Faktor in Zehner und Einer und rechnest zwei Teilprodukte."
+    },
+    {
+      "beatId": "one_digit_example",
+      "narration": "Rechne zuerst 234 mal 6. Du multiplizierst 234 direkt mit der einzelnen Ziffer 6: 234 mal 6 gleich 1404."
+    },
+    {
+      "beatId": "two_digit_rule",
+      "narration": "Bei 234 mal 26 zerlegst du die 26 in 6 Einer und 2 Zehner. Erst rechnest du 234 mal 6, dann 234 mal 2 – aber das zweite Teilprodukt ist eigentlich 234 mal 20, also um eine Stelle nach links verschoben."
+    },
+    {
+      "beatId": "two_digit_example",
+      "narration": "234 mal 6 gleich 1404. 234 mal 2 gleich 468, verschoben also 4680. Beide Teilprodukte addierst du: 1404 plus 4680 gleich 6084."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Bei einer einstelligen Zahl multiplizierst du direkt. Bei einer zweistelligen Zahl zerlegst du in Einer und Zehner, rechnest beide Teilprodukte und addierst sie – das zweite immer um eine Stelle verschoben."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt die schriftliche Multiplikation?",
+        "body": "Indische und arabische Rechenbücher des Mittelalters verfeinerten dieses Verfahren, das über Handelsrouten nach Europa kam."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Bei mehrstelligen Zahlen reicht Kopfrechnen nicht mehr. Die schriftliche Methode zerlegt die Aufgabe in handhabbare Teilschritte."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🛍️ Gesamtkosten vieler gleich teurer Artikel",
+          "📏 Fläche eines großen Grundstücks abschätzen",
+          "🏗️ Materialmengen für ein Bauprojekt berechnen"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Idee", "expression": "Zweistelligen Faktor in Zehner und Einer zerlegen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-one-digit-example",
+      "narrationRef": "one_digit_example",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Aufgabe", "expression": "234 · 6" },
+          { "label": "Ergebnis", "expression": "234 · 6 = 1404" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-two-digit-rule",
+      "narrationRef": "two_digit_rule",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Zerlegen", "expression": "26 = 2 Zehner + 6 Einer" },
+          { "label": "1. Teilprodukt", "expression": "234 · 6" },
+          { "label": "2. Teilprodukt (verschoben)", "expression": "234 · 2 · 10" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-two-digit-example",
+      "narrationRef": "two_digit_example",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "1. Teilprodukt", "expression": "234 · 6 = 1404" },
+          { "label": "2. Teilprodukt", "expression": "234 · 2 = 468 → 4680" },
+          { "label": "Addieren", "expression": "1404 + 4680 = 6084" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Teilprodukte bilden, zweites verschieben, dann addieren" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

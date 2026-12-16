@@ -27,28 +27,77 @@ insert into grades (grade_number, label, school_track) values
 on conflict (grade_number, school_track) do nothing;
 
 -- Grade 5 (Realschule) — "rs5-" prefix, matching the ms10-/fos11- pattern.
--- Realigned 2026-11-01 to match the actual table of contents of the
--- Realschule 5 textbook the student uses (9 chapters, in the book's own
--- order) instead of the abstract LehrplanPLUS Lernbereich grouping used
--- before -- see migration 0012. "Kombinatorik" isn't one of the book's 9
--- chapters and was dropped; "Geometrische Grundformen" (points/lines/
--- angles) and "Ebene und räumliche Figuren" (shape families + solids) were
--- previously merged/mislabeled under one "M5 3" pair and are now split to
--- match the book's chapters 5 and 6 exactly. lehrplan_ref holds the book's
--- own chapter number ("Kapitel N") so it's directly useful for homework
--- cross-reference.
+-- Realigned 2026-12-16 to match the book's own sub-lesson breakdown (not
+-- just its 9 chapters) -- same approach as the M10/FOS11 realignments below:
+-- scoped with the user first (landed on ~46 topics: the original 9 kept at
+-- their existing slugs/generators, plus 37 new ones), sub-lessons teaching
+-- the same skill grouped under one topic even when differently titled, and
+-- exactly one merged review/word-problem topic per chapter standing in for
+-- that chapter's "Vermischte Übungen"/"Grundwissen – Das kannst du schon"/
+-- "Team 5 auf Mathe-Tour" pages (not one topic per occurrence). Chapter 1
+-- "Wiederholung" (pure grade-4 review) is intentionally not seeded, same as
+-- M10's "Prüfungsvorbereitung" and FOS11's "Grundlagen" appendix below.
+-- lehrplan_ref now holds the book's own sub-section number ("Kapitel 4.5"
+-- etc.), matching the M10/FOS11 "M10 2.3"/"FOS11 1.3.5" convention, instead
+-- of the previous plain "Kapitel N" per chapter.
 insert into topics (grade_id, slug, title, lehrplan_ref, sequence_order, generator_key, is_published)
 select g.id, v.slug, v.title, v.lehrplan_ref, v.sequence_order, v.generator_key, v.is_published
 from (values
-  ('rs5-datenauswertung', 'Daten auswerten', 'Kapitel 1', 1, 'dataReadingGenerator', true),
-  ('rs5-stellenwertsystem', 'Natürliche Zahlen: Das Stellenwertsystem', 'Kapitel 2', 2, 'placeValueGenerator', true),
-  ('rs5-grundrechenarten', 'Rechnen mit natürlichen Zahlen', 'Kapitel 3', 3, 'basicArithmeticGenerator', true),
-  ('rs5-groessen', 'Größen: Einheiten und Umrechnen', 'Kapitel 4', 4, 'unitConversionGenerator', true),
-  ('rs5-ebene-figuren-winkel', 'Geometrische Grundformen: Punkte, Geraden und Winkel', 'Kapitel 5', 5, 'angleBasicsGenerator', true),
-  ('rs5-koerper-netze', 'Ebene und räumliche Figuren: Von Dreiecken bis zum Quader', 'Kapitel 6', 6, 'solidPropertiesGenerator', true),
-  ('rs5-ganze-zahlen', 'Ganze Zahlen', 'Kapitel 7', 7, 'integerOperationsGenerator', true),
-  ('rs5-teilbarkeit-ggt-kgv', 'Teilbarkeit: Primfaktoren, ggT und kgV', 'Kapitel 8', 8, 'divisibilityGenerator', true),
-  ('rs5-umfang-flaeche-rechteck', 'Umfang und Flächeninhalt: Rechteck und Quadrat', 'Kapitel 9', 9, 'geometryAreaGenerator', true)
+  -- Chapter 2: Daten auswerten
+  ('rs5-datenauswertung', 'Daten auswerten: Strichlisten und Tabellen', 'Kapitel 2.1', 1, 'dataReadingGenerator', true),
+  ('rs5-diagramme-lesen', 'Umfragen in Diagrammen darstellen', 'Kapitel 2.2', 2, 'diagramReadingGenerator', true),
+  ('rs5-diagramme-kritisch', 'Diagramme kritisch betrachten', 'Kapitel 2.3', 3, 'diagramCritiqueGenerator', true),
+  ('rs5-daten-sachaufgaben', 'Daten auswerten: Sachaufgaben', 'Kapitel 2.4', 4, 'dataWordProblemGenerator', true),
+  -- Chapter 3: Natürliche Zahlen
+  ('rs5-zahlen-anordnen', 'Anordnung der natürlichen Zahlen', 'Kapitel 3.1', 5, 'numberOrderingGenerator', true),
+  ('rs5-zahlenfolgen', 'Zahlenmengen und Zahlenfolgen', 'Kapitel 3.2', 6, 'numberSequenceGenerator', true),
+  ('rs5-stellenwertsystem', 'Natürliche Zahlen: Das Stellenwertsystem', 'Kapitel 3.3', 7, 'placeValueGenerator', true),
+  ('rs5-dualsystem', 'Das Dualsystem', 'Kapitel 3.4', 8, 'binarySystemGenerator', true),
+  ('rs5-roemische-zahlen', 'Römische Zahlen', 'Kapitel 3.5', 9, 'romanNumeralGenerator', true),
+  ('rs5-runden-schaetzen', 'Runden und Schätzen', 'Kapitel 3.6', 10, 'roundingEstimationGenerator', true),
+  ('rs5-zahlen-vermischte-uebungen', 'Natürliche Zahlen: Vermischte Übungen', 'Kapitel 3.7', 11, 'naturalNumbersReviewGenerator', true),
+  -- Chapter 4: Rechnen mit natürlichen Zahlen
+  ('rs5-grundrechenarten', 'Rechnen mit natürlichen Zahlen: Kopfrechnen', 'Kapitel 4.1', 12, 'basicArithmeticGenerator', true),
+  ('rs5-schriftliche-addition-subtraktion', 'Schriftliches Addieren und Subtrahieren', 'Kapitel 4.2', 13, 'writtenAddSubGenerator', true),
+  ('rs5-klammern-vorteilhaft-rechnen', 'Rechnen mit Klammern und vorteilhaft rechnen', 'Kapitel 4.3', 14, 'orderOfOperationsGenerator', true),
+  ('rs5-multiplikation-division-grundlagen', 'Multiplikation und Division: Grundlagen', 'Kapitel 4.4', 15, 'multiplyDivideBasicsGenerator', true),
+  ('rs5-schriftliche-multiplikation', 'Schriftliches Multiplizieren', 'Kapitel 4.5', 16, 'writtenMultiplicationGenerator', true),
+  ('rs5-schriftliche-division', 'Schriftliches Dividieren', 'Kapitel 4.6', 17, 'writtenDivisionGenerator', true),
+  ('rs5-potenzieren-einfuehrung', 'Multiplizieren und Potenzieren', 'Kapitel 4.7', 18, 'powerIntroGenerator', true),
+  ('rs5-kombinationsmoeglichkeiten', 'Kombinationsmöglichkeiten', 'Kapitel 4.8', 19, 'basicCombinatoricsGenerator', true),
+  ('rs5-grundrechenarten-sachaufgaben', 'Sachaufgaben zu den Grundrechenarten', 'Kapitel 4.9', 20, 'arithmeticWordProblemGenerator', true),
+  -- Chapter 5: Größen
+  ('rs5-groessen', 'Größen: Einheiten und Umrechnen', 'Kapitel 5.1', 21, 'unitConversionGenerator', true),
+  ('rs5-zeit-rechnen', 'Zeit: Rechnen mit Uhrzeiten und Zeitspannen', 'Kapitel 5.2', 22, 'timeArithmeticGenerator', true),
+  ('rs5-dreisatz', 'Lösen von Sachaufgaben: Dreisatz', 'Kapitel 5.3', 23, 'directProportionBasicGenerator', true),
+  ('rs5-massstab', 'Maßstab', 'Kapitel 5.4', 24, 'scaleMapGenerator', true),
+  ('rs5-groessen-schaetzen-fermi', 'Schätzen und rechnen: Fermi-Aufgaben', 'Kapitel 5.5', 25, 'fermiEstimationGenerator', true),
+  -- Chapter 6: Geometrische Grundformen
+  ('rs5-strecken-geraden-abstand', 'Strecken, Geraden und Abstand messen', 'Kapitel 6.1', 26, 'lineSegmentGenerator', true),
+  ('rs5-senkrecht-parallel', 'Senkrechte und parallele Geraden', 'Kapitel 6.2', 27, 'perpendicularParallelGenerator', true),
+  ('rs5-koordinatensystem-1-quadrant', 'Koordinatensystem: Punkte im 1. Quadranten', 'Kapitel 6.3', 28, 'coordinateSystemBasicGenerator', true),
+  ('rs5-ebene-figuren-winkel', 'Geometrische Grundformen: Winkel messen, bezeichnen und zeichnen', 'Kapitel 6.4', 29, 'angleBasicsGenerator', true),
+  ('rs5-nebenwinkel-scheitelwinkel', 'Neben- und Scheitelwinkel', 'Kapitel 6.5', 30, 'angleRelationshipsGenerator', true),
+  ('rs5-grundformen-vermischte-uebungen', 'Geometrische Grundformen: Vermischte Übungen', 'Kapitel 6.6', 31, 'basicGeometryReviewGenerator', true),
+  -- Chapter 7: Ebene und räumliche Figuren
+  ('rs5-dreiecke-vierecke', 'Dreiecke und Vierecke benennen', 'Kapitel 7.1', 32, 'shapeClassificationGenerator', true),
+  ('rs5-kreis-grundlagen', 'Kreis: Radius, Durchmesser und Kreissektor', 'Kapitel 7.2', 33, 'circleBasicsGenerator', true),
+  ('rs5-koerper-netze', 'Ebene und räumliche Figuren: Quader und Würfel', 'Kapitel 7.3', 34, 'solidPropertiesGenerator', true),
+  ('rs5-figuren-vermischte-uebungen', 'Ebene und räumliche Figuren: Vermischte Übungen', 'Kapitel 7.4', 35, 'planeSolidReviewGenerator', true),
+  -- Chapter 8: Ganze Zahlen
+  ('rs5-ganze-zahlen', 'Ganze Zahlen: Vergleichen, Addieren und Subtrahieren', 'Kapitel 8.1', 36, 'integerOperationsGenerator', true),
+  ('rs5-ganze-zahlen-multiplizieren-dividieren', 'Ganze Zahlen: Multiplizieren und Dividieren', 'Kapitel 8.2', 37, 'integerMultiplyDivideGenerator', true),
+  ('rs5-koordinatensystem-vier-quadranten', 'Koordinatensystem mit allen vier Quadranten', 'Kapitel 8.3', 38, 'coordinateSystemFourQuadrantGenerator', true),
+  ('rs5-ganze-zahlen-vermischte-uebungen', 'Ganze Zahlen: Vermischte Übungen', 'Kapitel 8.4', 39, 'integerReviewGenerator', true),
+  -- Chapter 9: Teilbarkeit
+  ('rs5-teiler-vielfache', 'Teiler, Vielfache und Teilbarkeitsregeln', 'Kapitel 9.1', 40, 'teilerVielfacheGenerator', true),
+  ('rs5-primfaktorzerlegung', 'Primzahlen und Primfaktorzerlegung', 'Kapitel 9.2', 41, 'primeFactorizationGenerator', true),
+  ('rs5-teilbarkeit-ggt-kgv', 'Teilbarkeit: ggT und kgV', 'Kapitel 9.3', 42, 'divisibilityGenerator', true),
+  ('rs5-teilbarkeit-vermischte-uebungen', 'Teilbarkeit: Vermischte Übungen', 'Kapitel 9.4', 43, 'divisibilityReviewGenerator', true),
+  -- Chapter 10: Umfang und Flächeninhalt
+  ('rs5-umfang-flaeche-rechteck', 'Umfang und Flächeninhalt: Rechteck und Quadrat', 'Kapitel 10.1', 44, 'geometryAreaGenerator', true),
+  ('rs5-flaecheneinheiten-umwandeln', 'Flächeneinheiten umwandeln', 'Kapitel 10.2', 45, 'areaUnitConversionGenerator', true),
+  ('rs5-umfang-flaeche-sachaufgaben', 'Umfang und Fläche: Sachaufgaben', 'Kapitel 10.3', 46, 'areaWordProblemGenerator', true)
 ) as v(slug, title, lehrplan_ref, sequence_order, generator_key, is_published)
 join grades g on g.grade_number = 5 and g.school_track = 'realschule'
 on conflict (slug) do update set
@@ -282,15 +331,15 @@ insert into milestones (grade_id, title, icon_key, sequence_order, unlock_rule)
 select g.id, v.title, v.icon_key, v.sequence_order, v.unlock_rule
 from (values
   (5, 'realschule', 'Erste Lektion: Daten auswerten', 'book-open', 1, '{"type": "lesson_completed", "lessonSlug": "rs5-datenauswertung-ep1"}'::jsonb),
-  (5, 'realschule', 'Datenauswertung gemeistert', 'trophy', 2, '{"type": "topic_mastered", "topicSlug": "rs5-datenauswertung"}'::jsonb),
-  (5, 'realschule', 'Stellenwertsystem gemeistert', 'trophy', 3, '{"type": "topic_mastered", "topicSlug": "rs5-stellenwertsystem"}'::jsonb),
-  (5, 'realschule', 'Grundrechenarten gemeistert', 'trophy', 4, '{"type": "topic_mastered", "topicSlug": "rs5-grundrechenarten"}'::jsonb),
-  (5, 'realschule', 'Größen gemeistert', 'trophy', 5, '{"type": "topic_mastered", "topicSlug": "rs5-groessen"}'::jsonb),
-  (5, 'realschule', 'Winkel gemeistert', 'trophy', 6, '{"type": "topic_mastered", "topicSlug": "rs5-ebene-figuren-winkel"}'::jsonb),
-  (5, 'realschule', 'Körper gemeistert', 'trophy', 7, '{"type": "topic_mastered", "topicSlug": "rs5-koerper-netze"}'::jsonb),
-  (5, 'realschule', 'Ganze Zahlen gemeistert', 'trophy', 8, '{"type": "topic_mastered", "topicSlug": "rs5-ganze-zahlen"}'::jsonb),
-  (5, 'realschule', 'ggT und kgV gemeistert', 'trophy', 9, '{"type": "topic_mastered", "topicSlug": "rs5-teilbarkeit-ggt-kgv"}'::jsonb),
-  (5, 'realschule', 'Umfang und Fläche gemeistert', 'trophy', 10, '{"type": "topic_mastered", "topicSlug": "rs5-umfang-flaeche-rechteck"}'::jsonb),
+  (5, 'realschule', 'Datenauswertung gemeistert', 'trophy', 2, '{"type": "topic_mastered", "topicSlug": "rs5-daten-sachaufgaben"}'::jsonb),
+  (5, 'realschule', 'Stellenwertsystem gemeistert', 'trophy', 3, '{"type": "topic_mastered", "topicSlug": "rs5-zahlen-vermischte-uebungen"}'::jsonb),
+  (5, 'realschule', 'Grundrechenarten gemeistert', 'trophy', 4, '{"type": "topic_mastered", "topicSlug": "rs5-grundrechenarten-sachaufgaben"}'::jsonb),
+  (5, 'realschule', 'Größen gemeistert', 'trophy', 5, '{"type": "topic_mastered", "topicSlug": "rs5-groessen-schaetzen-fermi"}'::jsonb),
+  (5, 'realschule', 'Winkel gemeistert', 'trophy', 6, '{"type": "topic_mastered", "topicSlug": "rs5-grundformen-vermischte-uebungen"}'::jsonb),
+  (5, 'realschule', 'Körper gemeistert', 'trophy', 7, '{"type": "topic_mastered", "topicSlug": "rs5-figuren-vermischte-uebungen"}'::jsonb),
+  (5, 'realschule', 'Ganze Zahlen gemeistert', 'trophy', 8, '{"type": "topic_mastered", "topicSlug": "rs5-ganze-zahlen-vermischte-uebungen"}'::jsonb),
+  (5, 'realschule', 'ggT und kgV gemeistert', 'trophy', 9, '{"type": "topic_mastered", "topicSlug": "rs5-teilbarkeit-vermischte-uebungen"}'::jsonb),
+  (5, 'realschule', 'Umfang und Fläche gemeistert', 'trophy', 10, '{"type": "topic_mastered", "topicSlug": "rs5-umfang-flaeche-sachaufgaben"}'::jsonb),
   (6, 'realschule', 'Erste Lektion: Bruchteile', 'book-open', 1, '{"type": "lesson_completed", "lessonSlug": "rs6-bruchteile-ep1"}'::jsonb),
   (6, 'realschule', 'Bruchteile gemeistert', 'trophy', 2, '{"type": "topic_mastered", "topicSlug": "rs6-bruchteile"}'::jsonb),
   (6, 'realschule', 'Bruchrechnen gemeistert', 'trophy', 3, '{"type": "topic_mastered", "topicSlug": "rs6-brueche-rechnen"}'::jsonb),
@@ -373,3 +422,27 @@ join grades g on g.grade_number = v.grade_number and g.school_track = v.school_t
 where not exists (
   select 1 from milestones m where m.grade_id = g.id and m.title = v.title
 );
+
+-- The insert above is guarded by NOT EXISTS on title, so it won't update an
+-- already-seeded grade-5 trophy's topicSlug now that the chapter-realignment
+-- above repoints each one at its chapter's new capstone topic (the chapter's
+-- old single topic is now just that chapter's first sub-topic) -- same fix
+-- pattern as the ms10-hoehensatz repoint above.
+update milestones set unlock_rule = '{"type": "topic_mastered", "topicSlug": "rs5-daten-sachaufgaben"}'::jsonb
+where title = 'Datenauswertung gemeistert' and unlock_rule->>'topicSlug' = 'rs5-datenauswertung';
+update milestones set unlock_rule = '{"type": "topic_mastered", "topicSlug": "rs5-zahlen-vermischte-uebungen"}'::jsonb
+where title = 'Stellenwertsystem gemeistert' and unlock_rule->>'topicSlug' = 'rs5-stellenwertsystem';
+update milestones set unlock_rule = '{"type": "topic_mastered", "topicSlug": "rs5-grundrechenarten-sachaufgaben"}'::jsonb
+where title = 'Grundrechenarten gemeistert' and unlock_rule->>'topicSlug' = 'rs5-grundrechenarten';
+update milestones set unlock_rule = '{"type": "topic_mastered", "topicSlug": "rs5-groessen-schaetzen-fermi"}'::jsonb
+where title = 'Größen gemeistert' and unlock_rule->>'topicSlug' = 'rs5-groessen';
+update milestones set unlock_rule = '{"type": "topic_mastered", "topicSlug": "rs5-grundformen-vermischte-uebungen"}'::jsonb
+where title = 'Winkel gemeistert' and unlock_rule->>'topicSlug' = 'rs5-ebene-figuren-winkel';
+update milestones set unlock_rule = '{"type": "topic_mastered", "topicSlug": "rs5-figuren-vermischte-uebungen"}'::jsonb
+where title = 'Körper gemeistert' and unlock_rule->>'topicSlug' = 'rs5-koerper-netze';
+update milestones set unlock_rule = '{"type": "topic_mastered", "topicSlug": "rs5-ganze-zahlen-vermischte-uebungen"}'::jsonb
+where title = 'Ganze Zahlen gemeistert' and unlock_rule->>'topicSlug' = 'rs5-ganze-zahlen';
+update milestones set unlock_rule = '{"type": "topic_mastered", "topicSlug": "rs5-teilbarkeit-vermischte-uebungen"}'::jsonb
+where title = 'ggT und kgV gemeistert' and unlock_rule->>'topicSlug' = 'rs5-teilbarkeit-ggt-kgv';
+update milestones set unlock_rule = '{"type": "topic_mastered", "topicSlug": "rs5-umfang-flaeche-sachaufgaben"}'::jsonb
+where title = 'Umfang und Fläche gemeistert' and unlock_rule->>'topicSlug' = 'rs5-umfang-flaeche-rechteck';

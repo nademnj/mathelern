@@ -1,0 +1,132 @@
+{
+  "slug": "rs5-dreisatz-ep1",
+  "topicSlug": "rs5-dreisatz",
+  "topicRef": "Kapitel 5.3",
+  "title": "Lösen von Sachaufgaben: Dreisatz",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Der Dreisatz wurde schon vor über tausend Jahren von arabischen und indischen Gelehrten verwendet, um Handelsgeschäfte zu berechnen – zum Beispiel, wie viel eine bestimmte Menge Ware kostet, wenn der Preis für eine andere Menge bekannt war."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Der Dreisatz ist eines der nützlichsten Werkzeuge im Alltag: Aus einem bekannten Verhältnis kannst du jedes andere Verhältnis berechnen, ohne es extra nachzuschlagen."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du brauchst den Dreisatz beim Einkaufen (Preis pro Stück), beim Backen (Zutaten für mehr Personen) oder beim Umrechnen von Geschwindigkeiten."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Stell dir vor: 4 Hefte kosten 8 Euro. Wie viel kosten 7 Hefte? Zuerst findest du heraus, was EIN Heft kostet."
+    },
+    {
+      "beatId": "step1",
+      "narration": "Schritt 1: Den Preis für eine einzelne Einheit berechnen. 8 Euro geteilt durch 4 Hefte ergibt 2 Euro pro Heft."
+    },
+    {
+      "beatId": "step2",
+      "narration": "Schritt 2: Mit der gewünschten Menge multiplizieren. 2 Euro pro Heft mal 7 Hefte ergibt 14 Euro."
+    },
+    {
+      "beatId": "example",
+      "narration": "Noch ein Beispiel: 3 Fahrkarten kosten 9 Euro. Eine Fahrkarte kostet also 3 Euro. 5 Fahrkarten kosten dann 5 mal 3 Euro, also 15 Euro."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Beim Dreisatz rechnest du zuerst auf EINE Einheit herunter (teilen) und dann auf die gewünschte Menge hoch (multiplizieren)."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt der Dreisatz?",
+        "body": "Arabische und indische Gelehrte nutzten ihn schon vor über tausend Jahren, um Handelsgeschäfte zu berechnen."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Aus einem bekannten Verhältnis kannst du jedes andere Verhältnis berechnen, ohne nachzuschlagen."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🛒 Preis pro Stück beim Einkaufen",
+          "🍰 Zutatenmenge beim Backen anpassen",
+          "🚴 Geschwindigkeiten umrechnen",
+          "🎟️ Preise für mehrere Fahrkarten berechnen"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Gegeben", "expression": "4 Hefte = 8 €" },
+          { "label": "Gesucht", "expression": "7 Hefte = ?" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-step1",
+      "narrationRef": "step1",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Auf 1 Heft herunterrechnen", "expression": "8 € : 4 = 2 € pro Heft" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-step2",
+      "narrationRef": "step2",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Auf 7 Hefte hochrechnen", "expression": "2 € · 7 = 14 €" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "3 Fahrkarten", "expression": "9 € : 3 = 3 € pro Fahrkarte" },
+          { "label": "5 Fahrkarten", "expression": "3 € · 5 = 15 €" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Erst teilen (auf 1), dann multiplizieren (auf gesucht)" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

@@ -1,0 +1,150 @@
+{
+  "slug": "rs5-schriftliche-addition-subtraktion-ep1",
+  "topicSlug": "rs5-schriftliche-addition-subtraktion",
+  "topicRef": "Kapitel 4.2",
+  "title": "Schriftliches Addieren und Subtrahieren",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Das schriftliche Rechnen in Spalten, wie wir es heute kennen, kam mit den indisch-arabischen Ziffern und dem Stellenwertsystem nach Europa – vorher rechneten Kaufleute mühsam mit Rechenbrettern und Rechensteinen."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Im Kopf kannst du kleine Zahlen gut addieren, aber bei großen Zahlen mit vielen Stellen verlierst du schnell den Überblick. Die schriftliche Methode macht aus einer großen Aufgabe viele kleine, einfache Schritte."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du brauchst das, wenn du Kontostände nachrechnest, die Gesamtkosten eines großen Einkaufs prüfst oder Spendensummen aus mehreren Spalten einer Liste zusammenzählst."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Beim schriftlichen Addieren schreibst du die Zahlen stellengerecht untereinander: Einer unter Einer, Zehner unter Zehner, und so weiter."
+    },
+    {
+      "beatId": "carry_rule",
+      "narration": "Rechnest du eine Spalte und das Ergebnis ist 10 oder mehr, schreibst du nur die Einerziffer hin und gibst einen Übertrag von 1 in die nächste Spalte."
+    },
+    {
+      "beatId": "example_add",
+      "narration": "Rechne 2847 plus 1368. Einer: 7 plus 8 gleich 15, schreibe 5, Übertrag 1. Zehner: 4 plus 6 plus Übertrag 1 gleich 11, schreibe 1, Übertrag 1. Hunderter: 8 plus 3 plus Übertrag 1 gleich 12, schreibe 2, Übertrag 1. Tausender: 2 plus 1 plus Übertrag 1 gleich 4. Ergebnis: 4215."
+    },
+    {
+      "beatId": "borrow_rule",
+      "narration": "Beim Subtrahieren geht es manchmal nicht ohne Borgen: Ist die obere Ziffer kleiner als die untere, leihst du dir 10 von der nächsten Stelle links – dort wird dafür eine 1 weniger."
+    },
+    {
+      "beatId": "example_sub",
+      "narration": "Rechne 503 minus 278. Einer: 3 ist kleiner als 8, du borgst: 13 minus 8 gleich 5. Zehner: jetzt steht dort nur noch 9 (von 0 geborgt, also eigentlich von den Hundertern geborgt): 9 minus 7 gleich 2. Hunderter: 4 minus 2 gleich 2. Ergebnis: 225."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Immer stellengerecht untereinanderschreiben, von rechts nach links rechnen, bei der Addition Überträge weiterreichen, bei der Subtraktion bei Bedarf von der nächsten Stelle borgen."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt das schriftliche Rechnen?",
+        "body": "Mit den indisch-arabischen Ziffern und dem Stellenwertsystem lösten Spaltenrechnungen die mühsamen Rechenbretter der Kaufleute ab."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Bei großen Zahlen verlierst du im Kopf schnell den Überblick. Die schriftliche Methode macht daraus viele kleine, einfache Schritte."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🏦 Kontostände nachrechnen",
+          "🛒 Gesamtkosten eines großen Einkaufs prüfen",
+          "💶 Spendensummen aus einer Liste zusammenzählen"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Stellengerecht schreiben", "expression": "Einer unter Einer, Zehner unter Zehner, Hunderter unter Hunderter" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-carry-rule",
+      "narrationRef": "carry_rule",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Spaltensumme ≥ 10 → Einerziffer notieren, Übertrag 1 weiterreichen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-add",
+      "narrationRef": "example_add",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Einer", "expression": "7 + 8 = 15 → schreibe 5, Übertrag 1" },
+          { "label": "Zehner", "expression": "4 + 6 + 1 = 11 → schreibe 1, Übertrag 1" },
+          { "label": "Hunderter", "expression": "8 + 3 + 1 = 12 → schreibe 2, Übertrag 1" },
+          { "label": "Tausender", "expression": "2 + 1 + 1 = 4" },
+          { "label": "Ergebnis", "expression": "2847 + 1368 = 4215" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-borrow-rule",
+      "narrationRef": "borrow_rule",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Obere Ziffer < untere Ziffer → 10 von der nächsten Stelle borgen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-sub",
+      "narrationRef": "example_sub",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Einer (geborgt)", "expression": "13 − 8 = 5" },
+          { "label": "Zehner", "expression": "9 − 7 = 2" },
+          { "label": "Hunderter", "expression": "4 − 2 = 2" },
+          { "label": "Ergebnis", "expression": "503 − 278 = 225" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Stellengerecht schreiben, rechts beginnen, Übertrag/Borgen beachten" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

@@ -1,0 +1,135 @@
+{
+  "slug": "rs5-roemische-zahlen-ep1",
+  "topicSlug": "rs5-roemische-zahlen",
+  "topicRef": "Kapitel 3.5",
+  "title": "Römische Zahlen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Die Römer nutzten ihr Zahlensystem über 1.000 Jahre lang, vom antiken Rom bis weit ins Mittelalter – erst ab dem 13. Jahrhundert verdrängten die heutigen, praktischeren arabischen Ziffern sie langsam in Europa."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Römische Zahlen helfen dir, ein ganz anderes Zahlensystem kennenzulernen – ohne Stellenwerte, dafür mit Buchstaben als Symbolen. Das schärft dein Verständnis dafür, was eine Zahl eigentlich ist."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du siehst römische Zahlen noch heute auf Uhren, bei Jahreszahlen auf Gebäuden, bei Buchkapiteln, Königsnamen (wie Ludwig XIV.) oder bei Olympischen Spielen."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Die Grundsymbole sind: I=1, V=5, X=10, L=50, C=100, D=500, M=1000. Du reihst sie meist einfach aneinander: XII bedeutet 10 plus 1 plus 1, also 12."
+    },
+    {
+      "beatId": "subtractive",
+      "narration": "Steht ein kleineres Symbol VOR einem größeren, wird subtrahiert statt addiert: IV bedeutet 5 minus 1, also 4 – nicht 1 plus 5. Genauso ist IX gleich 10 minus 1, also 9."
+    },
+    {
+      "beatId": "example",
+      "narration": "Wandle 24 um: Zerlege in 10+10+4. Das ergibt XX für 20, dann IV für 4: zusammen XXIV."
+    },
+    {
+      "beatId": "reallife",
+      "narration": "Auf einer klassischen Turmuhr siehst du oft die Zahl 4 als IIII statt IV geschrieben – eine alte Tradition der Uhrmacher, die bis heute so beibehalten wird."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Symbole addierst du, wenn sie gleich groß oder kleiner werdend aneinandergereiht sind. Steht ein kleineres Symbol vor einem größeren, wird subtrahiert."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommen römische Zahlen?",
+        "body": "Die Römer nutzten ihr Zahlensystem über 1.000 Jahre lang – erst ab dem 13. Jahrhundert verdrängten arabische Ziffern es in Europa langsam."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Römische Zahlen zeigen dir ein ganz anderes Zahlensystem – ohne Stellenwerte, dafür mit Buchstaben als Symbolen."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🕰️ Uhren mit römischen Ziffernblättern",
+          "🏛️ Jahreszahlen auf Gebäuden",
+          "📖 Buchkapitel",
+          "👑 Königsnamen wie Ludwig XIV."
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Symbole", "expression": "I=1, V=5, X=10, L=50, C=100, D=500, M=1000" },
+          { "label": "Beispiel", "expression": "XII = 10 + 1 + 1 = 12" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-subtractive",
+      "narrationRef": "subtractive",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "IV", "expression": "5 - 1 = 4" },
+          { "label": "IX", "expression": "10 - 1 = 9" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Zerlegen", "expression": "24 = 20 + 4" },
+          { "label": "20 als XX, 4 als IV", "expression": "XX + IV" },
+          { "label": "Ergebnis", "expression": "XXIV" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-reallife",
+      "narrationRef": "reallife",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Turmuhr-Tradition", "expression": "4 wird oft als IIII geschrieben" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Addieren", "expression": "gleich/kleiner werdend = addieren" },
+          { "label": "Subtrahieren", "expression": "kleiner VOR größer = subtrahieren" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

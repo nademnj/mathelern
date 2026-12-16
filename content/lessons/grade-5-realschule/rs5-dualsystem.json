@@ -1,0 +1,134 @@
+{
+  "slug": "rs5-dualsystem-ep1",
+  "topicSlug": "rs5-dualsystem",
+  "topicRef": "Kapitel 3.4",
+  "title": "Das Dualsystem",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Der Mathematiker Gottfried Wilhelm Leibniz beschrieb das Dualsystem 1703 ausführlich – über 250 Jahre bevor der erste Computer gebaut wurde, der genau dieses System braucht."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Unser Alltagssystem nutzt zehn Ziffern (0 bis 9), weil wir zehn Finger haben. Computer kennen aber nur zwei Zustände: Strom an oder aus. Deshalb rechnen sie mit nur zwei Ziffern: 0 und 1."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Jedes Foto, jede App und jede Nachricht auf deinem Handy wird am Ende als lange Kette von Nullen und Einsen gespeichert – das Dualsystem steckt in jedem Computer."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Im Dezimalsystem steht jede Stelle für eine Zehnerpotenz: Einer, Zehner, Hunderter. Im Dualsystem steht jede Stelle für eine Zweierpotenz: 1, 2, 4, 8, 16, 32..."
+    },
+    {
+      "beatId": "convert",
+      "narration": "Willst du 13 ins Dualsystem umwandeln, zerlegst du 13 in Zweierpotenzen: 8 plus 4 plus 1 gleich 13. Also schreibst du an die Stellen 8, 4 und 1 eine Eins, sonst eine Null: 1101."
+    },
+    {
+      "beatId": "back",
+      "narration": "Umgekehrt liest du die Dualzahl 1010 so: eine 1 an der 8er-Stelle, eine 0 an der 4er-Stelle, eine 1 an der 2er-Stelle, eine 0 an der 1er-Stelle. 8 plus 2 gleich 10."
+    },
+    {
+      "beatId": "reallife",
+      "narration": "Jedes Byte in einem Computer besteht aus acht solcher 0-1-Stellen (Bits) – damit lassen sich Zahlen von 0 bis 255 darstellen, genug für einen einzelnen Buchstaben im Text."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Im Dualsystem stehen die Stellen für Zweierpotenzen (1, 2, 4, 8, 16, ...). Zerlege die Zahl in diese Potenzen, um sie ins Dualsystem umzuwandeln."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt das Dualsystem?",
+        "body": "Gottfried Wilhelm Leibniz beschrieb das Dualsystem bereits 1703 – über 250 Jahre bevor der erste Computer gebaut wurde."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Computer kennen nur zwei Zustände: Strom an oder aus. Deshalb rechnen sie mit nur zwei Ziffern: 0 und 1."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "📱 Jedes Foto auf deinem Handy",
+          "💾 Jede gespeicherte Datei",
+          "🖥️ Jeder Computer-Chip",
+          "📡 Digitale Nachrichtenübertragung"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Dezimalsystem", "expression": "Einer, Zehner, Hunderter (Zehnerpotenzen)" },
+          { "label": "Dualsystem", "expression": "1, 2, 4, 8, 16, 32 (Zweierpotenzen)" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-convert",
+      "narrationRef": "convert",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Zerlegen", "expression": "13 = 8 + 4 + 1" },
+          { "label": "Ergebnis", "expression": "1101" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-back",
+      "narrationRef": "back",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Dualzahl", "expression": "1010" },
+          { "label": "Zerlegen", "expression": "8 + 0 + 2 + 0" },
+          { "label": "Ergebnis", "expression": "10" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-reallife",
+      "narrationRef": "reallife",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Ein Byte", "expression": "8 Bits -> Zahlen von 0 bis 255" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Zahl in Zweierpotenzen zerlegen = Dualzahl" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

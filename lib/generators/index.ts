@@ -75,6 +75,45 @@ import { generate as linearInterceptsGenerator } from "./linearInterceptsGenerat
 import { generate as binomialFormulaGenerator } from "./binomialFormulaGenerator";
 import { generate as quadraticWordProblemGenerator } from "./quadraticWordProblemGenerator";
 import { generate as quadraticLinearSystemGenerator } from "./quadraticLinearSystemGenerator";
+// Grade 5 Realschule textbook realignment (chapters 2-10, Kapitel N.M) --
+// fills the sub-lesson gaps around the 9 original chapter-level pilot topics.
+import { generate as diagramReadingGenerator } from "./diagramReadingGenerator";
+import { generate as diagramCritiqueGenerator } from "./diagramCritiqueGenerator";
+import { generate as dataWordProblemGenerator } from "./dataWordProblemGenerator";
+import { generate as numberOrderingGenerator } from "./numberOrderingGenerator";
+import { generate as numberSequenceGenerator } from "./numberSequenceGenerator";
+import { generate as binarySystemGenerator } from "./binarySystemGenerator";
+import { generate as romanNumeralGenerator } from "./romanNumeralGenerator";
+import { generate as roundingEstimationGenerator } from "./roundingEstimationGenerator";
+import { generate as naturalNumbersReviewGenerator } from "./naturalNumbersReviewGenerator";
+import { generate as writtenAddSubGenerator } from "./writtenAddSubGenerator";
+import { generate as orderOfOperationsGenerator } from "./orderOfOperationsGenerator";
+import { generate as multiplyDivideBasicsGenerator } from "./multiplyDivideBasicsGenerator";
+import { generate as writtenMultiplicationGenerator } from "./writtenMultiplicationGenerator";
+import { generate as writtenDivisionGenerator } from "./writtenDivisionGenerator";
+import { generate as powerIntroGenerator } from "./powerIntroGenerator";
+import { generate as basicCombinatoricsGenerator } from "./basicCombinatoricsGenerator";
+import { generate as arithmeticWordProblemGenerator } from "./arithmeticWordProblemGenerator";
+import { generate as timeArithmeticGenerator } from "./timeArithmeticGenerator";
+import { generate as directProportionBasicGenerator } from "./directProportionBasicGenerator";
+import { generate as scaleMapGenerator } from "./scaleMapGenerator";
+import { generate as fermiEstimationGenerator } from "./fermiEstimationGenerator";
+import { generate as lineSegmentGenerator } from "./lineSegmentGenerator";
+import { generate as perpendicularParallelGenerator } from "./perpendicularParallelGenerator";
+import { generate as coordinateSystemBasicGenerator } from "./coordinateSystemBasicGenerator";
+import { generate as angleRelationshipsGenerator } from "./angleRelationshipsGenerator";
+import { generate as basicGeometryReviewGenerator } from "./basicGeometryReviewGenerator";
+import { generate as shapeClassificationGenerator } from "./shapeClassificationGenerator";
+import { generate as circleBasicsGenerator } from "./circleBasicsGenerator";
+import { generate as planeSolidReviewGenerator } from "./planeSolidReviewGenerator";
+import { generate as integerMultiplyDivideGenerator } from "./integerMultiplyDivideGenerator";
+import { generate as coordinateSystemFourQuadrantGenerator } from "./coordinateSystemFourQuadrantGenerator";
+import { generate as integerReviewGenerator } from "./integerReviewGenerator";
+import { generate as teilerVielfacheGenerator } from "./teilerVielfacheGenerator";
+import { generate as primeFactorizationGenerator } from "./primeFactorizationGenerator";
+import { generate as divisibilityReviewGenerator } from "./divisibilityReviewGenerator";
+import { generate as areaUnitConversionGenerator } from "./areaUnitConversionGenerator";
+import { generate as areaWordProblemGenerator } from "./areaWordProblemGenerator";
 import type { GeneratorFn } from "./types";
 
 export const generatorRegistry: Record<string, GeneratorFn> = {
@@ -155,6 +194,43 @@ export const generatorRegistry: Record<string, GeneratorFn> = {
   binomialFormulaGenerator,
   quadraticWordProblemGenerator,
   quadraticLinearSystemGenerator,
+  diagramReadingGenerator,
+  diagramCritiqueGenerator,
+  dataWordProblemGenerator,
+  numberOrderingGenerator,
+  numberSequenceGenerator,
+  binarySystemGenerator,
+  romanNumeralGenerator,
+  roundingEstimationGenerator,
+  naturalNumbersReviewGenerator,
+  writtenAddSubGenerator,
+  orderOfOperationsGenerator,
+  multiplyDivideBasicsGenerator,
+  writtenMultiplicationGenerator,
+  writtenDivisionGenerator,
+  powerIntroGenerator,
+  basicCombinatoricsGenerator,
+  arithmeticWordProblemGenerator,
+  timeArithmeticGenerator,
+  directProportionBasicGenerator,
+  scaleMapGenerator,
+  fermiEstimationGenerator,
+  lineSegmentGenerator,
+  perpendicularParallelGenerator,
+  coordinateSystemBasicGenerator,
+  angleRelationshipsGenerator,
+  basicGeometryReviewGenerator,
+  shapeClassificationGenerator,
+  circleBasicsGenerator,
+  planeSolidReviewGenerator,
+  integerMultiplyDivideGenerator,
+  coordinateSystemFourQuadrantGenerator,
+  integerReviewGenerator,
+  teilerVielfacheGenerator,
+  primeFactorizationGenerator,
+  divisibilityReviewGenerator,
+  areaUnitConversionGenerator,
+  areaWordProblemGenerator,
 };
 
 export type { GeneratedExercise, GeneratedAnswer, SolutionStep, GeneratorArgs } from "./types";

@@ -1,0 +1,129 @@
+{
+  "slug": "rs5-nebenwinkel-scheitelwinkel-ep1",
+  "topicSlug": "rs5-nebenwinkel-scheitelwinkel",
+  "topicRef": "Kapitel 6.5",
+  "title": "Neben- und Scheitelwinkel",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Schon Euklid bewies vor über 2000 Jahren in seinen 'Elementen', dass Scheitelwinkel immer gleich groß sind – einer der ersten mathematischen Beweise überhaupt, den Schüler heute noch lernen."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Wenn sich zwei Geraden schneiden, entstehen vier Winkel. Kennst du einen davon, kannst du mit einfachen Regeln alle anderen berechnen – ganz ohne Winkelmesser."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du findest sich schneidende Geraden bei Straßenkreuzungen, Scherenarmen oder beim Öffnen eines Buches."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Schneiden sich zwei Geraden, liegen die Winkel paarweise nebeneinander (Nebenwinkel) oder genau gegenüber (Scheitelwinkel)."
+    },
+    {
+      "beatId": "neben",
+      "narration": "Nebenwinkel liegen auf einer Geraden nebeneinander und ergänzen sich immer zu 180°. Kennst du einen, ziehst du ihn einfach von 180° ab."
+    },
+    {
+      "beatId": "example_neben",
+      "narration": "Ein Winkel misst 70°. Sein Nebenwinkel ist 180° minus 70°, also 110°."
+    },
+    {
+      "beatId": "scheitel",
+      "narration": "Scheitelwinkel liegen sich genau gegenüber und sind immer exakt gleich groß – da musst du gar nichts rechnen."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Nebenwinkel ergänzen sich zu 180°. Scheitelwinkel sind gleich groß."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt dieser Satz?",
+        "body": "Euklid bewies vor über 2000 Jahren, dass Scheitelwinkel immer gleich groß sind – einer der ersten mathematischen Beweise überhaupt."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Kennst du einen der vier Winkel an einer Kreuzung zweier Geraden, kannst du alle anderen ohne Winkelmesser berechnen."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🚦 Straßenkreuzungen",
+          "✂️ Scherenarme",
+          "📖 Ein aufgeschlagenes Buch"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "AngleViz",
+      "props": {
+        "degrees": 70,
+        "label": "sich schneidende Geraden"
+      }
+    },
+    {
+      "beatId": "beat-neben",
+      "narrationRef": "neben",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Nebenwinkel + bekannter Winkel = 180°" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-neben",
+      "narrationRef": "example_neben",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Bekannt", "expression": "70°" },
+          { "label": "Nebenwinkel", "expression": "180° − 70° = 110°" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-scheitel",
+      "narrationRef": "scheitel",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Scheitelwinkel sind gleich groß" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Nebenwinkel: Summe 180°. Scheitelwinkel: gleich groß." }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

@@ -1,0 +1,151 @@
+{
+  "slug": "rs5-zeit-rechnen-ep1",
+  "topicSlug": "rs5-zeit-rechnen",
+  "topicRef": "Kapitel 5.2",
+  "title": "Zeit: Rechnen mit Uhrzeiten und Zeitspannen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Früher orientierten sich Menschen am Sonnenstand, um die Zeit zu bestimmen. Erst mit mechanischen Uhren im Mittelalter wurde der Tag in 24 gleich lange Stunden eingeteilt – vorher war eine 'Stunde' je nach Jahreszeit mal länger, mal kürzer."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Damit Busse, Züge und Stundenpläne funktionieren, müssen alle dieselbe Zeiteinteilung verwenden. Rechnen mit Uhrzeiten hilft dir, Wartezeiten, Filmlängen oder Pausen genau zu bestimmen."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du nutzt das beim Busfahrplan, bei der Pausenzeit in der Schule, beim Kochen mit Timer oder wenn du ausrechnest, wann ein Film zu Ende ist."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Eine Stunde hat 60 Minuten. Wenn du von 14:20 Uhr bis 14:50 Uhr wartest, sind das 30 Minuten – du rechnest einfach die Minuten-Differenz."
+    },
+    {
+      "beatId": "method_diff",
+      "narration": "Um die Minuten zwischen zwei Uhrzeiten zu berechnen, wandelst du beide in Minuten seit Mitternacht um und ziehst sie voneinander ab."
+    },
+    {
+      "beatId": "example_diff",
+      "narration": "Zwischen 9:15 Uhr und 10:00 Uhr: 9:15 Uhr sind 555 Minuten, 10:00 Uhr sind 600 Minuten. 600 minus 555 ergibt 45 Minuten."
+    },
+    {
+      "beatId": "method_end",
+      "narration": "Willst du stattdessen die Endzeit wissen, addierst du die Minutenzahl der Dauer zur Startzeit und rechnest zurück in Stunden und Minuten um – geht die Summe über 60 Minuten hinaus, zählst du eine Stunde weiter."
+    },
+    {
+      "beatId": "example_end",
+      "narration": "Ein Film beginnt um 19:40 Uhr und dauert 95 Minuten. 19:40 Uhr sind 1180 Minuten, plus 95 Minuten sind 1275 Minuten. Das sind 21 Stunden und 15 Minuten, also endet der Film um 21:15 Uhr."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Rechne Uhrzeiten in Minuten um, addiere oder subtrahiere, und rechne am Ende wieder in Stunden und Minuten zurück."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt unsere Zeiteinteilung?",
+        "body": "Früher orientierten sich Menschen am Sonnenstand. Erst mechanische Uhren im Mittelalter teilten den Tag in 24 gleich lange Stunden ein."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Busse, Züge und Stundenpläne brauchen eine einheitliche Zeiteinteilung. Rechnen mit Uhrzeiten hilft dir, Wartezeiten genau zu bestimmen."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🚌 Busfahrplan lesen",
+          "🏫 Pausenzeit in der Schule berechnen",
+          "⏲️ Kochen mit Timer",
+          "🎬 Ausrechnen, wann ein Film endet"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Beispiel", "expression": "14:20 Uhr bis 14:50 Uhr" },
+          { "label": "Differenz", "expression": "50 − 20 = 30 Minuten" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-method-diff",
+      "narrationRef": "method_diff",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Schritt 1", "expression": "Beide Uhrzeiten in Minuten seit Mitternacht umwandeln" },
+          { "label": "Schritt 2", "expression": "Voneinander abziehen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-diff",
+      "narrationRef": "example_diff",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "9:15 Uhr", "expression": "9 · 60 + 15 = 555 min" },
+          { "label": "10:00 Uhr", "expression": "10 · 60 + 0 = 600 min" },
+          { "label": "Differenz", "expression": "600 − 555 = 45 min" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-method-end",
+      "narrationRef": "method_end",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Schritt 1", "expression": "Startzeit in Minuten + Dauer" },
+          { "label": "Schritt 2", "expression": "Zurück in Stunden : Minuten umrechnen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-end",
+      "narrationRef": "example_end",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "19:40 Uhr", "expression": "19 · 60 + 40 = 1180 min" },
+          { "label": "Plus Dauer", "expression": "1180 + 95 = 1275 min" },
+          { "label": "Zurückrechnen", "expression": "1275 min = 21:15 Uhr" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Umrechnen in Minuten, rechnen, zurückrechnen" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

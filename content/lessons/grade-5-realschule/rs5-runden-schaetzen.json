@@ -1,0 +1,128 @@
+{
+  "slug": "rs5-runden-schaetzen-ep1",
+  "topicSlug": "rs5-runden-schaetzen",
+  "topicRef": "Kapitel 3.6",
+  "title": "Runden und Schätzen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Schon antike Händler und Steuereintreiber rundeten Mengen und Beträge, um schneller rechnen zu können – exaktes Runden mit festen Regeln wurde aber erst mit der modernen Schulmathematik im 19. Jahrhundert zum festen Lehrstoff."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Nicht jede Zahl muss haargenau sein. Runden hilft dir, schnell eine ungefähre, aber sehr nützliche Vorstellung von einer Größe zu bekommen – und Ergebnisse auf Plausibilität zu prüfen."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Wenn du beim Einkaufen im Kopf überschlägst, ob dein Geld reicht, oder wenn Zeitungen Einwohnerzahlen „rund 1,4 Millionen“ nennen – überall wird gerundet."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Die Regel heißt: Schau dir die Ziffer rechts neben der Rundungsstelle an. Ist sie 0 bis 4, wird abgerundet. Ist sie 5 bis 9, wird aufgerundet."
+    },
+    {
+      "beatId": "example",
+      "narration": "Runde 2.847 auf Hunderter. Die Rundungsstelle ist die Hunderterstelle (8), die Ziffer rechts daneben ist die 4 (Zehnerstelle). Da 4 kleiner als 5 ist, wird abgerundet: 2.800."
+    },
+    {
+      "beatId": "estimate",
+      "narration": "Beim Überschlagsrechnen rundest du zuerst beide Zahlen, dann rechnest du mit den gerundeten Zahlen weiter. 213 plus 389 schätzt du, indem du 200 plus 400 rechnest: ungefähr 600."
+    },
+    {
+      "beatId": "reallife",
+      "narration": "Beim Einkaufen mit 20 Euro rundest du schnell im Kopf: 4,95 € wird zu 5 €, 7,20 € bleibt etwa 7 € – so weißt du sofort, ob dein Geld reicht, ohne alles exakt zu addieren."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Schau auf die Ziffer rechts neben der Rundungsstelle – ab 5 wird aufgerundet, darunter abgerundet. Beim Schätzen rundest du zuerst, dann rechnest du."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt das Runden?",
+        "body": "Schon antike Händler rundeten Mengen, um schneller rechnen zu können. Feste Rundungsregeln wurden erst im 19. Jahrhundert fester Lehrstoff."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Runden hilft dir, schnell eine ungefähre, aber nützliche Vorstellung einer Größe zu bekommen und Ergebnisse zu prüfen."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🛒 Überschlagen beim Einkaufen",
+          "📰 Einwohnerzahlen in Zeitungen",
+          "⏱️ Zeitangaben grob schätzen",
+          "💶 Preise im Kopf überschlagen"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "0-4: abrunden, 5-9: aufrunden" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "NumberLineViz",
+      "props": { "min": 2800, "max": 2900, "step": 10, "highlight": [2847], "jumpTo": 2800 }
+    },
+    {
+      "beatId": "beat-estimate",
+      "narrationRef": "estimate",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Runden", "expression": "213 ≈ 200, 389 ≈ 400" },
+          { "label": "Addieren", "expression": "200 + 400" },
+          { "label": "Ergebnis", "expression": "≈ 600" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-reallife",
+      "narrationRef": "reallife",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Preise runden", "expression": "4,95 € ≈ 5 €, 7,20 € ≈ 7 €" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Ziffer rechts: ab 5 auf, sonst ab" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

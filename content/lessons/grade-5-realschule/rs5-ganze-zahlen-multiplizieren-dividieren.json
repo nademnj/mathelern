@@ -1,0 +1,29 @@
+{
+  "slug": "rs5-ganze-zahlen-multiplizieren-dividieren-ep1",
+  "topicSlug": "rs5-ganze-zahlen-multiplizieren-dividieren",
+  "topicRef": "Kapitel 8.2",
+  "title": "Ganze Zahlen: Multiplizieren und Dividieren",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    { "beatId": "intro_history", "narration": "Erst im 17. Jahrhundert akzeptierten Mathematiker negative Zahlen voll – vorher hielten viele sie für 'unsinnig'. Erst als klare Rechenregeln für Minus mal Minus gefunden wurden, wurden negative Zahlen zu einem festen Werkzeug." },
+    { "beatId": "intro_why", "narration": "Mit festen Vorzeichenregeln kannst du jede Multiplikation und Division mit negativen Zahlen sicher berechnen, ohne zu raten." },
+    { "beatId": "intro_realworld", "narration": "Verlierst du 3 Punkte in 4 Runden eines Spiels, hast du insgesamt 4 · (−3) = −12 Punkte. Auch beim Verteilen von Schulden auf mehrere Personen rechnest du mit negativen Zahlen." },
+    { "beatId": "rule", "narration": "Die Vorzeichenregel: gleiche Vorzeichen (+·+ oder −·−) ergeben ein positives Ergebnis. Verschiedene Vorzeichen (+·− oder −·+) ergeben ein negatives Ergebnis. Für die Division gilt dieselbe Regel." },
+    { "beatId": "example_multiply", "narration": "Rechne 4 · (−3). Verschiedene Vorzeichen, also ist das Ergebnis negativ: 4 · 3 = 12, also 4 · (−3) = −12." },
+    { "beatId": "example_multiply2", "narration": "Rechne (−5) · (−2). Gleiche Vorzeichen, also ist das Ergebnis positiv: 5 · 2 = 10, also (−5) · (−2) = 10." },
+    { "beatId": "example_divide", "narration": "Rechne (−12) : 4. Verschiedene Vorzeichen, also negativ: 12 : 4 = 3, also (−12) : 4 = −3." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Gleiche Vorzeichen → Ergebnis positiv. Verschiedene Vorzeichen → Ergebnis negativ. Rechne zuerst mit den Beträgen, dann setze das Vorzeichen." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro-history", "narrationRef": "intro_history", "component": "LessonIntroViz", "props": { "phase": "history", "heading": "Woher kommt die Vorzeichenregel?", "body": "Erst im 17. Jahrhundert akzeptierten Mathematiker negative Zahlen voll, als klare Rechenregeln dafür gefunden wurden." } },
+    { "beatId": "beat-intro-why", "narrationRef": "intro_why", "component": "LessonIntroViz", "props": { "phase": "why", "heading": "Warum lernen wir das?", "body": "Mit festen Vorzeichenregeln berechnest du jede Multiplikation und Division mit negativen Zahlen sicher." } },
+    { "beatId": "beat-intro-realworld", "narrationRef": "intro_realworld", "component": "LessonIntroViz", "props": { "phase": "realWorld", "heading": "Wo begegnet dir das im echten Leben?", "items": ["🎮 Punkteverluste in Spielen", "💸 Schulden auf Personen verteilen", "🌡️ Temperaturänderungen über mehrere Tage"] } },
+    { "beatId": "beat-rule", "narrationRef": "rule", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Regel 1", "expression": "gleiche Vorzeichen → positiv" }, { "label": "Regel 2", "expression": "verschiedene Vorzeichen → negativ" } ] } },
+    { "beatId": "beat-example-multiply", "narrationRef": "example_multiply", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Aufgabe", "expression": "4 · (−3)" }, { "label": "Beträge", "expression": "4 · 3 = 12" }, { "label": "Ergebnis", "expression": "−12" } ] } },
+    { "beatId": "beat-example-multiply2", "narrationRef": "example_multiply2", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Aufgabe", "expression": "(−5) · (−2)" }, { "label": "Beträge", "expression": "5 · 2 = 10" }, { "label": "Ergebnis", "expression": "10" } ] } },
+    { "beatId": "beat-example-divide", "narrationRef": "example_divide", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Aufgabe", "expression": "(−12) : 4" }, { "label": "Beträge", "expression": "12 : 4 = 3" }, { "label": "Ergebnis", "expression": "−3" } ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Merksatz", "expression": "Beträge rechnen, dann Vorzeichen bestimmen" } ] } }
+  ],
+  "videoUrl": null
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "rs5-figuren-vermischte-uebungen-ep1",
+  "topicSlug": "rs5-figuren-vermischte-uebungen",
+  "topicRef": "Kapitel 7.4",
+  "title": "Ebene und räumliche Figuren: Vermischte Übungen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    { "beatId": "intro_history", "narration": "Architekten und Ingenieure kombinieren seit Jahrtausenden ebene Figuren wie Dreiecke und Kreise mit räumlichen Körpern wie Würfel und Quader, um Gebäude zu planen und zu bauen." },
+    { "beatId": "intro_why", "narration": "Dieses Kapitel fasst alles aus 'Ebene und räumliche Figuren' zusammen: Vierecke, Dreiecke, Kreise und Körper wie Würfel und Quader. So übst du, zwischen den Themen hin- und herzuwechseln – genau wie in echten Aufgaben." },
+    { "beatId": "intro_realworld", "narration": "Ein Architekt muss gleichzeitig wissen, wie viele Kanten ein Würfel hat, wie ein Trapez aussieht und wie groß ein Kreissektor ist." },
+    { "beatId": "wuerfel", "narration": "Ein Würfel hat 12 Kanten, 8 Ecken und 6 Flächen – das kannst du dir merken, indem du dir einen Spielwürfel vorstellst und ihn Kante für Kante nachzählst." },
+    { "beatId": "figur", "narration": "Eine Figur mit 4 gleich langen Seiten und 4 rechten Winkeln ist ein Quadrat – die Kombination aus beiden Eigenschaften ist entscheidend." },
+    { "beatId": "kreis", "narration": "Ein Kreis mit Radius 10 cm hat den Durchmesser 2 · 10 cm = 20 cm." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Körper erkennst du an Kanten, Ecken und Flächen; ebene Figuren an Seitenlängen und Winkeln; den Kreis an Radius und Durchmesser." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro-history", "narrationRef": "intro_history", "component": "LessonIntroViz", "props": { "phase": "history", "heading": "Figuren und Körper in der Baukunst", "body": "Architekten kombinieren seit Jahrtausenden ebene Figuren und räumliche Körper, um Gebäude zu planen." } },
+    { "beatId": "beat-intro-why", "narrationRef": "intro_why", "component": "LessonIntroViz", "props": { "phase": "why", "heading": "Warum lernen wir das?", "body": "Diese Übung fasst Vierecke, Dreiecke, Kreise und Körper zusammen – du übst, zwischen den Themen zu wechseln." } },
+    { "beatId": "beat-intro-realworld", "narrationRef": "intro_realworld", "component": "LessonIntroViz", "props": { "phase": "realWorld", "heading": "Wo begegnet dir das im echten Leben?", "items": ["🏗️ Architektur und Bauplanung", "🎲 Spielwürfel", "🍕 Kreisförmige Gegenstände"] } },
+    { "beatId": "beat-wuerfel", "narrationRef": "wuerfel", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Würfel", "expression": "12 Kanten, 8 Ecken, 6 Flächen" } ] } },
+    { "beatId": "beat-figur", "narrationRef": "figur", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Eigenschaften", "expression": "4 gleich lange Seiten, 4 rechte Winkel" }, { "label": "Figur", "expression": "quadrat" } ] } },
+    { "beatId": "beat-kreis", "narrationRef": "kreis", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Formel", "expression": "d = 2 · r" }, { "label": "Ergebnis", "expression": "d = 20 cm" } ] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Merksatz", "expression": "Körper: Kanten/Ecken/Flächen, Figuren: Seiten/Winkel, Kreis: Radius/Durchmesser" } ] } }
+  ],
+  "videoUrl": null
+}

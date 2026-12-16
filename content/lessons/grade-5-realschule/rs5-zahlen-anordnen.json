@@ -1,0 +1,131 @@
+{
+  "slug": "rs5-zahlen-anordnen-ep1",
+  "topicSlug": "rs5-zahlen-anordnen",
+  "topicRef": "Kapitel 3.1",
+  "title": "Anordnung der natürlichen Zahlen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Die Zeichen < und > wurden 1631 vom englischen Mathematiker Thomas Harriot eingeführt, in seinem Buch über Algebra – davor beschrieb man „größer“ und „kleiner“ nur in Worten."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Um Zahlen zu ordnen – zum Beispiel beim Vergleichen von Preisen oder Punktzahlen – brauchst du eine klare Regel, welche Zahl größer ist."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du vergleichst Zahlen beim Einkaufen (welches Produkt ist günstiger?), beim Sport (wer hat mehr Punkte?) oder bei Highscores in Spielen."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Stell dir zwei Zahlen vor: 4.827 und 4.791. Beide haben vier Stellen – du musst Ziffer für Ziffer von links vergleichen, um zu sehen, welche größer ist."
+    },
+    {
+      "beatId": "digitcount",
+      "narration": "Hat eine Zahl mehr Stellen als die andere, ist sie automatisch größer: 1.253 hat vier Stellen, 987 hat drei Stellen – also ist 1.253 größer, egal welche Ziffern folgen."
+    },
+    {
+      "beatId": "example",
+      "narration": "Bei 4.827 und 4.791 sind die Tausender und Hunderter gleich (4 und 8 bzw. 7). Erst bei den Zehnern unterscheiden sie sich: 2 ist größer als 9? Nein – wir vergleichen von links: Tausender 4=4, Hunderter 8=7? Nein, 8 ist größer als 7, also ist 4.827 größer."
+    },
+    {
+      "beatId": "reallife",
+      "narration": "Beim Online-Shopping vergleichst du Preise genauso: 24,99 Euro und 24,50 Euro – gleiche Stellenanzahl, du vergleichst Ziffer für Ziffer von links, bis du den Unterschied findest."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Erst die Stellenanzahl vergleichen – mehr Stellen bedeutet eine größere Zahl. Bei gleicher Stellenanzahl vergleichst du Ziffer für Ziffer von links nach rechts."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommen < und >?",
+        "body": "Thomas Harriot führte die Zeichen < und > 1631 in einem Algebra-Buch ein – davor beschrieb man „größer“ und „kleiner“ nur in Worten."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Um Zahlen sicher zu ordnen – etwa beim Vergleichen von Preisen oder Punktzahlen – brauchst du eine klare Regel."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🛒 Preise beim Einkaufen vergleichen",
+          "⚽ Punktzahlen im Sport vergleichen",
+          "🎮 Highscores in Spielen",
+          "📏 Längen und Maße vergleichen"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "NumberLineViz",
+      "props": { "min": 4700, "max": 4900, "step": 10, "highlight": [4827, 4791] }
+    },
+    {
+      "beatId": "beat-digitcount",
+      "narrationRef": "digitcount",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Stellenanzahl", "expression": "1.253 hat 4 Stellen, 987 hat 3 Stellen" },
+          { "label": "Ergebnis", "expression": "1.253 > 987" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Tausender", "expression": "4 = 4" },
+          { "label": "Hunderter", "expression": "8 > 7" },
+          { "label": "Ergebnis", "expression": "4.827 > 4.791" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-reallife",
+      "narrationRef": "reallife",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Preise", "expression": "24,99 € und 24,50 €" },
+          { "label": "Vergleich", "expression": "24,99 € > 24,50 €" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz 1", "expression": "Mehr Stellen = größere Zahl" },
+          { "label": "Merksatz 2", "expression": "Bei gleicher Stellenanzahl: Ziffer für Ziffer von links" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

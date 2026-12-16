@@ -1,0 +1,27 @@
+{
+  "slug": "rs5-ganze-zahlen-vermischte-uebungen-ep1",
+  "topicSlug": "rs5-ganze-zahlen-vermischte-uebungen",
+  "topicRef": "Kapitel 8.4",
+  "title": "Ganze Zahlen: Vermischte Übungen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    { "beatId": "intro_history", "narration": "Negative Zahlen wurden zuerst in China und Indien zum Rechnen mit Schulden verwendet, lange bevor sie in Europa akzeptiert wurden." },
+    { "beatId": "intro_why", "narration": "Dieses Kapitel fasst alles zu ganzen Zahlen zusammen: Vergleichen, Betrag, Addieren, Subtrahieren und Multiplizieren. So übst du, flexibel zwischen den Rechenarten zu wechseln." },
+    { "beatId": "intro_realworld", "narration": "Beim Wetterbericht, beim Kontostand und bei Höhenangaben über und unter dem Meeresspiegel begegnen dir ständig ganze Zahlen." },
+    { "beatId": "compare", "narration": "Beim Vergleichen gilt: Je weiter rechts auf dem Zahlenstrahl, desto größer die Zahl. −2 ist größer als −5, weil −2 weiter rechts liegt." },
+    { "beatId": "betrag", "narration": "Der Betrag einer Zahl ist ihr Abstand zur Null, immer positiv. |−7| = 7 und |7| = 7." },
+    { "beatId": "addsub", "narration": "Bei Addition und Subtraktion hilft der Zahlenstrahl: 4 − 9 bedeutet, bei 4 zu starten und 9 Schritte nach links zu gehen – das Ergebnis ist −5." },
+    { "beatId": "recap", "narration": "Zusammengefasst: Vergleichen über den Zahlenstrahl, Betrag ist immer positiv, Addition/Subtraktion mit Schritten auf dem Zahlenstrahl." }
+  ],
+  "storyboard": [
+    { "beatId": "beat-intro-history", "narrationRef": "intro_history", "component": "LessonIntroViz", "props": { "phase": "history", "heading": "Woher kommen negative Zahlen?", "body": "Negative Zahlen wurden zuerst in China und Indien zum Rechnen mit Schulden verwendet." } },
+    { "beatId": "beat-intro-why", "narrationRef": "intro_why", "component": "LessonIntroViz", "props": { "phase": "why", "heading": "Warum lernen wir das?", "body": "Dieses Kapitel fasst Vergleichen, Betrag, Addieren, Subtrahieren und Multiplizieren zusammen." } },
+    { "beatId": "beat-intro-realworld", "narrationRef": "intro_realworld", "component": "LessonIntroViz", "props": { "phase": "realWorld", "heading": "Wo begegnet dir das im echten Leben?", "items": ["🌡️ Wetterbericht", "🏦 Kontostand", "⛰️ Höhenangaben über/unter dem Meeresspiegel"] } },
+    { "beatId": "beat-compare", "narrationRef": "compare", "component": "NumberLineViz", "props": { "min": -10, "max": 10, "highlight": [-5, -2] } },
+    { "beatId": "beat-betrag", "narrationRef": "betrag", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Betrag", "expression": "|−7| = 7" } ] } },
+    { "beatId": "beat-addsub", "narrationRef": "addsub", "component": "NumberLineViz", "props": { "min": -10, "max": 10, "jumpTo": 4, "highlight": [-5, 4] } },
+    { "beatId": "beat-recap", "narrationRef": "recap", "component": "EquationStepReveal", "props": { "steps": [ { "label": "Merksatz", "expression": "Zahlenstrahl, Betrag immer positiv" } ] } }
+  ],
+  "videoUrl": null
+}

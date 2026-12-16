@@ -1,0 +1,148 @@
+{
+  "slug": "rs5-klammern-vorteilhaft-rechnen-ep1",
+  "topicSlug": "rs5-klammern-vorteilhaft-rechnen",
+  "topicRef": "Kapitel 4.3",
+  "title": "Rechnen mit Klammern und vorteilhaft rechnen",
+  "episodeNumber": 1,
+  "estimatedMinutes": 4,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Klammern in Rechnungen wurden erst im 16. und 17. Jahrhundert üblich, als Mathematiker begannen, Rechenregeln eindeutig aufzuschreiben, damit niemand mehr verschiedene Ergebnisse für dieselbe Aufgabe bekommt."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Eine Klammer sagt dir: Das hier gehört zusammen, rechne es zuerst – egal, welche Regel sonst gelten würde. So kannst du komplizierte Rechnungen eindeutig und oft auch geschickter lösen."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Vorteilhaftes Rechnen nutzt du beim Kopfrechnen im Supermarkt, wenn du Zahlen geschickt umgruppierst, um schneller auf runde Zwischenergebnisse zu kommen."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Klammern haben immer Vorrang: Was in der Klammer steht, rechnest du zuerst, bevor du den Rest der Aufgabe angehst."
+    },
+    {
+      "beatId": "example_bracket",
+      "narration": "Rechne (6 plus 4) mal 3. Zuerst die Klammer: 6 plus 4 gleich 10. Dann multiplizieren: 10 mal 3 gleich 30. Ohne Klammer wäre 6 plus 4 mal 3 gleich 6 plus 12 gleich 18 – ein ganz anderes Ergebnis!"
+    },
+    {
+      "beatId": "example_two_brackets",
+      "narration": "Rechne (8 plus 2) mal (9 minus 4). Erste Klammer: 8 plus 2 gleich 10. Zweite Klammer: 9 minus 4 gleich 5. Dann multiplizieren: 10 mal 5 gleich 50."
+    },
+    {
+      "beatId": "advantage_rule",
+      "narration": "Vorteilhaft rechnen heißt: Zahlen so umgruppieren oder vertauschen, dass runde Zwischenergebnisse entstehen. Bei der Addition und Multiplikation darfst du die Reihenfolge beliebig ändern."
+    },
+    {
+      "beatId": "example_advantage",
+      "narration": "Rechne 25 plus 37 plus 75. Statt der Reihe nach zu addieren, gruppierst du geschickt: (25 plus 75) plus 37 gleich 100 plus 37 gleich 137 – viel einfacher als 25 plus 37 zuerst."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Klammern zuerst, dann Punkt vor Strich. Und bei Addition und Multiplikation darfst du geschickt umgruppieren, um runde Zahlen zu bekommen."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommen Klammern in der Mathematik?",
+        "body": "Erst im 16./17. Jahrhundert legten Mathematiker feste Regeln fest, damit Rechnungen eindeutig werden – Klammern sind seitdem das Werkzeug dafür."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Eine Klammer sagt: Das gehört zusammen, rechne es zuerst. So wird jede Rechnung eindeutig lösbar."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🛒 Kopfrechnen im Supermarkt",
+          "🧮 Geschickt umgruppieren für runde Zwischenergebnisse",
+          "📐 Komplizierte Formeln eindeutig auswerten"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Klammern haben immer Vorrang vor allen anderen Rechenzeichen" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-bracket",
+      "narrationRef": "example_bracket",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Mit Klammer", "expression": "(6 + 4) · 3 = 10 · 3 = 30" },
+          { "label": "Ohne Klammer (anders!)", "expression": "6 + 4 · 3 = 6 + 12 = 18" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-two-brackets",
+      "narrationRef": "example_two_brackets",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Erste Klammer", "expression": "8 + 2 = 10" },
+          { "label": "Zweite Klammer", "expression": "9 − 4 = 5" },
+          { "label": "Multiplizieren", "expression": "10 · 5 = 50" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-advantage-rule",
+      "narrationRef": "advantage_rule",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Bei + und · darfst du Zahlen beliebig vertauschen/umgruppieren" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example-advantage",
+      "narrationRef": "example_advantage",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Umgruppieren", "expression": "25 + 37 + 75 = (25 + 75) + 37" },
+          { "label": "Runde Zahl zuerst", "expression": "25 + 75 = 100" },
+          { "label": "Ergebnis", "expression": "100 + 37 = 137" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Klammer zuerst, dann Punkt vor Strich, geschickt umgruppieren erlaubt" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

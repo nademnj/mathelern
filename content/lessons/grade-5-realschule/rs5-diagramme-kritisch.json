@@ -1,0 +1,137 @@
+{
+  "slug": "rs5-diagramme-kritisch-ep1",
+  "topicSlug": "rs5-diagramme-kritisch",
+  "topicRef": "Kapitel 2.3",
+  "title": "Diagramme kritisch betrachten",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Schon 1954 schrieb der Journalist Darrell Huff das berühmte Buch „How to Lie with Statistics“ – es zeigte, wie leicht man mit Diagrammen einen falschen Eindruck erzeugen kann, obwohl die Zahlen selbst stimmen."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Nicht jedes Diagramm zeigt die Wahrheit fair. Wenn die y-Achse nicht bei 0 beginnt, wirken kleine Unterschiede riesig – du musst lernen, genau hinzuschauen."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Werbung, Nachrichten und sogar manche Zeitungsartikel nutzen manchmal Diagramm-Tricks, um etwas größer oder dramatischer aussehen zu lassen, als es wirklich ist."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Stell dir ein Diagramm vor, dessen y-Achse erst bei 90 beginnt statt bei 0. Ein Balken bei 100 und einer bei 102 sehen dann riesig unterschiedlich aus – dabei ist der echte Unterschied winzig."
+    },
+    {
+      "beatId": "example",
+      "narration": "Montag wurden 40 Eis verkauft, Dienstag 44. Die y-Achse beginnt bei 38. Im Diagramm wirkt der Dienstag-Balken fast doppelt so hoch – aber das echte Verhältnis ist nur 44 zu 40, also 1,1-mal so viel."
+    },
+    {
+      "beatId": "calculate",
+      "narration": "Um das echte Verhältnis zu finden, ignorierst du den y-Achsen-Trick und rechnest einfach: größerer Wert geteilt durch kleineren Wert. 44 geteilt durch 40 gleich 1,1."
+    },
+    {
+      "beatId": "reallife",
+      "narration": "So entlarvst du jeden „Angst-Verkäufer“ in der Werbung: Schau dir immer an, wo die y-Achse beginnt, und rechne das echte Verhältnis selbst nach."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Ein Diagramm kann täuschen, wenn die y-Achse nicht bei 0 beginnt. Das echte Verhältnis berechnest du immer mit den echten Zahlen, nicht mit der Balkenhöhe im Bild."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt die Diagramm-Kritik?",
+        "body": "1954 zeigte Darrell Huff in „How to Lie with Statistics“, wie leicht man mit Diagrammen einen falschen Eindruck erzeugt, obwohl die Zahlen stimmen."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "Wenn die y-Achse nicht bei 0 beginnt, wirken kleine Unterschiede riesig. Genaues Hinschauen schützt dich vor einem falschen Eindruck."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "📢 Werbung mit „riesigen“ Unterschieden",
+          "📰 Zeitungsartikel mit dramatischen Diagrammen",
+          "📺 Nachrichtensendungen",
+          "🛍️ Produktvergleiche im Internet"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Trick", "expression": "y-Achse beginnt bei 90 statt bei 0" },
+          { "label": "Wirkung", "expression": "100 und 102 wirken riesig unterschiedlich" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "BarModelViz",
+      "props": {
+        "total": 84,
+        "parts": [
+          { "value": 40, "label": "Montag" },
+          { "value": 44, "label": "Dienstag" }
+        ],
+        "unit": " Eis"
+      }
+    },
+    {
+      "beatId": "beat-calculate",
+      "narrationRef": "calculate",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Werte", "expression": "Montag: 40, Dienstag: 44" },
+          { "label": "Verhältnis", "expression": "44 : 40" },
+          { "label": "Ergebnis", "expression": "1,1" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-reallife",
+      "narrationRef": "reallife",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Regel", "expression": "Prüfe immer: Wo beginnt die y-Achse?" },
+          { "label": "Regel", "expression": "Rechne das echte Verhältnis selbst nach" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "Echtes Verhältnis = größerer Wert : kleinerer Wert" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}

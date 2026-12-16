@@ -1,0 +1,130 @@
+{
+  "slug": "rs5-senkrecht-parallel-ep1",
+  "topicSlug": "rs5-senkrecht-parallel",
+  "topicRef": "Kapitel 6.2",
+  "title": "Senkrechte und parallele Geraden",
+  "episodeNumber": 1,
+  "estimatedMinutes": 3,
+  "script": [
+    {
+      "beatId": "intro_history",
+      "narration": "Schon beim Bau der Pyramiden und antiker Tempel mussten Baumeister exakt senkrechte und parallele Linien herstellen – sonst wäre das Bauwerk schief geworden. Sie nutzten dafür gespannte Schnüre und einfache Winkelwerkzeuge."
+    },
+    {
+      "beatId": "intro_why",
+      "narration": "Senkrechte und parallele Geraden sind überall in der Technik und Architektur wichtig: Wände müssen senkrecht zum Boden stehen, Gleise müssen parallel verlaufen."
+    },
+    {
+      "beatId": "intro_realworld",
+      "narration": "Du siehst Senkrechten und Parallelen bei Hausfassaden, Bahngleisen, Zebrastreifen oder Linienblättern im Schulheft."
+    },
+    {
+      "beatId": "intro",
+      "narration": "Zwei Geraden heißen senkrecht (orthogonal), wenn sie sich in einem rechten Winkel (90°) schneiden. Sie heißen parallel, wenn sie sich nie schneiden – immer gleich weit voneinander entfernt bleiben."
+    },
+    {
+      "beatId": "method",
+      "narration": "Auf dem Kästchenpapier erkennst du das an den Schritten: Läuft eine Gerade zum Beispiel 2 nach rechts und 1 nach oben, und die andere im selben Verhältnis, sind sie parallel. Stehen die Richtungen im rechten Winkel zueinander, sind sie senkrecht."
+    },
+    {
+      "beatId": "example",
+      "narration": "Gerade a verläuft waagrecht, Gerade b verläuft senkrecht nach oben – sie stehen im rechten Winkel zueinander, also sind a und b senkrecht."
+    },
+    {
+      "beatId": "example2",
+      "narration": "Gerade c verläuft 1 nach rechts und 1 nach oben, Gerade d genauso – gleiche Richtung, also sind c und d parallel."
+    },
+    {
+      "beatId": "recap",
+      "narration": "Zusammengefasst: Senkrecht = schneiden sich im 90°-Winkel. Parallel = gleiche Richtung, schneiden sich nie. Sonst: weder parallel noch senkrecht."
+    }
+  ],
+  "storyboard": [
+    {
+      "beatId": "beat-intro-history",
+      "narrationRef": "intro_history",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "history",
+        "heading": "Woher kommt das?",
+        "body": "Schon beim Bau der Pyramiden mussten Baumeister exakt senkrechte und parallele Linien herstellen – mit gespannten Schnüren und Winkelwerkzeugen."
+      }
+    },
+    {
+      "beatId": "beat-intro-why",
+      "narrationRef": "intro_why",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "why",
+        "heading": "Warum lernen wir das?",
+        "body": "In Technik und Architektur müssen Wände senkrecht zum Boden stehen und Gleise parallel verlaufen."
+      }
+    },
+    {
+      "beatId": "beat-intro-realworld",
+      "narrationRef": "intro_realworld",
+      "component": "LessonIntroViz",
+      "props": {
+        "phase": "realWorld",
+        "heading": "Wo begegnet dir das im echten Leben?",
+        "items": [
+          "🏢 Hausfassaden",
+          "🚆 Bahngleise",
+          "🦓 Zebrastreifen",
+          "📒 Linien im Schulheft"
+        ]
+      }
+    },
+    {
+      "beatId": "beat-intro",
+      "narrationRef": "intro",
+      "component": "AngleViz",
+      "props": {
+        "degrees": 90,
+        "label": "senkrecht = 90°"
+      }
+    },
+    {
+      "beatId": "beat-method",
+      "narrationRef": "method",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Parallel", "expression": "gleiches Richtungsverhältnis" },
+          { "label": "Senkrecht", "expression": "rechter Winkel (90°) zueinander" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example",
+      "narrationRef": "example",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "a: waagrecht, b: senkrecht", "expression": "a ⊥ b (senkrecht)" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-example2",
+      "narrationRef": "example2",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "c: (1|1), d: (1|1)", "expression": "c ∥ d (parallel)" }
+        ]
+      }
+    },
+    {
+      "beatId": "beat-recap",
+      "narrationRef": "recap",
+      "component": "EquationStepReveal",
+      "props": {
+        "steps": [
+          { "label": "Merksatz", "expression": "senkrecht = 90°, parallel = gleiche Richtung" }
+        ]
+      }
+    }
+  ],
+  "videoUrl": null
+}
