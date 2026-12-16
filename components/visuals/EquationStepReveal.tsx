@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useT } from "@/lib/i18n/LocaleContext";
 
 export interface EquationStepRevealProps {
   steps: { label: string; expression: string }[];
@@ -9,6 +10,7 @@ export interface EquationStepRevealProps {
 
 export function EquationStepReveal({ steps }: EquationStepRevealProps) {
   const [visible, setVisible] = useState(1);
+  const t = useT();
 
   return (
     <div className="mx-auto max-w-md space-y-3">
@@ -29,17 +31,17 @@ export function EquationStepReveal({ steps }: EquationStepRevealProps) {
           disabled={visible <= 1}
           onClick={() => setVisible((v) => Math.max(1, v - 1))}
         >
-          Zurück
+          {t("equationStep.back")}
         </Button>
         <span className="text-xs text-muted-foreground">
-          Schritt {visible} von {steps.length}
+          {t("equationStep.stepOf", { current: visible, total: steps.length })}
         </span>
         <Button
           size="sm"
           disabled={visible >= steps.length}
           onClick={() => setVisible((v) => Math.min(steps.length, v + 1))}
         >
-          Nächster Schritt
+          {t("equationStep.next")}
         </Button>
       </div>
     </div>

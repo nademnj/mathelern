@@ -38,6 +38,14 @@ export const UI_STRINGS = {
   "topic.exercises": { de: "Übungen", fr: "Exercices" },
   "topic.startExercises": { de: "Übungen starten", fr: "Commencer les exercices" },
   "gradeRoadmap.noTopics": { de: "Noch keine Themen veröffentlicht.", fr: "Aucun thème publié pour l'instant." },
+  "mastery.notStarted": { de: "Noch nicht begonnen", fr: "Pas encore commencé" },
+  "mastery.inProgress": { de: "In Bearbeitung", fr: "En cours" },
+  "mastery.struggling": { de: "Braucht Übung", fr: "Besoin de pratique" },
+  "mastery.mastered": { de: "Gemeistert", fr: "Maîtrisé" },
+  "mastery.signalToast": {
+    de: "Kein Problem – wir üben das nochmal etwas einfacher, Schritt für Schritt.",
+    fr: "Pas de problème – on va réviser ça un peu plus simplement, étape par étape.",
+  },
 
   "lesson.muteNarration": { de: "Vorlesen stummschalten", fr: "Couper la lecture à voix haute" },
   "lesson.unmuteNarration": { de: "Vorlesen einschalten", fr: "Activer la lecture à voix haute" },
@@ -87,6 +95,10 @@ export const UI_STRINGS = {
   "solution.title": { de: "Lösungsweg", fr: "Solution détaillée" },
   "detailedSolution.title": { de: "📋 Schritt für Schritt erklärt", fr: "📋 Expliqué étape par étape" },
   "detailedSolution.related": { de: "🔗 Hängt zusammen mit:", fr: "🔗 En lien avec :" },
+
+  "equationStep.back": { de: "Zurück", fr: "Retour" },
+  "equationStep.stepOf": { de: "Schritt {current} von {total}", fr: "Étape {current} sur {total}" },
+  "equationStep.next": { de: "Nächster Schritt", fr: "Étape suivante" },
 
   "chat.closeTutor": { de: "Mathe-Tutor schließen", fr: "Fermer le tuteur de maths" },
   "chat.openTutor": { de: "Mathe-Tutor öffnen", fr: "Ouvrir le tuteur de maths" },

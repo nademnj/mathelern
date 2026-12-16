@@ -1,4 +1,7 @@
+"use client";
+
 import { Input } from "@/components/ui/input";
+import { useT } from "@/lib/i18n/LocaleContext";
 
 export function AnswerInputNumeric({
   value,
@@ -9,6 +12,7 @@ export function AnswerInputNumeric({
   onChange: (value: string) => void;
   disabled?: boolean;
 }) {
+  const t = useT();
   return (
     <Input
       type="number"
@@ -17,7 +21,7 @@ export function AnswerInputNumeric({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       disabled={disabled}
-      placeholder="Antwort"
+      placeholder={t("label.answer")}
       className="max-w-[200px] text-center text-lg"
       autoFocus
     />
