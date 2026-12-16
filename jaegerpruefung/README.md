@@ -8,6 +8,8 @@ A study app for the German hunting licence exam (Jägerprüfung). It is built fo
 - **Quiz**: exam-style multiple choice where more than one answer can be correct. Questions you haven't seen or got wrong come first. The **mock exam** draws questions from every section and gives no feedback until you hand in.
 - **Collector agent**: Claude with web search and web fetch. For one section it finds material (laws, the Landesjagdverband, DJV, FLI and similar sources), writes new German lessons with an English translation and source links, and adds quiz questions.
 
+- **Bookmarks (`/merkliste`)**: tap ☆ Bookmark on a lesson, a paragraph, a quiz question, an oral-exam question or an animal. The bookmarks page lists them and lets you practise the bookmarked quiz questions.
+
 Progress is stored in your browser (localStorage). Content lives in `content/sections/*.json`.
 
 ## Setup

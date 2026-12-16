@@ -5,6 +5,7 @@ import { getSection, getSpecies, listSpecies } from "@/lib/content/store";
 import { FACT_LABELS, SPECIES_GROUPS } from "@/lib/content/schema";
 import { SpeciesChat } from "@/components/SpeciesChat";
 import { SpeakButton } from "@/components/SpeakButton";
+import { BookmarkButton } from "@/components/BookmarkButton";
 
 export default async function SpeciesDetail(props: PageProps<"/arten/[speciesId]">) {
   await connection();
@@ -22,12 +23,19 @@ export default async function SpeciesDetail(props: PageProps<"/arten/[speciesId]
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
       <article className="min-w-0 space-y-5">
         <Link href="/arten" className="text-sm text-muted hover:text-text">← Wildarten · all species</Link>
-        <header className="space-y-1">
-          <div className="text-xs font-medium uppercase tracking-wide text-accent">
-            {SPECIES_GROUPS[s.group].de} · {SPECIES_GROUPS[s.group].en}
+        <header className="flex items-start justify-between gap-3">
+          <div className="space-y-1">
+            <div className="text-xs font-medium uppercase tracking-wide text-accent">
+              {SPECIES_GROUPS[s.group].de} · {SPECIES_GROUPS[s.group].en}
+            </div>
+            <h1 className="text-2xl font-semibold" lang="de">{s.nameDe}</h1>
+            <p className="text-muted">{s.nameEn} · <i>{s.latin}</i></p>
           </div>
-          <h1 className="text-2xl font-semibold" lang="de">{s.nameDe}</h1>
-          <p className="text-muted">{s.nameEn} · <i>{s.latin}</i></p>
+          <BookmarkButton
+            variant="button"
+            bookmarkKey={`species:${s.id}`}
+            entry={{ kind: "species", title: s.nameDe, subtitle: s.nameEn, href: `/arten/${s.id}` }}
+          />
         </header>
 
         {s.image && (

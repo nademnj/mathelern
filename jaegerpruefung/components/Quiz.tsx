@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import type { QuizQuestion } from "@/lib/content/schema";
 import { isAnswerCorrect, practiceOrder, shuffle } from "@/lib/quiz";
 import { recordAnswer, useProgress } from "@/lib/client/progress";
 import { ChatPanel, type ChatRequest } from "./ChatPanel";
+import { BookmarkButton } from "./BookmarkButton";
 
 export type QuizItem = QuizQuestion & { sectionId: string; sectionTitle: string; key: string };
 
@@ -35,9 +36,13 @@ export function Quiz({ items, mode, perSection }: { items: QuizItem[]; mode: "pr
   const [finished, setFinished] = useState(false);
   const [chatRequest, setChatRequest] = useState<ChatRequest | null>(null);
 
+  // The order is random, so the server can't render it: show a placeholder until the browser takes over.
+  const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
+
   if (items.length === 0) {
     return <p className="card p-6 text-muted">No questions yet. Run the collector agent to create some.</p>;
   }
+  if (!mounted) return <p className="card p-6 text-muted">Loading questions…</p>;
 
   const begin = () => {
     setRound(questions);
@@ -120,7 +125,13 @@ export function Quiz({ items, mode, perSection }: { items: QuizItem[]; mode: "pr
           <div>
             <p className="text-lg font-medium" lang="de">{q.questionDe}</p>
             {showEn && <p className="mt-1 text-muted">{q.questionEn}</p>}
-            <p className="mt-2 text-xs text-muted">Select all correct answers · Alle richtigen Antworten ankreuzen</p>
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+              <span>Select all correct answers · Alle richtigen Antworten ankreuzen</span>
+              <BookmarkButton
+                bookmarkKey={`question:${q.key}`}
+                entry={{ kind: "question", title: q.questionDe, subtitle: q.questionEn, href: `/quiz/${q.sectionId}` }}
+              />
+            </div>
           </div>
           <ul className="space-y-2">
             {q.options.map((o, i) => {
@@ -216,6 +227,8 @@ export function Quiz({ items, mode, perSection }: { items: QuizItem[]; mode: "pr
     </div>
   );
 }
+
+const noopSubscribe = () => () => {};
 
 function Results({ list, selected, onRestart, exam, target }: { list: QuizItem[]; selected: Record<string, number[]>; onRestart: () => void; exam: boolean; target?: Record<string, number> }) {
   const answered = list.filter((q) => selected[q.key]?.length);
