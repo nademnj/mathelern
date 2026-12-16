@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   // no value and forces per-route opt-outs everywhere.
   cacheComponents: false,
   partialPrefetching: false,
+  experimental: {
+    agentUpgrade: "security",
+  },
   turbopack: {
     rules: {
       "*.css": {
